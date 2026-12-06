@@ -1,0 +1,46 @@
+# Glossaire de la partie 5 (Partager et sécuriser). Même format que content/glossaire.yaml.
+- terme: propriétaire
+  definition: "Le rôle le plus large sur un document Grist : tout lire, tout modifier, partager le document, régler les règles d'accès, le supprimer."
+  variantes: [propriétaires]
+  chapitre: 5-1-partager
+- terme: éditeur
+  definition: "Un rôle sur un document Grist : lire et modifier les données et la structure (tables, colonnes, pages), sans gérer le partage."
+  variantes: [éditeurs, éditrice]
+  chapitre: 5-1-partager
+- terme: lecteur
+  definition: "Un rôle sur un document Grist : consulter le document, sans rien y modifier."
+  variantes: [lecteurs, lectrice]
+  chapitre: 5-1-partager
+- terme: lien public
+  definition: "Un réglage du partage qui donne accès au document à toute personne qui a son adresse, sans être invitée. À réserver aux données publiques."
+  variantes: [accès public]
+  chapitre: 5-1-partager
+- terme: attribut utilisateur
+  definition: "Dans les règles d'accès, la ligne d'une table qui correspond à la personne connectée, retrouvée par son e-mail (par exemple sa ligne dans la table Profs). Elle s'utilise dans les conditions : user.Prof."
+  variantes: [attributs utilisateur]
+  chapitre: 5-2-regles-acces
+- terme: voir en tant que
+  definition: "Dans l'écran des règles d'accès, affiche le document comme une personne donnée le verrait, pour vérifier les règles."
+  chapitre: 5-2-regles-acces
+- terme: historique du document
+  definition: "Le panneau de Grist qui liste les modifications du document (onglet Activité) et ses sauvegardes automatiques (onglet Instantanés)."
+  chapitre: 5-3-historique
+- terme: instantané
+  definition: "Une sauvegarde automatique du document, faite par Grist à intervalles réguliers. On peut l'ouvrir, la comparer au document actuel ou en repartir."
+  variantes: [instantanés]
+  chapitre: 5-3-historique
+- terme: copie de travail
+  definition: "Une copie d'un document, pour essayer des changements sans toucher à l'original. On peut ensuite la jeter, ou remplacer l'original par elle."
+  variantes: [copies de travail]
+  chapitre: 5-3-historique
+- terme: vue personnalisée
+  definition: "Une vue d'une page Grist affichée par une petite application web (un widget) : carte, calendrier, bouton d'action… Elle lit, et parfois modifie, les données de la page."
+  variantes: [vues personnalisées, widget, widgets]
+  chapitre: 5-4-plus-loin
+- terme: API
+  definition: "Une porte d'entrée pour les programmes : un autre logiciel peut lire ou modifier les données d'un document Grist sans passer par l'écran, avec une clé d'accès."
+  chapitre: 5-4-plus-loin
+- terme: webhook
+  definition: "Un avertissement automatique : quand des lignes sont ajoutées ou modifiées dans une table, Grist envoie leurs données à l'adresse d'un autre service."
+  variantes: [webhooks]
+  chapitre: 5-4-plus-loin

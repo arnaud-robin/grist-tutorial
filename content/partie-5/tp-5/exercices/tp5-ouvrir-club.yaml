@@ -1,0 +1,79 @@
+titre: Ouvrir le club aux profs
+type: a-vous
+duree: 30
+consigne: |
+  Réglez les règles d'accès du Relais Sportif pour que chacun voie et modifie ce qui le concerne, et seulement cela. Les besoins du club sont détaillés dans l'énoncé, à gauche.
+
+  Tout se règle dans l'onglet **Règles d'accès (simulateur)**. Vérifiez chaque besoin avec **Voir en tant que**.
+criteres:
+  julien-ajoute:
+    libelle: Julien Faure est dans la table Profs, avec son e-mail et le sport Natation
+    echec:
+      defaut: "Je ne trouve pas l'e-mail julien.faure@exemple.fr dans la table Profs."
+      sport: "Julien est bien dans la table Profs, mais son sport n'est pas Natation."
+  tables-protegees:
+    libelle: Tout le monde consulte les sports et les profs ; seule la présidente les modifie
+    echec:
+      cachee: "{qui} ne voit pas toute la table {table}. Tout le monde doit pouvoir la consulter."
+      modifiable: "{qui} peut encore {action} des lignes de la table {table}."
+      presidente: "La présidente ne peut plus modifier la table {table}."
+      formule: "Une condition ne se calcule pas : {erreur}"
+      structure: Je ne trouve plus la table des sports ou celle des profs.
+  profs-leur-sport:
+    libelle: Chaque prof voit les adhérents de son sport, et seulement eux
+    echec:
+      voit-autre: "{prof} (prof de {sport}) voit encore {adherent}, inscrit en {autre}."
+      ne-voit-pas: "{prof} (prof de {sport}) ne voit pas {adherent}, pourtant inscrit en {sport}."
+      pas-dans-profs: "{prof} ne voit pas les bons adhérents, et n'est pas dans la table Profs avec le sport {sport} : vos règles ne peuvent pas savoir quel est son sport."
+      formule: "Une condition ne se calcule pas : {erreur}"
+      structure: Je ne trouve plus la table des adhérents ou sa colonne Sport.
+  bureau-voit-tout:
+    libelle: La présidente et le trésorier voient tous les adhérents
+    echec:
+      defaut: "{qui} ne voit que {n} adhérent(s) sur {total}."
+      formule: "Une condition ne se calcule pas : {erreur}"
+      structure: Je ne trouve plus la table des adhérents.
+  reglement-cache:
+    libelle: Les profs ne voient pas la colonne Règlement ; la présidente et le trésorier la voient
+    echec:
+      defaut: "{prof} voit encore la colonne {colonne}."
+      bureau: "{qui} ne voit plus la colonne {colonne}."
+      structure: Je ne trouve plus la colonne Règlement des adhérents.
+  reglement-tresorier:
+    libelle: Seul le trésorier modifie le règlement
+    echec:
+      defaut: "Le trésorier ne peut pas modifier la colonne Règlement de tous les adhérents."
+      prof: "{prof} peut encore modifier la colonne {colonne}."
+      structure: Je ne trouve plus la colonne Règlement des adhérents.
+  profs-travaillent:
+    libelle: Les profs peuvent toujours corriger la fiche de leurs adhérents
+    echec:
+      defaut: "{prof} ne peut plus modifier le nom de ses adhérents : vos règles verrouillent trop."
+      structure: Je ne trouve plus la table des adhérents.
+  suit-les-donnees:
+    libelle: Un nouveau prof, ou un adhérent qui change de sport, est pris en compte sans retoucher les règles
+    echec:
+      nouvelle: "J'ai ajouté {prof}, une deuxième prof de judo, dans la table Profs : elle ne voit pas seulement les judokas. Appuyez-vous sur la table Profs (un attribut utilisateur), pas sur une liste d'e-mails."
+      marie: "J'ai passé Marie du judo au tennis : les profs ne voient pas les bons adhérents. Comparez le sport de la ligne (rec.Sport), pas des numéros de lignes."
+      structure: Je ne trouve plus la table Profs.
+      mutation: La vérification n'a pas pu ajouter un prof. Vérifiez que la table Profs existe toujours.
+erreurs:
+  pas-attribut: "Une condition utilise un attribut (user.Prof…) qui n'existe pas encore. Créez-le dans **Attributs utilisateur**, à partir de la table Profs et de sa colonne E-mail."
+  formule: "Une condition contient une faute. Les mots-clés s'écrivent en anglais et en majuscules : OWNER, EDITOR, VIEWER."
+  regle-par-defaut: "Une règle est dans les **Règles par défaut** : elle s'applique à toutes les tables, adhérents compris. Mettez-la sur les tables Sports et Profs."
+  bureau-bloque: "Le trésorier, qui n'est pas prof, ne voit plus les adhérents : pour lui, user.Prof est vide. Commencez la condition par « user.Prof and »."
+  reglement-visible: "Les profs voient encore la colonne Règlement. Ajoutez, sur cette colonne, une règle qui leur refuse aussi la lecture."
+indices:
+  - "Quatre besoins, quatre réglages : un attribut utilisateur pour reconnaître les profs, une règle de table, une règle de lignes, des règles de colonne."
+  - "**Attributs utilisateur** : Prof (table Profs, colonne E-mail). Puis **Ajouter des règles** pour Sports, Profs, Adherents, et Adherents › Règlement."
+  - "Ajoutez Julien dans la page Profs. Sports et Profs : `user.Access != OWNER` › Modifier, Créer, Supprimer ✕. Adherents : `user.Prof and rec.Sport != user.Prof.Sport` › Lire, Modifier, Supprimer ✕. Colonne Règlement : `user.Prof` › Lire, Modifier ✕ ; puis `user.Email != \"marc.lefevre@exemple.fr\"` › Modifier ✕."
+repere: page:Profs
+etapes:
+  page-profs: Ouvrez la page Profs.
+  ajouter-julien: "Ajoutez Julien Faure, julien.faure@exemple.fr, Natation."
+  attribut: "Attribut utilisateur Prof : la ligne de la table Profs dont l'e-mail est celui de la personne."
+  tables: "Sports et Profs : user.Access != OWNER, Modifier, Créer et Supprimer refusés."
+  lignes: "Adherents : user.Prof and rec.Sport != user.Prof.Sport, Lire, Modifier et Supprimer refusés."
+  colonne: "Colonne Règlement : user.Prof refuse Lire et Modifier ; puis user.Email != l'e-mail du trésorier refuse Modifier."
+reussite: |
+  Le Relais Sportif peut ouvrir son document aux profs en toute confiance. Vous savez protéger une table, cloisonner des lignes, masquer ou verrouiller une colonne, et vérifier le tout avec « Voir en tant que ».

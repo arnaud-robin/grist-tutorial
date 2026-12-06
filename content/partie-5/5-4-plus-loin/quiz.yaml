@@ -1,0 +1,49 @@
+- question: Le club veut afficher ses cours sur un calendrier, par semaine. Que faut-il ?
+  options:
+    - texte: Une vue personnalisée, avec le widget calendrier.
+      correct: true
+      explication: "Ajouter une vue à la page › Personnalisée, puis le widget Calendar : chaque ligne devient un événement."
+    - texte: Un graphique.
+      explication: Un graphique montre des quantités (des barres, des courbes), pas des événements dans le temps.
+    - texte: Un tableur à côté de Grist.
+      explication: "Inutile de recopier les données ailleurs : la vue personnalisée les lit directement dans la table."
+
+- question: En ajoutant un widget, Grist vous demande quel accès lui donner à vos données. Que faire ?
+  options:
+    - texte: N'accorder que l'accès dont il a besoin.
+      correct: true
+      explication: Un widget est un programme chargé depuis une adresse. Comme pour une personne, on donne le moins de droits possible.
+    - texte: Toujours accorder l'accès complet, pour être tranquille.
+      explication: Un widget qui n'a besoin que de lire une table n'a pas à pouvoir modifier tout le document.
+    - texte: Refuser tout accès, le widget fonctionnera quand même.
+      explication: Sans accès aux données, la plupart des widgets n'ont rien à afficher.
+
+- question: "Quelle est la différence entre l'API et un webhook ?"
+  options:
+    - texte: Avec l'API, un programme vient lire ou modifier les données ; avec un webhook, c'est Grist qui prévient un autre service quand des lignes changent.
+      correct: true
+      explication: L'API, c'est l'autre logiciel qui demande. Le webhook, c'est Grist qui envoie.
+    - texte: Ce sont deux noms pour la même chose.
+      explication: Ils vont dans des sens opposés, et se règlent à des endroits différents.
+    - texte: L'API sert aux formules, le webhook aux règles d'accès.
+      explication: "Ni l'un ni l'autre ne concerne les formules ou les règles d'accès : ils relient Grist à d'autres logiciels."
+
+- question: Un collègue vous demande votre clé d'API pour relier son outil à votre document. Que faire ?
+  options:
+    - texte: Ne pas la donner, comme un mot de passe.
+      correct: true
+      explication: La clé donne vos droits sur tous vos documents. Votre collègue doit utiliser son propre compte, avec ses propres droits.
+    - texte: La lui envoyer par mail.
+      explication: "Un mail se transfère et s'archive : la clé pourrait fuiter. Et elle donne bien plus que l'accès à ce document."
+    - texte: L'écrire dans une cellule du document partagé.
+      explication: Toute personne qui a accès au document pourrait la lire, et agir en votre nom.
+
+- question: L'assistant de formules vous propose une formule. Que faire avant de l'adopter ?
+  options:
+    - texte: La relire, et vérifier son résultat sur quelques lignes.
+      correct: true
+      explication: L'assistant peut se tromper. Vous restez responsable de ce que calcule votre document.
+    - texte: Rien, l'assistant ne se trompe pas.
+      explication: Une proposition d'intelligence artificielle peut être fausse, ou juste sur un cas et fausse sur un autre.
+    - texte: La recopier dans toutes les colonnes du document.
+      explication: Une formule répond à un besoin précis. Vérifiez-la là où vous en avez besoin.

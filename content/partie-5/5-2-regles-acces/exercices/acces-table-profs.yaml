@@ -1,0 +1,57 @@
+titre: Protéger la table des profs
+type: pas-a-pas
+duree: 10
+consigne: |
+  Julien Faure arrive au club pour donner les cours de natation. La présidente, Claire, l'inscrit dans la table **Profs**, puis fait en sorte qu'elle seule puisse modifier cette table. Le trésorier et les profs la consultent, sans la changer.
+
+  1. Dans Grist, ouvrez la page **Profs** et ajoutez une ligne : **Julien Faure**, **julien.faure@exemple.fr**, sport **Natation**.
+  2. Ouvrez l'onglet **Règles d'accès (simulateur)**, en haut du panneau. Dans **Ajouter des règles**, choisissez la table **Profs**, sans colonne, puis cliquez sur **Ajouter**.
+  3. Dans la condition de la nouvelle règle, tapez `user.Access != OWNER`, puis appuyez sur Entrée.
+  4. Cliquez sur les cases **Modifier**, **Créer** et **Supprimer** jusqu'à voir une croix (refusé). Laissez **Lire** vide.
+
+  Vérifiez avec **Voir en tant que** : choisissez Julien, puis Claire.
+criteres:
+  julien-ajoute:
+    libelle: Julien Faure est dans la table Profs, avec son e-mail et le sport Natation
+    echec:
+      defaut: "Je ne trouve pas l'e-mail julien.faure@exemple.fr dans la table Profs."
+      sport: "Julien est bien dans la table Profs, mais son sport n'est pas Natation."
+  editeurs-bloques:
+    libelle: Le trésorier et les profs ne peuvent ni modifier, ni ajouter, ni supprimer un prof
+    echec:
+      defaut: "{qui} peut encore {action} une ligne de la table Profs."
+      formule: "Une condition ne se calcule pas : {erreur}"
+      structure: Je ne trouve plus la table des profs.
+  tous-lisent:
+    libelle: Tout le monde voit encore toute la table Profs
+    echec:
+      defaut: "{qui} ne voit plus toute la table Profs : la lecture ne doit pas être refusée."
+      structure: Je ne trouve plus la table des profs.
+  presidente-modifie:
+    libelle: La présidente peut toujours modifier la table Profs
+    echec:
+      defaut: "La présidente ne peut plus modifier la table Profs : votre règle s'applique aussi à elle."
+      structure: Je ne trouve plus la table des profs.
+  adherents-libres:
+    libelle: Les profs peuvent toujours modifier les adhérents
+    echec:
+      defaut: "{qui} ne peut plus modifier les adhérents : la règle doit porter sur la table Profs seulement."
+      structure: Je ne trouve plus la table des adhérents.
+erreurs:
+  formule: "Une condition contient une faute : après « user. », le nom doit être exactement Access, Email, ou celui d'un attribut. Le message sous la condition indique le mot en cause."
+  regle-par-defaut: "Votre règle est dans les **Règles par défaut** : elle s'applique à toutes les tables, donc aussi aux adhérents. Mettez-la sur la table Profs."
+  lecture-refusee: "Vous avez aussi refusé **Lire** : les profs ne voient plus du tout la table Profs. Laissez la case Lire vide."
+  presidente-aussi: "Votre règle s'applique à tout le monde, présidente comprise. Écrivez la condition `user.Access != OWNER` pour qu'elle ne vise que les autres."
+indices:
+  - Une règle de table se pose sur la table Profs, avec une condition qui désigne « tout le monde sauf la propriétaire ».
+  - "Onglet **Règles d'accès (simulateur)** › **Ajouter des règles** › table **Profs** › **Ajouter**."
+  - "Ajoutez d'abord Julien dans la page Profs. Puis, condition `user.Access != OWNER`, avec Modifier ✕, Créer ✕, Supprimer ✕, et Lire laissé vide."
+repere: page:Profs
+etapes:
+  page-profs: Ouvrez la page Profs.
+  ajouter-julien: "Ajoutez Julien Faure, julien.faure@exemple.fr, Natation."
+  ajouter-regles: "Règles d'accès › Ajouter des règles › table Profs, sans colonne : une règle vide apparaît."
+  condition: "La condition user.Access != OWNER désigne toute personne qui n'est pas propriétaire."
+  permissions: "Modifier, Créer et Supprimer : refusés. Lire reste libre : tout le monde consulte la table."
+reussite: |
+  Julien est inscrit, et la table des profs est protégée : seule la présidente la modifie, tout le monde la consulte. Une règle de table, c'est une condition et quatre permissions.

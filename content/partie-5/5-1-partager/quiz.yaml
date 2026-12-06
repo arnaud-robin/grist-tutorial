@@ -1,0 +1,59 @@
+- question: Marc, le trésorier, doit noter les règlements dans le document du club. Quel rôle lui donner ?
+  options:
+    - texte: Éditeur.
+      correct: true
+      explication: Il doit modifier des données, mais n'a pas besoin de gérer le partage.
+    - texte: Lecteur.
+      explication: Un lecteur ne peut rien modifier. Marc ne pourrait pas noter les règlements.
+    - texte: Propriétaire.
+      explication: "Cela marcherait, mais c'est plus que nécessaire : il pourrait aussi changer le partage et supprimer le document."
+
+- question: Claire invite un nouveau prof sur l'instance Grist de l'administration. Que se passe-t-il ?
+  options:
+    - texte: Le prof a accès au document, mais il ne reçoit pas de mail. Claire doit le prévenir et lui envoyer le lien.
+      correct: true
+      explication: Sur cette instance, l'invitation n'envoie pas de mail. Sans message de Claire, le prof ne saura pas qu'il a accès.
+    - texte: Le prof reçoit un mail avec le lien du document.
+      explication: Ce n'est pas le cas sur l'instance de l'administration. C'est un piège fréquent.
+    - texte: Le prof doit d'abord accepter une demande dans Grist avant d'avoir accès.
+      explication: Non, l'accès est donné tout de suite. Il doit seulement se connecter avec l'adresse invitée.
+
+- question: Qui peut inviter de nouvelles personnes sur un document ?
+  options:
+    - texte: Un propriétaire.
+      correct: true
+      explication: Gérer le partage est réservé aux propriétaires.
+    - texte: Tout éditeur.
+      explication: Un éditeur modifie le document, mais ne gère pas son partage.
+    - texte: Toute personne qui a le lien.
+      explication: Avoir le lien ne donne aucun droit de partage. Et sans invitation ni lien public, il ne donne même pas accès.
+
+- question: Le club veut publier les horaires des cours sur son site. Le document contient aussi la liste des adhérents. Que faire ?
+  options:
+    - texte: Mettre les horaires dans un document à part, et activer le lien public sur ce document seulement.
+      correct: true
+      explication: Les données personnelles des adhérents restent protégées. Des règles d'accès bien vérifiées seraient une autre solution.
+    - texte: Activer le lien public sur le document du club.
+      explication: Toute personne qui aurait le lien verrait les noms et e-mails des adhérents. Jamais de données personnelles en lien public.
+    - texte: Inviter chaque visiteur du site comme lecteur.
+      explication: "Impossible en pratique : on ne connaît pas les visiteurs à l'avance."
+
+- question: Pourquoi est-il conseillé d'avoir au moins deux propriétaires ?
+  options:
+    - texte: Si la seule propriétaire est absente ou change de poste, plus personne ne peut gérer le partage.
+      correct: true
+      explication: Un deuxième propriétaire évite qu'un document reste bloqué.
+    - texte: Parce qu'un document ne peut être modifié que si deux propriétaires sont connectés.
+      explication: Non, une seule personne suffit pour modifier un document.
+    - texte: Pour que les modifications soient validées par deux personnes.
+      explication: Grist n'a pas de validation à deux. Chaque modification est enregistrée tout de suite.
+
+- question: Sophie, prof de tennis, filtre la liste des adhérents sur le tennis sans enregistrer le filtre. Que voient les autres ?
+  options:
+    - texte: Rien ne change pour eux.
+      correct: true
+      explication: Un filtre non enregistré ne vaut que pour la personne qui l'a posé.
+    - texte: Ils ne voient plus que les joueurs de tennis.
+      explication: Ce serait le cas d'un filtre enregistré. Un filtre pour soi ne dérange personne.
+    - texte: Les autres adhérents sont supprimés.
+      explication: Un filtre masque des lignes à l'écran ; il ne supprime rien.

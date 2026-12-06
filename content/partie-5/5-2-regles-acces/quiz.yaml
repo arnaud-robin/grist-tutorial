@@ -1,0 +1,59 @@
+- question: Karim est éditeur du document du club. Sans aucune règle d'accès, que peut-il faire ?
+  options:
+    - texte: Lire et modifier toutes les tables, toutes les lignes et toutes les colonnes.
+      correct: true
+      explication: Le rôle vaut pour tout le document. Ce sont les règles d'accès qui permettent de le restreindre.
+    - texte: Lire seulement les adhérents de son sport.
+      explication: Il faudrait pour cela une règle de lignes. Sans règle, un éditeur voit tout.
+    - texte: Lire, mais rien modifier.
+      explication: C'est le rôle de lecteur. Un éditeur peut modifier.
+
+- question: "Que veut dire la condition `user.Access != OWNER` ?"
+  options:
+    - texte: La personne connectée n'est pas propriétaire du document.
+      correct: true
+      explication: "`user.Access` donne le rôle de la personne, et `!=` veut dire « différent de »."
+    - texte: La ligne n'appartient pas à la personne connectée.
+      explication: "La condition ne parle pas de la ligne : il faudrait `rec` pour cela."
+    - texte: La personne n'a pas encore ouvert le document.
+      explication: Le rôle ne dépend pas de ce que la personne a ouvert. Il est fixé par le partage.
+
+- question: "Dans une condition, que désigne `rec` ?"
+  options:
+    - texte: La ligne dont il est question.
+      correct: true
+      explication: "`rec.Sport` est le sport de cette ligne. Une règle avec `rec` s'applique ligne par ligne."
+    - texte: La personne connectée.
+      explication: "C'est `user`."
+    - texte: L'enregistrement de la personne dans la table Profs.
+      explication: "C'est un attribut utilisateur, par exemple `user.Prof`."
+
+- question: Pourquoi créer un attribut utilisateur Prof, plutôt qu'une règle par prof avec son e-mail ?
+  options:
+    - texte: Une seule règle sert pour tous les profs, et un nouveau prof n'a qu'à être ajouté à la table Profs.
+      correct: true
+      explication: L'organisation reste dans une table ordinaire, tenue à jour comme le reste. Les règles ne bougent plus.
+    - texte: Parce que Grist interdit d'écrire un e-mail dans une condition.
+      explication: "C'est permis : `user.Email == \"…\"` fonctionne. C'est seulement plus long à maintenir."
+    - texte: Pour que les profs puissent modifier eux-mêmes les règles d'accès.
+      explication: Seuls les propriétaires modifient les règles d'accès.
+
+- question: "Une règle sur la colonne Règlement refuse Modifier à tous sauf au trésorier. Une règle sur toute la table Adherents autorise Modifier aux profs. Un prof peut-il modifier le règlement ?"
+  options:
+    - texte: Non, la règle de la colonne passe avant celle de la table.
+      correct: true
+      explication: Les règles de colonne sont lues en premier. La première qui répond gagne.
+    - texte: Oui, la règle de la table est plus générale, elle l'emporte.
+      explication: C'est l'inverse. La règle la plus précise, celle de la colonne, est lue d'abord.
+    - texte: Cela dépend de l'ordre de création des règles.
+      explication: L'ordre compte à l'intérieur d'une même section. Entre une colonne et sa table, la colonne passe toujours d'abord.
+
+- question: Comment être sûr que vos règles font ce que vous voulez ?
+  options:
+    - texte: Utiliser « Voir en tant que » avec plusieurs personnes.
+      correct: true
+      explication: Vous voyez le document exactement comme chacune le verrait. Vérifiez quelqu'un qui voit tout, quelqu'un qui voit une partie, et quelqu'un qui ne doit rien changer.
+    - texte: Relire les formules attentivement.
+      explication: C'est utile, mais une condition juste en apparence peut viser trop de monde, ou pas assez. Seul l'essai le montre.
+    - texte: Attendre qu'un collègue signale un problème.
+      explication: Il serait trop tard si des données personnelles ont été vues.

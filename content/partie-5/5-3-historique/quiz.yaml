@@ -1,0 +1,59 @@
+- question: Vous venez de supprimer une ligne par erreur. Quel est le moyen le plus rapide de la récupérer ?
+  options:
+    - texte: Cliquer sur Annuler (ou Ctrl + Z).
+      correct: true
+      explication: Annuler défait votre dernière action, tout de suite.
+    - texte: Remplacer le document par l'instantané de la veille.
+      explication: Cela marcherait, mais vous perdriez aussi tout le travail fait depuis, le vôtre et celui des autres.
+    - texte: Ressaisir la ligne à la main.
+      explication: C'est long, et vous risquez une erreur. Annuler la remet exactement comme elle était.
+
+- question: Le règlement d'Hugo est passé à « En attente » et personne ne sait pourquoi. Où chercher ?
+  options:
+    - texte: "Dans Outils › Historique du document, onglet Activité."
+      correct: true
+      explication: L'activité montre qui a fait la modification, quand, et la valeur d'avant.
+    - texte: Dans le bouton Annuler.
+      explication: Annuler ne concerne que vos propres actions, et ne dit pas qui a fait quoi.
+    - texte: Dans les règles d'accès.
+      explication: Les règles disent qui peut modifier, pas qui a modifié.
+
+- question: Un collègue a fait une erreur hier. Pouvez-vous l'annuler avec le bouton Annuler ?
+  options:
+    - texte: Non, Annuler ne défait que vos propres actions récentes.
+      correct: true
+      explication: Pour l'erreur d'un collègue, retrouvez-la dans l'historique, puis corrigez-la, ou repartez d'un instantané.
+    - texte: Oui, Annuler défait toutes les actions du document, quel que soit leur auteur.
+      explication: Non. Annuler défait seulement vos dernières actions, dans la session en cours.
+    - texte: Oui, à condition d'être propriétaire.
+      explication: Le rôle ne change rien au bouton Annuler.
+
+- question: Qu'est-ce qu'un instantané ?
+  options:
+    - texte: Une sauvegarde automatique du document entier, faite régulièrement par Grist.
+      correct: true
+      explication: Vous n'avez rien à faire. On peut l'ouvrir, le comparer au document actuel, ou en repartir.
+    - texte: Une capture d'écran du document.
+      explication: Un instantané est un vrai document, avec ses données et ses formules, pas une image.
+    - texte: Une copie que l'on fait à la main avant une modification.
+      explication: Ça, c'est plutôt une copie de travail ou un téléchargement.
+
+- question: Vous voulez réorganiser les tables du club sans gêner le trésorier qui saisit des règlements. Que faire ?
+  options:
+    - texte: Travailler sur une copie, puis reporter les changements une fois au point.
+      correct: true
+      explication: L'original n'est pas touché pendant vos essais. Vous décidez ensuite de garder ou non vos changements.
+    - texte: Réorganiser directement le document, le trésorier s'adaptera.
+      explication: Renommer ou supprimer des colonnes pendant qu'il saisit risque de le perturber, voire de lui faire perdre son travail.
+    - texte: Retirer l'accès du trésorier pendant ce temps.
+      explication: Cela bloque son travail sans raison. Une copie de travail suffit.
+
+- question: Vous téléchargez le fichier `.grist` du club pour le garder en sauvegarde. Que faut-il savoir ?
+  options:
+    - texte: Il contient toutes les données, y compris les données personnelles des adhérents. Il faut le ranger dans un espace protégé.
+      correct: true
+      explication: Une sauvegarde mérite la même protection que le document lui-même.
+    - texte: Il ne contient que la structure, sans les données.
+      explication: Non, le fichier contient tout le document, données comprises.
+    - texte: Il n'est lisible que par vous.
+      explication: Toute personne qui a le fichier peut l'ouvrir dans Grist. Il n'y a pas de règle d'accès qui protège un fichier téléchargé.

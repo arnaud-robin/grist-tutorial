@@ -1,0 +1,6 @@
+- question: La personne invitée me dit qu'elle ne voit pas le document. Pourquoi ?
+  reponse: Le plus souvent, elle s'est connectée avec une autre adresse e-mail que celle que vous avez invitée. Vérifiez l'adresse dans la fenêtre de partage, et demandez-lui avec quelle adresse elle se connecte. Envoyez-lui aussi le lien du document.
+- question: Puis-je partager un document avec quelqu'un d'extérieur à l'administration ?
+  reponse: Cela dépend des règles de votre instance Grist et de votre service. Avant de partager des données hors de l'administration, renseignez-vous auprès de votre responsable et de votre délégué à la protection des données.
+- question: Comment retirer l'accès à quelqu'un qui a quitté le service ?
+  reponse: "Ouvrez **Partager › Gérer les utilisateurs**, retirez la personne de la liste, puis enregistrez. Pensez à le faire à chaque départ : c'est un oubli fréquent."

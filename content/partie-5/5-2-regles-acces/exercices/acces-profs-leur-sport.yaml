@@ -1,0 +1,58 @@
+titre: Chaque prof ne voit que ses adhérents
+type: a-vous
+duree: 15
+consigne: |
+  Lina Roux (lina.roux@exemple.fr) commence lundi les cours de yoga. Inscrivez-la d'abord dans la table **Profs**.
+
+  Ensuite, chaque prof ne doit voir, dans la table **Adherents**, que les adhérents **de son sport** : Karim (judo) ne voit que les judokas, Lina que les yogis… La présidente et le trésorier, eux, voient toujours tous les adhérents.
+
+  Vos règles doivent s'appuyer sur la table Profs : le jour où un autre prof arrive, il suffira de l'y ajouter, sans retoucher les règles.
+
+  Réglez cela dans l'onglet **Règles d'accès (simulateur)**, et vérifiez avec **Voir en tant que**.
+criteres:
+  lina-ajoutee:
+    libelle: Lina Roux est dans la table Profs, avec son e-mail et le sport Yoga
+    echec:
+      defaut: "Je ne trouve pas l'e-mail lina.roux@exemple.fr dans la table Profs."
+      sport: "Lina est bien dans la table Profs, mais son sport n'est pas Yoga."
+  profs-leur-sport:
+    libelle: Chaque prof voit les adhérents de son sport, et seulement eux
+    echec:
+      voit-autre: "{prof} (prof de {sport}) voit encore {adherent}, inscrit en {autre}."
+      ne-voit-pas: "{prof} (prof de {sport}) ne voit pas {adherent}, pourtant inscrit en {sport}."
+      pas-dans-profs: "{prof} ne voit pas les bons adhérents, et n'est pas dans la table Profs avec le sport {sport} : vos règles ne peuvent pas savoir quel est son sport."
+      formule: "Une condition ne se calcule pas : {erreur}"
+      structure: Je ne trouve plus la table des adhérents ou sa colonne Sport.
+  bureau-voit-tout:
+    libelle: La présidente et le trésorier voient tous les adhérents
+    echec:
+      defaut: "{qui} ne voit que {n} adhérent(s) sur {total}. Votre règle ne doit viser que les profs."
+      formule: "Une condition ne se calcule pas : {erreur}"
+      structure: Je ne trouve plus la table des adhérents.
+  suit-les-donnees:
+    libelle: Un nouveau prof, ou un adhérent qui change de sport, est pris en compte sans retoucher les règles
+    echec:
+      nouvelle: "J'ai ajouté {prof}, une deuxième prof de judo, dans la table Profs : elle ne voit pas seulement les judokas. Vos règles doivent s'appuyer sur la table Profs (un attribut utilisateur), pas sur une liste d'e-mails."
+      marie: "J'ai passé Marie du judo au tennis : les profs ne voient pas les bons adhérents. La règle doit comparer le sport de la ligne (rec.Sport), pas une liste de lignes."
+      structure: Je ne trouve plus la table Profs.
+      mutation: La vérification n'a pas pu ajouter un prof. Vérifiez que la table Profs existe toujours.
+erreurs:
+  pas-attribut: "Votre condition utilise un attribut (user.Prof…) qui n'existe pas encore. Créez-le dans **Attributs utilisateur** : il retrouve la ligne de la table Profs dont l'e-mail est celui de la personne."
+  attribut-mauvaise-colonne: "Votre attribut utilisateur ne retrouve aucun prof : il doit comparer l'e-mail de la personne avec la colonne **E-mail** de la table Profs."
+  formule: "Une condition contient une faute de nom. Vérifiez chaque mot après un point : rec.Sport, user.Prof.Sport."
+  profs-ne-voient-rien: "Les profs ne voient plus aucun adhérent : votre condition ne regarde pas la ligne. Ajoutez la comparaison des sports : rec.Sport != user.Prof.Sport."
+  bureau-bloque: "Le trésorier, qui n'est pas prof, ne voit plus personne : pour lui, user.Prof est vide. Commencez la condition par « user.Prof and » pour qu'elle ne vise que les profs."
+indices:
+  - "Il faut savoir, pour la personne connectée, quel est son sport : c'est le rôle d'un attribut utilisateur, qui va le chercher dans la table Profs."
+  - "**Attributs utilisateur** › un attribut nommé Prof, table **Profs**, colonne **E-mail**. Puis une règle sur la table **Adherents**."
+  - "Ajoutez Lina dans la page Profs. Attribut : Prof, Profs, E-mail. Règle sur Adherents : condition `user.Prof and rec.Sport != user.Prof.Sport`, avec Lire, Modifier et Supprimer refusés."
+repere: page:Profs
+etapes:
+  page-profs: Ouvrez la page Profs.
+  ajouter-lina: "Ajoutez Lina Roux, lina.roux@exemple.fr, Yoga."
+  attribut: "Attributs utilisateur : Prof, dans la table Profs, en comparant la colonne E-mail à l'e-mail de la personne."
+  ajouter-adherents: "Ajouter des règles › table Adherents, sans colonne."
+  condition: "Condition : user.Prof and rec.Sport != user.Prof.Sport, « c'est un prof, et la ligne n'est pas de son sport »."
+  permissions: "Lire, Modifier et Supprimer : refusés. Chaque prof ne voit plus que les adhérents de son sport."
+reussite: |
+  Chaque prof voit ses adhérents, et seulement eux. Comme la règle s'appuie sur la table Profs, accueillir un nouveau prof se fait en ajoutant une ligne, sans toucher aux règles.

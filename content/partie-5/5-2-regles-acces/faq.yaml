@@ -1,0 +1,6 @@
+- question: Les règles d'accès s'appliquent-elles aussi aux propriétaires ?
+  reponse: "Oui, si leur condition les vise. C'est pourquoi on écrit souvent `user.Access != OWNER` : la règle épargne les propriétaires. Un propriétaire peut toujours modifier les règles elles-mêmes, et donc retrouver l'accès."
+- question: Que voit une personne qui ouvre le document par le lien public ?
+  reponse: "Les règles s'appliquent aussi à elle. Elle est anonyme : Grist ne connaît pas son e-mail, elle n'a donc pas d'attribut utilisateur, et son rôle est celui donné au lien public. Vérifiez toujours ce cas avant d'activer un lien public."
+- question: Pourquoi ne pas simplement cacher la colonne dans la vue ?
+  reponse: "Cacher une colonne dans une vue ne protège rien : n'importe quel éditeur peut la réafficher, et elle reste visible dans les données source. Seule une règle d'accès empêche vraiment de voir ou de modifier une donnée."
