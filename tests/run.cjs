@@ -8,6 +8,7 @@
 // simulator, the exam scenarios, every page renders, internal links, and an
 // automatic accessibility check (axe-core).
 // Usage: npm run build && npm test [-- --exercice=relier-sport] [-- --headed] [-- --sans-a11y]
+//        [-- --lot=2/5] (one CI lot of exercises) [-- --sans-exercices] (everything else)
 const path = require('node:path');
 const fs = require('node:fs');
 const { chromium } = require('playwright');
@@ -107,7 +108,12 @@ async function testerExercice(page, id) {
   await page.waitForFunction(() => window.__fg.atelier.panneau.pret, null, { timeout: 60000 });
 
   // ---------- Exercises ----------
-  const ids = arg('exercice') ? [arg('exercice')] : await page.evaluate(() => [...window.__fg.CODES.keys()].filter((id) => !['chrono', 'reperage', 'modelisation'].includes(window.__fg.CODES.get(id).type)));
+  // --lot=k/n: only every n-th exercise, from the k-th (CI runs the lots in parallel), and nothing else.
+  // --sans-exercices: everything but the exercises (the CI's last lot).
+  const [lotK, lotN] = (arg('lot') ?? '1/1').split('/').map(Number);
+  const tous = arg('exercice') ? [arg('exercice')] : await page.evaluate(() => [...window.__fg.CODES.keys()].filter((id) => !['chrono', 'reperage', 'modelisation'].includes(window.__fg.CODES.get(id).type)));
+  const ids = process.argv.includes('--sans-exercices') ? [] : tous.filter((_, i) => i % lotN === lotK - 1);
+  if (arg('lot')) console.log(`Lot ${lotK}/${lotN} : ${ids.length} exercice(s) sur ${tous.length}`);
   for (const id of ids) {
     console.log(`[exercice] ${id}`);
     const t0 = Date.now();
@@ -120,7 +126,7 @@ async function testerExercice(page, id) {
     }
     console.log(`    (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
   }
-  if (arg('exercice')) return fin();
+  if (arg('exercice') || arg('lot')) return fin();
 
   // ---------- Exercises without Grist checks: Repérage, Modélisation, Défi chrono ----------
   // Repérage and Modélisation unfold inline, in their chapter; the chrono plays in the panel.
