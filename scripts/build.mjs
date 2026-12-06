@@ -52,12 +52,14 @@ const D = 'node_modules/@gouvfr/dsfr/dist';
 mkdirSync(`${out}/dsfr/utility/icons`, { recursive: true });
 for (const f of ['dsfr.min.css', 'dsfr.module.min.js', 'dsfr.nomodule.min.js', 'dsfr.print.min.css']) copyFileSync(`${D}/${f}`, `${out}/dsfr/${f}`);
 copyFileSync(`${D}/utility/icons/icons.min.css`, `${out}/dsfr/utility/icons/icons.min.css`);
-for (const d of ['fonts', 'icons', 'favicon']) cpSync(`${D}/${d}`, `${out}/dsfr/${d}`, { recursive: true });
+for (const d of ['fonts', 'icons', 'favicon', 'artwork']) cpSync(`${D}/${d}`, `${out}/dsfr/${d}`, { recursive: true });
 if (existsSync('captures')) cpSync('captures', `${out}/captures`, { recursive: true });
 if (fresh) {
   // Source maps are 90 MB and only useful to debug Grist itself.
   cpSync('node_modules/grist-static/dist', `${out}/grist`, { recursive: true, filter: (p) => !p.endsWith('.map') });
 }
+// Grist's iframe follows the course's light or dark theme, not the system's.
+writeFileSync(`${out}/grist/latest.js`, readFileSync('src/grist/theme-iframe.js', 'utf8') + '\n' + readFileSync('node_modules/grist-static/dist/latest.js', 'utf8'));
 // The service worker caches what was loaded once (offline reading).
 writeFileSync(`${out}/version.json`, JSON.stringify({ build: Date.now() }));
 console.log(`Site construit dans ${out}${fresh ? ' (avec une copie de grist-static)' : ''}`);

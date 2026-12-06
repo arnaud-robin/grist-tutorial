@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="fr" data-fr-scheme="light">
+<html lang="fr" data-fr-scheme="system">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Formation Grist</title>
   <meta name="description" content="Un cours en ligne gratuit et autonome pour apprendre Grist, avec des exercices vérifiés automatiquement dans un vrai Grist, dans votre navigateur.">
   <meta name="theme-color" content="#000091">
+  <!-- The theme chosen in « Paramètres d'affichage » (or the system's), set before the page is drawn. -->
+  <script>try { var s = localStorage.getItem('scheme'); if (s !== 'light' && s !== 'dark') s = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.setAttribute('data-fr-theme', s); } catch (e) {}</script>
   <link rel="stylesheet" href="dsfr/dsfr.min.css">
   <link rel="stylesheet" href="dsfr/utility/icons/icons.min.css">
   <link rel="stylesheet" href="dsfr/dsfr.print.min.css" media="print">
@@ -103,11 +105,54 @@
           <li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="#/page/accessibilite">Accessibilité : partiellement conforme</a></li>
           <li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="#/page/donnees-personnelles">Données personnelles</a></li>
           <li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="#/page/a-propos">À propos</a></li>
+          <li class="fr-footer__bottom-item"><button type="button" class="fr-footer__bottom-link fr-icon-theme-fill fr-btn--icon-left" aria-controls="fr-theme-modal" data-fr-opened="false">Paramètres d'affichage</button></li>
         </ul>
         <div class="fr-footer__bottom-copy"><p>Code et contenu publiés en open source.</p></div>
       </div>
     </div>
   </footer>
+  <dialog id="fr-theme-modal" class="fr-modal" aria-labelledby="fr-theme-modal-title">
+    <div class="fr-container fr-container--fluid fr-container-md">
+      <div class="fr-grid-row fr-grid-row--center">
+        <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
+          <div class="fr-modal__body">
+            <div class="fr-modal__header">
+              <button type="button" class="fr-btn--close fr-btn" aria-controls="fr-theme-modal" title="Fermer">Fermer</button>
+            </div>
+            <div class="fr-modal__content">
+              <h1 id="fr-theme-modal-title" class="fr-modal__title">Paramètres d'affichage</h1>
+              <div id="fr-display" class="fr-form-group fr-display">
+                <fieldset class="fr-fieldset" id="fg-theme-choix" aria-labelledby="fg-theme-legende">
+                  <legend class="fr-fieldset__legend--regular fr-fieldset__legend" id="fg-theme-legende">Choisissez un thème pour personnaliser l'apparence du site. Grist, à droite, suit le même thème.</legend>
+                  <div class="fr-fieldset__element">
+                    <div class="fr-radio-group fr-radio-rich">
+                      <input value="light" type="radio" id="fr-radios-theme-light" name="fr-radios-theme">
+                      <label class="fr-label" for="fr-radios-theme-light">Thème clair</label>
+                      <div class="fr-radio-rich__img"><svg aria-hidden="true" class="fr-artwork" viewBox="0 0 80 80" width="80px" height="80px"><use class="fr-artwork-decorative" href="dsfr/artwork/pictograms/environment/sun.svg#artwork-decorative"></use><use class="fr-artwork-minor" href="dsfr/artwork/pictograms/environment/sun.svg#artwork-minor"></use><use class="fr-artwork-major" href="dsfr/artwork/pictograms/environment/sun.svg#artwork-major"></use></svg></div>
+                    </div>
+                  </div>
+                  <div class="fr-fieldset__element">
+                    <div class="fr-radio-group fr-radio-rich">
+                      <input value="dark" type="radio" id="fr-radios-theme-dark" name="fr-radios-theme">
+                      <label class="fr-label" for="fr-radios-theme-dark">Thème sombre</label>
+                      <div class="fr-radio-rich__img"><svg aria-hidden="true" class="fr-artwork" viewBox="0 0 80 80" width="80px" height="80px"><use class="fr-artwork-decorative" href="dsfr/artwork/pictograms/environment/moon.svg#artwork-decorative"></use><use class="fr-artwork-minor" href="dsfr/artwork/pictograms/environment/moon.svg#artwork-minor"></use><use class="fr-artwork-major" href="dsfr/artwork/pictograms/environment/moon.svg#artwork-major"></use></svg></div>
+                    </div>
+                  </div>
+                  <div class="fr-fieldset__element">
+                    <div class="fr-radio-group fr-radio-rich">
+                      <input value="system" type="radio" id="fr-radios-theme-system" name="fr-radios-theme">
+                      <label class="fr-label" for="fr-radios-theme-system">Système<span class="fr-hint-text">Utilise les paramètres système</span></label>
+                      <div class="fr-radio-rich__img"><svg aria-hidden="true" class="fr-artwork" viewBox="0 0 80 80" width="80px" height="80px"><use class="fr-artwork-decorative" href="dsfr/artwork/pictograms/system/system.svg#artwork-decorative"></use><use class="fr-artwork-minor" href="dsfr/artwork/pictograms/system/system.svg#artwork-minor"></use><use class="fr-artwork-major" href="dsfr/artwork/pictograms/system/system.svg#artwork-major"></use></svg></div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
   <div id="fg-annonce" class="fr-sr-only" aria-live="polite" role="status"></div>
   <script type="module" src="dsfr/dsfr.module.min.js"></script>
   <script nomodule src="dsfr/dsfr.nomodule.min.js"></script>

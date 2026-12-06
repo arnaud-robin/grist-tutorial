@@ -5,6 +5,7 @@
 //   #/chapitre/<id>[#sec]  a chapter or TP
 //   #/examen  #/attestation  #/glossaire  #/aide-memoire  #/recherche?q=
 //   #/progression  #/page/<id>  #/atelier?etat=<id>|exercice=<id> (captures, tests)
+import './theme';
 import '../generated/registre';
 import { ESSAYEZ, CAPTURES } from '../generated/registre';
 import { outilsCaptures } from './captures';
