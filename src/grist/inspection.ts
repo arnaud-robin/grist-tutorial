@@ -43,7 +43,7 @@ export interface Table {
 
 export type TypeVue = 'table' | 'fiche' | 'fiches' | 'graphique' | 'formulaire' | 'personnalisee' | 'autre';
 
-export interface Filtre { colonne: string; spec: any; epingle: boolean }
+export interface Filtre { colonne: string; spec: any; epingle: boolean; /** Row of _grist_Filters. */ ref?: number }
 
 export interface Vue {
   ref: number;
@@ -68,6 +68,26 @@ export interface Vue {
 }
 
 export interface Page { ref: number; nom: string; vues: Vue[] }
+
+/**
+ * A conditional style rule: on a column (shared by its widgets), on one
+ * widget's field, or on whole rows (stored on the table's raw section).
+ */
+export interface RegleStyle {
+  portee: 'colonne' | 'champ' | 'ligne';
+  table: string;
+  /** Column styled (colonne, champ). */
+  colonne?: string;
+  /** Widget of the field (champ) or section holding row rules (ligne). */
+  vue?: number;
+  formule: string;
+  /** Style applied: fillColor, textColor, fontBold… */
+  style: Record<string, any>;
+  /** Rows for which the rule is true right now. */
+  vraiPour: number[];
+  /** The hidden column holding the rule's formula. */
+  helper: number;
+}
 
 export interface Formulaire {
   vue: Vue;
@@ -224,7 +244,7 @@ export class InspectionDoc {
         champs: f.map((x: any) => colId(x.colRef)).filter(Boolean),
         champsRefs: f.map((x: any) => x.id),
         filtres: filters.filter((x: any) => x.viewSectionRef === s.id && x.filter).map((x: any) => ({
-          colonne: colId(x.colRef) ?? '?', spec: parseJSON(x.filter, {}), epingle: !!x.pinned,
+          colonne: colId(x.colRef) ?? '?', spec: parseJSON(x.filter, {}), epingle: !!x.pinned, ref: x.id,
         })),
         tri,
         liaison: s.linkSrcSectionRef ? {
@@ -279,15 +299,43 @@ export class InspectionDoc {
       const titre = (textes.find((t) => /^#{1,3}\s/.test(t)) ?? '').replace(/^#+\s*/, '');
       return {
         vue: v,
-        champs: f.map((x: any) => ({
-          colonne: cols.find((c: any) => c.id === x.colRef)?.colId ?? '?',
-          obligatoire: !!parseJSON(x.widgetOptions, {}).formRequired,
-        })),
+        champs: f.map((x: any) => {
+          const col = cols.find((c: any) => c.id === x.colRef);
+          // « Champ obligatoire » is stored on the column, unless the field has its own settings.
+          const propres = parseJSON(x.widgetOptions, {});
+          const opts = Object.keys(propres).length ? propres : parseJSON(col?.widgetOptions, {});
+          return { colonne: col?.colId ?? '?', obligatoire: !!opts.formRequired };
+        }),
         titre,
         description: textes.filter((t) => !/^#{1,3}\s/.test(t)).join('\n'),
         textes,
       };
     });
+  }
+
+  /** Every conditional style rule of the document, with the rows it applies to. */
+  reglesStyle(): RegleStyle[] {
+    const cols = this.meta('_grist_Tables_column');
+    const tabs = new Map(this.meta('_grist_Tables').map((t: any) => [t.id, t.tableId]));
+    const out: RegleStyle[] = [];
+    const ajouter = (portee: RegleStyle['portee'], rules: any, options: any, extra: Partial<RegleStyle>) => {
+      const styles = parseJSON(options, {}).rulesOptions ?? [];
+      liste(rules).forEach((ref: number, i: number) => {
+        const h = cols.find((c: any) => c.id === ref);
+        if (!h) return;
+        const table = tabs.get(h.parentId) ?? '';
+        const td = this.dd.getTable(table);
+        const vraiPour = td ? [...td.getRowIds()].filter((id: number) => { const v = td.getValue(id, h.colId); return !!v && !estErreur(v); }) : [];
+        out.push({ portee, table, formule: h.formula || '', style: styles[i] ?? {}, vraiPour, helper: h.id, ...extra });
+      });
+    };
+    for (const c of cols) if (liste(c.rules).length) ajouter('colonne', c.rules, c.widgetOptions, { colonne: c.colId });
+    for (const f of this.meta('_grist_Views_section_field')) {
+      if (!liste(f.rules).length) continue;
+      ajouter('champ', f.rules, f.widgetOptions, { colonne: cols.find((c: any) => c.id === f.colRef)?.colId, vue: f.parentId });
+    }
+    for (const sec of this.meta('_grist_Views_section')) if (liste(sec.rules).length) ajouter('ligne', sec.rules, sec.options, { vue: sec.id });
+    return out;
   }
 
   // ---------- Interface ----------
@@ -313,7 +361,8 @@ export class InspectionDoc {
     for (const s of this.p.gd.viewModel.viewSections().all()) {
       const af = s.activeFilters;
       const list = (typeof af === 'function' ? af() : af?.get?.()) || [];
-      const nonSaved = s.filterSpecChanged?.() || s.filterSpecChanged?.get?.();
+      const fsc = s.filterSpecChanged;
+      const nonSaved = typeof fsc === 'function' ? fsc() : fsc?.get?.();
       if (nonSaved) out.push({ vue: s.getRowId(), colonnes: list.map((f: any) => f.fieldOrColumn.colId()) });
     }
     return out;
