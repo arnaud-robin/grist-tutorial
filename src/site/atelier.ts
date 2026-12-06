@@ -18,6 +18,7 @@ import { AccesUI } from './acces-ui';
 import { lancerChrono } from './chrono';
 import { lancerReperage } from './reperage';
 import { lancerModelisation } from './modelisation';
+import { terminerExercice } from './exercice-integre';
 
 const LIBELLES_TYPES: Record<string, string> = {
   'pas-a-pas': 'Pas à pas', 'a-vous': 'À vous', debogage: 'Débogage', refonte: 'Refonte', reperage: 'Repérage',
@@ -57,6 +58,10 @@ export class Atelier {
   private arretAutre: (() => void) | null = null;
   /** Called when an exercise is passed or seen (to refresh the course). */
   onFin: (id: string) => void = () => {};
+  /** Called when an exercise opens or closes (to refresh the cards in the course). */
+  onChangement: () => void = () => {};
+  /** Called by « Continuer le cours » after a passed exercise: back to the text, after the exercise. */
+  onContinuer: (id: string) => void = () => {};
   examen: { onResultat(r: ResultatScenario[], session: SessionExercice): void; indice(): void } | null = null;
 
   constructor(root: HTMLElement) {
@@ -149,6 +154,7 @@ export class Atelier {
         if (exo.type === 'chrono') this.arretAutre = lancerChrono(this.autreBox, exo.texte as any, fin);
         else if (exo.type === 'reperage') this.arretAutre = lancerReperage(this.autreBox, exo.texte, fin, () => this.compterIndice());
         else this.arretAutre = lancerModelisation(this.autreBox, exo.texte, fin, () => this.compterIndice());
+        setTimeout(() => this.onChangement());
         return;
       }
 
@@ -169,6 +175,8 @@ export class Atelier {
           acces = (await chargerEtat(this.panneau, departDe(id))).acces;
         }
       } catch (e: any) { this.voiler(`L'exercice n'a pas pu se charger : ${e.message}`); throw e; }
+      // Closed (or replaced) while loading: nothing more to do.
+      if (this.exo !== exo || this.mode !== 'exercice') { this.voiler(null); return; }
       if (exo.acces?.depart && !acces?.ressources.length && !acces?.attributs.length) acces = structuredClone(exo.acces.depart);
       this.session = new SessionExercice(exo, this.panneau, acces);
       this.session.onChange(() => this.rendreEtat());
@@ -182,6 +190,7 @@ export class Atelier {
       this.panneau.focus();
       annoncer(`Exercice ouvert : ${exo.texte.titre}`);
     });
+    this.onChangement();
   }
 
   /** The state the next exercise starts from is this one's solution: the learner may continue with their own document. */
@@ -193,11 +202,17 @@ export class Atelier {
   }
 
   fermerExercice() {
+    const etait = this.mode === 'exercice';
     this.fermerSession();
     this.mode = 'vide';
     this.charge = '';
+    this.exo = null;
     this.tete.innerHTML = '';
+    if (etait) this.onChangement();
   }
+
+  /** The exercise currently open in the panel, if any. */
+  get exerciceOuvert(): string | null { return this.mode === 'exercice' ? this.exo?.id ?? null : null; }
 
   private fermerSession() {
     this.demo?.arreter();
@@ -233,11 +248,7 @@ export class Atelier {
   private terminer(statut: 'reussi' | 'vu') {
     if (!this.exo) return;
     const id = this.exo.id;
-    maj((p) => {
-      const e = p.exercices[id];
-      if (e && e.statut !== 'reussi') { e.statut = statut; e.date = new Date().toISOString(); }
-      if (p.travail?.exercice === id && statut === 'reussi') delete p.travail;
-    });
+    terminerExercice(id, statut);
     this.onFin(id);
   }
 
@@ -253,6 +264,8 @@ export class Atelier {
   }
 
   quitter = () => { this.fermerExercice(); this.onQuitter(); };
+  /** Done: close the exercise and go back to the course, just after it. */
+  continuer = () => { const id = this.exo?.id; this.quitter(); if (id) this.onContinuer(id); };
   onQuitter: () => void = () => {};
 
   private rendreTete() {
@@ -331,12 +344,13 @@ export class Atelier {
     const k = chap?.exercices.indexOf(exo.id) ?? -1;
     const suivantId = chap && k >= 0 ? chap.exercices[k + 1] : undefined;
     box.innerHTML = '';
-    if (suivantId) {
+    // The course goes on after the exercise: that is the main way out.
+    // A TP has no text after its exercise: its page is the statement.
+    if (chap && chap.kind !== 'tp') box.append(el('button', { type: 'button', class: 'fr-btn fr-btn--sm fr-icon-arrow-down-line fr-btn--icon-right', onclick: () => this.continuer() }, 'Continuer le cours'));
+    if (suivantId && CONTENU.exercices[suivantId] && !['reperage', 'modelisation'].includes(CONTENU.exercices[suivantId].type)) {
       const continuer = this.peutContinuerVers(suivantId);
-      box.append(el('button', { type: 'button', class: 'fr-btn fr-btn--sm fr-icon-arrow-right-line fr-btn--icon-right', onclick: () => this.ouvrirExercice(suivantId, { continuer }) }, 'Exercice suivant'));
+      box.append(' ', el('button', { type: 'button', class: 'fr-btn fr-btn--sm fr-btn--secondary fr-icon-arrow-right-line fr-btn--icon-right', onclick: () => this.ouvrirExercice(suivantId, { continuer }) }, 'Exercice suivant'));
       if (continuer) box.append(el('span', { class: 'fg-note' }, ' Vous continuez avec votre propre document.'));
-    } else if (chap) {
-      box.append(el('a', { class: 'fr-btn fr-btn--sm fr-btn--secondary', href: `#/chapitre/${chap.id}#a-retenir`, onclick: () => this.quitter() }, 'Revenir au cours'));
     }
   }
 

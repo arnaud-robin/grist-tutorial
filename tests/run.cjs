@@ -123,12 +123,22 @@ async function testerExercice(page, id) {
   if (arg('exercice')) return fin();
 
   // ---------- Exercises without Grist checks: Repérage, Modélisation, Défi chrono ----------
-  const autres = await page.evaluate(() => Object.values(window.__fg.CONTENU.exercices).filter((e) => ['reperage', 'modelisation', 'chrono'].includes(e.type)).map((e) => ({ id: e.id, type: e.type, donnees: e.donnees })));
+  // Repérage and Modélisation unfold inline, in their chapter; the chrono plays in the panel.
+  const autres = await page.evaluate(() => Object.values(window.__fg.CONTENU.exercices).filter((e) => ['reperage', 'modelisation', 'chrono'].includes(e.type)).map((e) => ({ id: e.id, type: e.type, chapitre: e.chapitre, donnees: e.donnees })));
   for (const e of autres) {
     console.log(`[${e.type}] ${e.id}`);
     try {
-      await page.evaluate((id) => window.__fg.atelier.ouvrirExercice(id), e.id);
-      const box = page.locator('#fg-atelier .fg-autre');
+      let box;
+      if (e.type === 'chrono') {
+        await page.goto(`${base}#/atelier?exercice=${e.id}`);
+        await page.waitForFunction(() => window.__fg?.atelier?.exerciceOuvert, null, { timeout: 30000 });
+        box = page.locator('#fg-atelier .fg-autre');
+      } else {
+        await page.goto(`${base}#/chapitre/${e.chapitre}`);
+        box = page.locator(`#fg-vue [data-exercice="${e.id}"]`);
+        await box.locator('button', { hasText: /Commencer|Reprendre|Refaire/ }).click();
+        await box.locator('.fg-exo-integre').waitFor();
+      }
       const verifier = () => box.locator('.fg-actions button', { hasText: 'Vérifier' }).click();
       const reussi = () => box.locator('.fg-reussite').count().then((n) => n > 0);
       if (e.type === 'reperage' && e.donnees.mode === 'choix') {
@@ -139,6 +149,8 @@ async function testerExercice(page, id) {
         for (const [i, t] of e.donnees.tableaux.entries()) await box.locator(`#fg-choix-${i}-${t.reponse}`).check({ force: true });
         await verifier();
         ((await reussi()) ? ok : ko)('les bonnes réponses réussissent');
+        await box.locator('button', { hasText: 'Continuer la lecture' }).click();
+        ((await box.locator('.fg-carte-exo .fr-badge--success').count()) ? ok : ko)('« Continuer la lecture » referme l’exercice, marqué réussi');
       } else if (e.type === 'reperage') {
         await verifier();
         (!(await reussi()) ? ok : ko)('sans rien cliquer, ce n’est pas réussi');
@@ -180,8 +192,29 @@ async function testerExercice(page, id) {
     }
   }
 
+  // ---------- Layout: Grist only when the chapter needs it ----------
+  console.log('[mise en page] le panneau Grist n’apparaît que si le chapitre s’en sert');
+  const disposition = await page.evaluate(() => window.__fg.CONTENU.parties.flatMap((p) => p.items).filter((i) => i.statut === 'publie' && i.kind === 'chapitre')
+    .map((i) => ({ id: i.id, grist: !!i.bacASable || i.essayez.length > 0, exoGrist: i.exercices.find((x) => !['reperage', 'modelisation'].includes(window.__fg.CONTENU.exercices[x]?.type)) })));
+  for (const d of disposition) {
+    await page.evaluate(() => window.__fg.atelier.fermerExercice());
+    await page.goto(`${base}#/chapitre/${d.id}`);
+    await page.waitForTimeout(200);
+    const avec = await page.evaluate(() => document.getElementById('fg-main').classList.contains('fg-avec-atelier'));
+    (avec === d.grist ? ok : ko)(`${d.id} : ${d.grist ? 'Grist affiché dès la lecture' : 'pas de Grist à la lecture'}${avec === d.grist ? '' : ` (obtenu : ${avec})`}`);
+    if (!d.grist && d.exoGrist) {
+      await page.locator(`#fg-vue [data-exercice="${d.exoGrist}"] button`, { hasText: /Commencer|Reprendre|Refaire/ }).click();
+      await page.waitForFunction(() => document.getElementById('fg-main').classList.contains('fg-avec-atelier') && window.__fg.atelier.exerciceOuvert, null, { timeout: 30000 });
+      await page.evaluate(() => window.__fg.atelier.quitter());
+      const encore = await page.evaluate(() => document.getElementById('fg-main').classList.contains('fg-avec-atelier'));
+      (!encore ? ok : ko)(`${d.id} : Grist apparaît avec l’exercice « ${d.exoGrist} » et repart avec lui`);
+    }
+  }
+
   // ---------- Selectors ----------
   console.log('[sélecteurs] chaque nom trouve son élément dans Grist');
+  await page.goto(base + '#/atelier?etat=bac-2-5');
+  await page.waitForFunction(() => window.__fg.atelier.panneau.pret, null, { timeout: 60000 });
   const sel = await page.evaluate(async () => {
     const fg = window.__fg, p = fg.atelier.panneau;
     await fg.atelier.bacASable('bac-2-5', 'Test', true);

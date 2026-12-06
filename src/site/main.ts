@@ -23,6 +23,7 @@ import { genererPdf, nouvelIdentifiant } from './attestation';
 import { pageExamen } from './examen';
 import * as actions from '../exercices/actions';
 import { testsAcces } from './tests-navigateur';
+import { estIntegre, lancerIntegre } from './exercice-integre';
 
 declare const __VERSION__: string;
 declare const __GRIST_STATIC__: string;
@@ -93,6 +94,7 @@ function separateur() {
 async function router() {
   nettoyer.forEach((f) => f());
   nettoyer = [];
+  integresOuverts.clear();
   const hash = location.hash || '#/';
   const [chemin, ancre] = hash.slice(1).split('#');
   const [route, query] = chemin.split('?');
@@ -213,6 +215,13 @@ function fil(liens: [string, string][]) {
 
 // ---------- Chapter ----------
 
+/**
+ * Grist is shown when the chapter opens only if the reader manipulates it
+ * while reading (a sandbox or an « Essayez » block) or in a TP. Elsewhere it
+ * appears with a Grist exercise and goes away with it.
+ */
+const gristDesLaLecture = (c: Item) => !!c.bacASable || c.essayez.length > 0 || c.kind === 'tp';
+
 async function pageChapitre(id: string, ancre?: string) {
   const c = item(id);
   if (!c) return introuvable();
@@ -229,7 +238,8 @@ async function pageChapitre(id: string, ancre?: string) {
       ${navChapitres(avant, apres)}</div>`.s;
     return;
   }
-  avecAtelier(true);
+  const exoOuvertIci = !!atelier.exerciceOuvert && c.exercices.includes(atelier.exerciceOuvert);
+  avecAtelier(gristDesLaLecture(c) || exoOuvertIci);
   const prog = P.progression();
   vue.innerHTML = html`<article class="fg-chapitre">
     ${fil([['Accueil', '#/'], [`Partie ${p.id}`, `#/partie/${p.id}`], [c.titre, '']])}
@@ -259,8 +269,17 @@ async function pageChapitre(id: string, ancre?: string) {
   nettoyer.push(() => io.disconnect());
   if (ancre) setTimeout(() => { const a = document.getElementById(ancre); a?.scrollIntoView(); (a as HTMLElement)?.focus?.({ preventScroll: true }); }, 30);
   if (!mobile.matches) {
-    atelier.onQuitter = () => atelier.bacASable(c.bacASable, c.titre, true);
-    if (atelier.mode !== 'exercice' || !c.exercices.includes(atelier.exo?.id ?? '')) {
+    atelier.onQuitter = () => {
+      if (gristDesLaLecture(c)) atelier.bacASable(c.bacASable, c.titre, true);
+      else avecAtelier(false);
+    };
+    atelier.onContinuer = (exoId) => {
+      const carte = vue.querySelector<HTMLElement>(`[data-exercice="${exoId}"]`);
+      if (!carte) return;
+      carte.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      carte.querySelector<HTMLElement>('h3')?.focus({ preventScroll: true });
+    };
+    if (!exoOuvertIci && gristDesLaLecture(c)) {
       // A TP opens its exercise directly; a chapter shows its sandbox.
       const exoTp = c.kind === 'tp' ? c.exercices[0] : undefined;
       if (exoTp) await atelier.ouvrirExercice(exoTp, { reprendre: P.progression().travail?.exercice === exoTp });
@@ -281,7 +300,7 @@ export function hydrater(c: Item) {
   // Exercises
   for (const b of $$('[data-exercice]', vue)) rendreCarteExercice(b, b.dataset.exercice!);
   // Quiz
-  for (const b of $$('[data-quiz]', vue)) if (c.quiz) rendreQuiz(b, c.id, c.quiz, { onFini: () => majCartes() });
+  for (const b of $$('[data-quiz]', vue)) if (c.quiz) rendreQuiz(b, c.id, c.quiz, { titre: 'Quiz du chapitre', onFini: () => majCartes() });
   // Captures
   for (const f of $$('[data-capture]', vue)) rendreCapture(f);
   // Live highlights
@@ -333,27 +352,63 @@ export function hydrater(c: Item) {
   }
   const stopFin = (() => { const f = atelier.onFin; atelier.onFin = (id) => { f(id); majCartes(); }; return () => { atelier.onFin = f; }; })();
   nettoyer.push(stopFin);
+  atelier.onChangement = () => majCartes();
+  nettoyer.push(() => { atelier.onChangement = () => {}; });
 }
 
-function majCartes() { for (const b of $$('[data-exercice]', vue)) rendreCarteExercice(b, b.dataset.exercice!); }
+/** Exercises played inline, in the course: their id, while open. */
+const integresOuverts = new Set<string>();
+
+function majCartes() {
+  for (const b of $$('[data-exercice]', vue)) if (!integresOuverts.has(b.dataset.exercice!)) rendreCarteExercice(b, b.dataset.exercice!);
+}
 
 function rendreCarteExercice(b: HTMLElement, id: string) {
   const t = CONTENU.exercices[id];
   if (!t) return;
   const e = P.progression().exercices[id];
+  const integre = estIntegre(t.type);
+  const ouvert = !integre && atelier.exerciceOuvert === id;
   const statut = e?.statut === 'reussi' ? html`<p class="fr-badge fr-badge--success fr-badge--sm">Réussi</p>` : e?.statut === 'vu' ? html`<p class="fr-badge fr-badge--info fr-badge--sm">Vu (corrigé)</p>` : e ? html`<p class="fr-badge fr-badge--new fr-badge--sm">Commencé</p>` : '';
   const reprendre = P.progression().travail?.exercice === id;
-  b.innerHTML = html`<div class="fg-carte-exo">
+  const ou = integre ? 'ici, dans le cours' : 'dans Grist, à droite';
+  b.innerHTML = html`<div class="fg-carte-exo ${ouvert ? 'fg-carte-exo--ouverte' : ''} ${e?.statut === 'reussi' ? 'fg-carte-exo--reussie' : ''}">
     <div><p class="fr-badge fr-badge--sm fr-badge--purple-glycine">${libelleType(t.type)}</p> ${statut}</div>
-    <h3 class="fr-h5">Exercice : ${t.titre}</h3>
-    <p class="fr-text--sm fg-note">${duree(t.duree)}</p>
+    <h3 class="fr-h5" tabindex="-1">Exercice : ${t.titre}</h3>
+    <p class="fr-text--sm fg-note">${ouvert ? 'En cours dans le panneau de droite : la consigne et les critères sont au-dessus de Grist.' : `${duree(t.duree)} · ${ou}`}</p>
     <div class="fg-carte-exo-actions"></div></div>`.s;
   const actions = $('.fg-carte-exo-actions', b)!;
+  if (integre) {
+    // Repérage and Modélisation need no Grist: they unfold here, on any screen.
+    actions.append(el('button', { type: 'button', class: 'fr-btn fr-btn--sm fr-icon-play-line fr-btn--icon-left', onclick: () => ouvrirIntegre(b, id) },
+      e?.statut === 'reussi' ? 'Refaire' : e ? 'Reprendre' : "Commencer l'exercice"));
+    return;
+  }
   if (mobile.matches) { actions.append(el('p', { class: 'fr-text--sm' }, 'Utilisez un ordinateur pour faire cet exercice.')); return; }
+  if (ouvert) {
+    actions.append(
+      el('button', { type: 'button', class: 'fr-btn fr-btn--sm fr-btn--secondary fr-icon-arrow-right-line fr-btn--icon-left', onclick: () => document.getElementById('fg-atelier')?.focus() }, 'Aller au panneau'),
+      ' ',
+      el('button', { type: 'button', class: 'fr-btn fr-btn--sm fr-btn--tertiary-no-outline fr-icon-close-line fr-btn--icon-left', onclick: () => atelier.quitter() }, "Fermer l'exercice"));
+    return;
+  }
   actions.append(el('button', { type: 'button', class: 'fr-btn fr-btn--sm fr-icon-play-line fr-btn--icon-left', onclick: async () => {
+    avecAtelier(true);
     await atelier.ouvrirExercice(id, { reprendre });
     document.getElementById('fg-atelier')?.focus();
   } }, reprendre ? 'Reprendre où vous en étiez' : e?.statut === 'reussi' ? 'Refaire' : "Commencer l'exercice"));
+}
+
+function ouvrirIntegre(b: HTMLElement, id: string) {
+  integresOuverts.add(id);
+  const fermer = () => {
+    integresOuverts.delete(id);
+    rendreCarteExercice(b, id);
+    $('h3', b)?.focus({ preventScroll: true });
+    b.scrollIntoView({ block: 'nearest' });
+  };
+  lancerIntegre(b, id, { libelle: libelleType(CONTENU.exercices[id].type), onFin: () => {}, onFermer: fermer });
+  b.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 function rendreCapture(f: HTMLElement) {

@@ -214,3 +214,13 @@ body.fg-plein-ecran .fg-atelier { display: flex; position: fixed; inset: 0; heig
 }
 /* The exercise buttons stay visible when the instructions scroll. */
 .fg-atelier-tete .fg-actions { position: sticky; bottom: -.5rem; background: var(--background-default-grey); padding: .5rem 0; margin-bottom: -.5rem; z-index: 2; box-shadow: 0 -1px 0 var(--border-default-grey); }
+
+/* ---------- Exercises in the course ---------- */
+.fg-carte-exo--ouverte { border-color: var(--border-plain-purple-glycine); background: var(--background-alt-purple-glycine); }
+.fg-carte-exo--reussie { border-left-color: var(--border-plain-success); }
+.fg-exo-integre { border: 2px solid var(--border-plain-purple-glycine); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--background-default-grey); scroll-margin-top: 1rem; }
+.fg-exo-integre-tete { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.fg-exo-integre-tete h3 { margin: .5rem 0 .5rem; }
+.fg-exo-integre .fg-consigne { margin-bottom: 1rem; }
+.fg-integre-suite { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-default-grey); }
+.fg-reussite .fg-suite { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .75rem; }

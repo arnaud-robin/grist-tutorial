@@ -26,6 +26,10 @@ bacASable: bac-2-5        # le document du Grist en direct (un état de content/
 Du texte, avec un [[terme du glossaire]].
 ```
 
+### Quand Grist s'affiche-t-il ?
+
+Le panneau Grist, à droite, s'ouvre avec le chapitre seulement si le lecteur s'en sert en lisant : le chapitre a un `bacASable` ou un bloc `:::essayez`. Sinon (un chapitre de notions, comme 1.2), le cours occupe toute la largeur ; Grist apparaît quand on commence un exercice dans Grist, et repart quand on le ferme. Les exercices Repérage et Modélisation, qui n'ont pas besoin de Grist, se déplient directement dans le cours, à la place de leur carte. Un exercice réussi propose « Continuer le cours » : il se referme et le lecteur reprend juste après.
+
 Les blocs disponibles :
 
 | Bloc | Effet |
