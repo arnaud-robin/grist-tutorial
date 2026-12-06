@@ -13,7 +13,7 @@ const fs = require('node:fs');
 const { chromium } = require('playwright');
 const { serve, ROOT } = require('./server.cjs');
 
-const PORT = 8790;
+const PORT = Number(process.env.FG_PORT_TESTS) || 8790;
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 const ECHECS = path.join(__dirname, 'echecs');
 let echecs = 0;
@@ -100,7 +100,7 @@ async function testerExercice(page, id) {
   const ctx = await browser.newContext({ locale: 'fr-FR', viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const erreursPage = [];
-  page.on('pageerror', (e) => erreursPage.push(e.message));
+  page.on('pageerror', (e) => erreursPage.push(`${e.message} (${page.url().split('/').pop()}) ${(e.stack || '').split('\n').slice(1, 3).join(' ').trim()}`));
   const base = `http://localhost:${PORT}/`;
   await page.goto(base + '#/atelier?etat=bac-2-5');
   await attendreFg(page);
@@ -275,7 +275,8 @@ async function testerExercice(page, id) {
   if (!process.argv.includes('--sans-a11y')) {
     console.log('[accessibilité] axe-core (WCAG 2.1 A et AA), hors panneau Grist');
     const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-    for (const r of ['#/', '#/chapitre/2-5-references', '#/glossaire', '#/progression', '#/recherche?q=formule']) {
+    const chapitres = await page.evaluate(() => window.__fg.CONTENU.parties.flatMap((p) => p.items).filter((i) => i.statut === 'publie' && i.kind !== 'examen').map((i) => `#/chapitre/${i.id}`));
+    for (const r of ['#/', '#/glossaire', '#/aide-memoire', '#/progression', '#/recherche?q=formule', '#/examen', ...chapitres]) {
       await page.goto(base + r);
       await page.waitForTimeout(600);
       await page.addScriptTag({ content: axe });
