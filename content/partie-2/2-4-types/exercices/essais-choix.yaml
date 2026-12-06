@@ -1,0 +1,47 @@
+titre: "Judo, judo, JUDO : une seule façon d'écrire"
+type: refonte
+duree: 10
+consigne: |
+  Le club propose des séances d'essai de **judo** et de **tennis**. Dans la table **Essais**, chacun a tapé le sport souhaité à sa manière : « Judo », « judo », « JUDO », « tennis »… Impossible de compter les demandes par sport.
+
+  Transformez la colonne **Sport souhaité** en **Choix unique** propre :
+
+  - exactement **deux choix** : Judo et Tennis ;
+  - chaque cellule contient l'un de ces deux choix, sans qu'aucune demande ne change de sport.
+criteres:
+  type-choix:
+    libelle: La colonne Sport souhaité est de type Choix unique
+    echec:
+      defaut: "La colonne {colonne} est encore de type {type}."
+      multiple: "La colonne {colonne} est de type Choix multiple : une séance d'essai ne concerne qu'un sport. Choisissez Choix unique."
+      absente: "Je ne trouve plus la colonne du sport souhaité. Si vous l'avez supprimée, cliquez sur « Recommencer »."
+  deux-choix:
+    libelle: La liste des choix contient exactement Judo et Tennis
+    echec:
+      defaut: "La liste contient {n} choix : {liste}. Il en faut deux : Judo et Tennis."
+      pas-choix: Il faut d'abord que la colonne soit de type Choix unique.
+  valeurs-propres:
+    libelle: Chaque demande a gardé son sport, écrit comme dans la liste
+    echec:
+      defaut: "{n} cellule(s) ne correspondent à aucun choix de la liste, par exemple celle de {prenom} (« {valeur} »). Choisissez la valeur dans la liste."
+      perdue: "La demande de {prenom} a changé de sport : elle devrait être {sport}."
+      pas-choix: Il faut d'abord que la colonne soit de type Choix unique.
+erreurs:
+  encore-texte: "La colonne est encore en Texte : rien n'empêche de taper « judo » ou « JUDO ». Changez son type en Choix unique."
+  choix-multiple: "Vous avez choisi Choix multiple. Une demande d'essai porte sur un seul sport : prenez Choix unique."
+  choix-en-double: "Grist a créé un choix pour chaque façon d'écrire (« Judo », « judo », « JUDO »…). Cliquez sur Modifier sous la liste des choix et ne gardez que Judo et Tennis."
+  valeurs-hors-liste: "La liste est propre, mais certaines cellules contiennent encore une ancienne écriture (en gris ou en rouge). Choisissez Judo ou Tennis dans chacune."
+indices:
+  - Une colonne de type Choix n'accepte que les valeurs de sa liste. Combien de valeurs différentes voulez-vous au final ?
+  - "Panneau de création › onglet **Colonne** › **Type de colonne** : **Choix unique**. La liste des choix se modifie juste en dessous, avec **Modifier**."
+  - |
+    1. **Type de colonne** : **Choix unique**, puis **Appliquer**.
+    2. Sous **Choix**, cliquez sur **Modifier** : supprimez « judo », « JUDO », « tennis » et « TENNIS », gardez **Judo** et **Tennis**, enregistrez.
+    3. Dans la table, remplacez chaque ancienne écriture par Judo ou Tennis (tapez-la ou choisissez-la dans la liste).
+repere: type-colonne
+etapes:
+  choisir-colonne: Cliquez sur la colonne Sport souhaité.
+  convertir: "Type de colonne : Choix unique, avec deux choix seulement, Judo et Tennis."
+  nettoyer: Chaque cellule reçoit l'un des deux choix.
+reussite: |
+  La colonne n'accepte plus que Judo ou Tennis. Fini les « JUDO » et les « judo » : chaque demande se compte au bon endroit, et un filtre par sport ne laisse plus personne de côté.

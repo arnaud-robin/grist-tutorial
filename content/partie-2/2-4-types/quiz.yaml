@@ -1,0 +1,49 @@
+- question: Quel type donner à la colonne Téléphone d'une table d'adhérents ?
+  options:
+    - texte: Texte.
+      correct: true
+      explication: "On ne fait aucun calcul sur un numéro de téléphone. En Texte, il garde son zéro et ses espaces."
+    - texte: Entier.
+      explication: "« 06 12 34 56 78 » ne serait pas compris, et 0612345678 perdrait son zéro du début."
+    - texte: Numérique.
+      explication: "Même problème qu'avec Entier : un téléphone n'est pas une quantité."
+
+- question: "Vous convertissez la colonne Tarif de Texte en Numérique. La cellule « 120 € » devient rouge. Que s'est-il passé ?"
+  options:
+    - texte: Grist n'a pas su convertir cette valeur ; elle est gardée telle quelle, à corriger.
+      correct: true
+      explication: "Rien n'est perdu. Retapez 120 : le symbole € se règle dans le format de la colonne, pas dans la cellule."
+    - texte: La valeur a été effacée.
+      explication: "Non, Grist garde la valeur d'origine et la signale en rouge."
+    - texte: Le tarif du judo est trop élevé.
+      explication: "Le rouge signale une valeur qui n'est pas du bon type, pas un montant trop grand."
+
+- question: "Pour noter si un adhérent a fourni son certificat médical, quel type choisir ?"
+  options:
+    - texte: Booléen, une case à cocher.
+      correct: true
+      explication: "Deux états seulement, fourni ou non. Grist peut compter les cases cochées et filtrer les autres."
+    - texte: Texte, avec « oui » ou « non ».
+      explication: "On finirait par trouver « Oui », « OK », « x »… et les comptes seraient faux."
+    - texte: Pièce jointe.
+      explication: "Pièce jointe stocke le fichier lui-même. Pour savoir s'il est fourni, une case à cocher est plus simple ; les deux peuvent coexister."
+
+- question: "Après conversion d'une colonne de texte en Choix unique, la liste contient « Judo », « judo » et « JUDO ». Que faire ?"
+  options:
+    - texte: Ne garder que « Judo » dans la liste, puis corriger les cellules qui ne correspondent plus.
+      correct: true
+      explication: "Un choix par valeur réelle. Les cellules « judo » et « JUDO » sont ensuite remplacées par « Judo »."
+    - texte: Garder les trois, ce sont des valeurs différentes.
+      explication: "Pour vous, c'est le même sport. Avec trois choix, les comptes par sport resteraient faux."
+    - texte: Revenir au type Texte.
+      explication: "Le Texte accepte n'importe quelle écriture : c'est justement ce qu'on veut éviter."
+
+- question: "Un adhérent peut être disponible le lundi, le mercredi et le samedi. Quel type pour la colonne Disponibilités ?"
+  options:
+    - texte: Choix multiple.
+      correct: true
+      explication: "Plusieurs valeurs d'une même liste dans une cellule : c'est le rôle du Choix multiple."
+    - texte: Choix unique.
+      explication: "Une seule valeur par cellule : il faudrait choisir un seul jour."
+    - texte: Date.
+      explication: "Une date est un jour précis du calendrier, pas un jour de la semaine qui revient."

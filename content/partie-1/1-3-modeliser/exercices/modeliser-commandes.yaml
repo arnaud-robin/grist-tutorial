@@ -1,0 +1,38 @@
+titre: Les commandes de fournitures
+type: modelisation
+duree: 10
+consigne: |
+  « Le service des achats de la mairie passe des commandes auprès de fournisseurs, dont il garde le nom et l'e-mail. Chaque commande a un numéro et une date, et elle est passée auprès d'un seul fournisseur. Une commande contient **plusieurs articles** du catalogue (désignation, prix unitaire), chacun commandé en une certaine quantité. »
+
+  Proposez un schéma : rangez les informations dans des tables et reliez-les. Il vous faudra quatre tables.
+criteres: {}
+indices:
+  - "La quantité ne parle ni de la commande seule, ni de l'article seul : elle parle de « tel article dans telle commande »."
+  - "Quatre tables : les fournisseurs, les commandes, les articles, et les lignes de commande. La quantité est seule dans la sienne."
+  - "Commandes → Fournisseurs. Lignes de commande (quantité) → Commandes, et Lignes de commande → Articles."
+donnees:
+  colonnes: [Nom du fournisseur, E-mail du fournisseur, Numéro de commande, Date de commande, Désignation, Prix unitaire, Quantité]
+  tables: [Table 1, Table 2]
+  attendu:
+    groupes:
+      - [Nom du fournisseur, E-mail du fournisseur]
+      - [Numéro de commande, Date de commande]
+      - [Quantité]
+      - [Désignation, Prix unitaire]
+    liens:
+      - [Numéro de commande, Nom du fournisseur]
+      - [Quantité, Numéro de commande]
+      - [Quantité, Désignation]
+  correction:
+    - nom: Fournisseurs
+      colonnes: [Nom du fournisseur, E-mail du fournisseur]
+    - nom: Commandes
+      colonnes: [Numéro de commande, Date de commande]
+      liens: [Fournisseurs]
+    - nom: Lignes de commande
+      colonnes: [Quantité]
+      liens: [Commandes, Articles]
+    - nom: Articles
+      colonnes: [Désignation, Prix unitaire]
+reussite: |
+  La ligne de commande est la clé : une ligne par article commandé, avec sa quantité. Une commande peut ainsi contenir autant d'articles qu'il faut, sans colonne Article 1, Article 2… et sans recopier le prix d'un article.

@@ -1,0 +1,42 @@
+titre: Un deuxième sport
+type: a-vous
+duree: 8
+consigne: |
+  Bonne nouvelle : **Marie** s'inscrit aussi au **yoga**, et **Paul** à la **natation**. Pour l'instant, chaque adhérent n'a qu'une colonne **Sport**.
+
+  Ajoutez à la table **Adherents** une colonne **Sport 2**, de type **Référence** vers la table **Sports**, et renseignez le deuxième sport de Marie et de Paul. Leur premier sport ne change pas.
+criteres:
+  colonne-ref:
+    libelle: Une colonne Sport 2, de type Référence vers Sports
+    echec:
+      defaut: Je ne trouve pas, dans la table des adhérents, de deuxième colonne de type Référence vers Sports.
+      texte: "Votre colonne {colonne} est de type {type} : elle n'est pas reliée à la table Sports. Changez son type en Référence."
+      liste: "Votre colonne {colonne} est une Référence multiple. C'est la solution de la section suivante ; ici, faites une simple Référence."
+  sports-2:
+    libelle: Le deuxième sport de Marie est le yoga, celui de Paul la natation
+    echec:
+      defaut: "Le deuxième sport de {prenom} devrait être {sport} ; j'ai trouvé {trouve}."
+      absente: Il faut d'abord une colonne Sport 2 de type Référence.
+  premier-sport:
+    libelle: Le premier sport de chaque adhérent n'a pas changé
+    echec:
+      defaut: "Le premier sport de {prenom} a changé : il devrait rester {sport}. Remettez-le dans la colonne Sport."
+erreurs:
+  sport2-texte: "Votre colonne Sport 2 contient du texte tapé : elle n'est pas reliée à la table Sports. Changez son type en Référence, vers Sports."
+  premier-ecrase: "Le yoga de Marie a remplacé son judo dans la colonne Sport. Le deuxième sport va dans la nouvelle colonne, Sport 2."
+  sport2-inverse: "Marie a le judo dans Sport 2 : c'est déjà son premier sport. Son deuxième sport est le yoga."
+indices:
+  - C'est le même geste qu'au chapitre précédent pour la colonne Sport, sur une nouvelle colonne.
+  - "**+** › **Ajouter une colonne**, nommez-la Sport 2, puis dans le panneau de création : **Type de colonne** › **Référence**."
+  - |
+    1. **+** › **Ajouter une colonne** : **Sport 2**.
+    2. Panneau de création › **Type de colonne** : **Référence**, *Données de la table* : **Sports**, *Montrer la colonne* : **Nom**.
+    3. Dans Sport 2, choisissez **Yoga** pour Marie et **Natation** pour Paul.
+repere: ajout-colonne
+etapes:
+  ajouter-colonne: Le + à droite des en-têtes ajoute une colonne.
+  type-ref: "Type de colonne : Référence, vers la table Sports."
+  affichage: "Montrer la colonne : Nom."
+  saisir: "Yoga pour Marie, Natation pour Paul."
+reussite: |
+  Marie et Paul ont maintenant deux sports. Ça marche… pour deux. Et si Marie veut un troisième sport ? Et comment noter la date de chaque inscription ? La suite du chapitre répond.

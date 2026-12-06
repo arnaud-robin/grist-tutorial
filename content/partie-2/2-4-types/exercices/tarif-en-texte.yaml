@@ -1,0 +1,38 @@
+titre: Un tarif qu'on ne peut pas additionner
+type: debogage
+duree: 8
+consigne: |
+  Le trésorier veut faire la somme des tarifs, mais Grist n'y arrive pas. Un bénévole a saisi les tarifs de la table **Sports** à sa façon : « 120 € », « 150,00 », « 100 euros »… et la colonne **Tarif** est de type **Texte**.
+
+  Réparez la colonne : elle doit être **numérique**, et chaque sport doit garder son tarif (judo 120, tennis 150, natation 90, yoga 100).
+criteres:
+  tarif-numerique:
+    libelle: La colonne Tarif est de type Numérique
+    echec:
+      defaut: "La colonne {colonne} est encore de type {type} : pour Grist, « 120 € » est du texte, pas un nombre."
+      absente: "Je ne trouve plus la colonne Tarif de la table Sports. Si vous l'avez supprimée, cliquez sur « Recommencer »."
+  tarif-valeurs:
+    libelle: Chaque sport a gardé son tarif, sous forme de nombre
+    echec:
+      defaut: Certains tarifs ne sont pas corrects.
+      pas-numerique: Il faut d'abord que la colonne Tarif soit numérique.
+      texte: "Le tarif du {sport} est resté du texte (« {valeur} », en rouge) : Grist n'a pas su le convertir. Retapez-le sans le symbole €."
+      faux: "Le tarif du {sport} vaut {valeur} au lieu de {attendu}."
+erreurs:
+  encore-texte: "La colonne Tarif est de type Texte : Grist ne pourra jamais additionner ces valeurs. Changez son type en Numérique."
+  cellules-rouges: "Certaines cellules sont en rouge : Grist n'a pas pu les convertir en nombre (« 120 € », « 100 euros »). Retapez-les avec le nombre seul."
+  virgule: "Attention à la virgule : « 150,00 » a été compris comme 15 000. Retapez 150."
+indices:
+  - Un nombre, pour Grist, ne contient ni symbole €, ni mot « euros ». Quel type de colonne permet de faire des calculs ?
+  - "Cliquez sur la colonne Tarif, puis panneau de création › onglet **Colonne** › **Type de colonne**. Après la conversion, regardez bien chaque cellule."
+  - |
+    1. **Type de colonne** : **Numérique**.
+    2. Les cellules en rouge n'ont pas été converties : retapez **120** et **100**.
+    3. Vérifiez le tennis : « 150,00 » peut être devenu 15 000. Retapez **150**.
+repere: type-colonne
+etapes:
+  choisir-tarif: Cliquez sur la colonne Tarif de la table Sports.
+  convertir: "Type de colonne : Numérique. Grist convertit ce qu'il comprend, et laisse en rouge le reste."
+  corriger: On retape les tarifs que Grist n'a pas compris ou a mal compris.
+reussite: |
+  La colonne Tarif ne contient plus que des nombres : le trésorier peut additionner, trier, comparer. Après une conversion, vérifiez toujours les cellules en rouge et les valeurs étonnantes.

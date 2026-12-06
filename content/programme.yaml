@@ -37,7 +37,7 @@ parties:
         exercicesPrevus: "Pas à pas : la table Sport"
       - id: 2-4-types
         titre: Les types de colonnes
-        notions: Texte, Numérique, Entier, Date, Case à cocher, Choix, Choix multiple, Pièce jointe
+        notions: Texte, Numérique, Entier, Date, Booléen (case à cocher), Choix, Choix multiple, Pièce jointe
         exercicesPrevus: "À vous : la table Adhérents. Débogage : un Tarif en Texte. Refonte : « Judo / judo / JUDO » en Choix propre"
       - id: 2-5-references
         titre: Les références

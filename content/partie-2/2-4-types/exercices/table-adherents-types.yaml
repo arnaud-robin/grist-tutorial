@@ -1,0 +1,50 @@
+titre: Les bons types pour les adhérents
+type: a-vous
+duree: 10
+consigne: |
+  La secrétaire du club a collé la liste des adhérents depuis son ancien tableur. Tout est arrivé en **Texte**. Donnez à la table **Adherents** les bons types :
+
+  - la **Date de naissance** doit être une vraie date, sans perdre aucune valeur ;
+  - ajoutez une colonne **Réglé**, une case à cocher, et cochez-la pour les adhérents qui ont payé leur cotisation : **Marie, Paul, Hugo, Lucas et Chloé**.
+criteres:
+  naissance-date:
+    libelle: La date de naissance est de type Date
+    echec:
+      defaut: "La colonne {colonne} est encore de type {type} : Grist ne peut ni trier ces dates ni calculer un âge."
+      date-heure: "La colonne {colonne} est de type {type}. Une date de naissance n'a pas d'heure : choisissez Date."
+      absente: "Je ne trouve plus la colonne des dates de naissance. Si vous l'avez supprimée, cliquez sur « Recommencer »."
+  naissance-valeurs:
+    libelle: Aucune date de naissance n'est perdue
+    echec:
+      defaut: "{n} date(s) de naissance ne sont pas correctes, par exemple celle de {prenom}. Corrigez-les dans la cellule."
+      pas-date: Il faut d'abord que la colonne soit de type Date.
+  regle-booleen:
+    libelle: Une colonne Réglé, de type Booléen (case à cocher)
+    echec:
+      defaut: "J'ai trouvé la colonne {colonne}, mais elle est de type {type}. Choisissez Booléen : la cellule devient une case à cocher."
+      absente: Je ne trouve pas encore de colonne Réglé de type Booléen dans la table des adhérents.
+  regle-valeurs:
+    libelle: Marie, Paul, Hugo, Lucas et Chloé sont cochés, les autres non
+    echec:
+      defaut: "{n} case(s) ne sont pas comme attendu, par exemple celle de {prenom}."
+      pas-booleen: Il faut d'abord une colonne Réglé de type Booléen.
+erreurs:
+  naissance-texte: "La date de naissance est encore du texte : « 14/03/2012 » n'est pour Grist qu'une suite de caractères. Changez le type de la colonne en Date."
+  date-heure: "Vous avez choisi Date et heure. Pour une date de naissance, le type Date suffit."
+  dates-perdues: "Une date est restée en texte (elle s'affiche en rouge) : Grist ne l'a pas comprise. Retapez-la au format 14/03/2012."
+  regle-texte: "Votre colonne Réglé contient du texte (« oui », « non »). Grist ne pourra pas compter les adhérents qui ont payé. Choisissez le type Booléen, puis cochez les cases."
+indices:
+  - "Pour chaque colonne, demandez-vous : qu'est-ce que je voudrai en faire ? Trier des dates, cocher une case…"
+  - "Cliquez sur une cellule de la colonne, ouvrez le panneau de création, onglet **Colonne** : le **Type de colonne** se change là."
+  - |
+    1. Colonne *Date de naissance* › panneau de création › **Type de colonne** : **Date**. Vérifiez qu'aucune cellule n'est rouge.
+    2. **+** › **Ajouter une colonne**, nommée **Réglé**, puis **Type de colonne** : **Booléen**.
+    3. Cochez les cases de Marie, Paul, Hugo, Lucas et Chloé.
+repere: type-colonne
+etapes:
+  choisir-naissance: Cliquez sur la colonne Date de naissance.
+  convertir-date: "Type de colonne : Date. Grist convertit chaque texte en date."
+  ajouter-regle: "Une nouvelle colonne Réglé, de type Booléen : chaque cellule devient une case à cocher."
+  cocher: On coche les adhérents qui ont payé.
+reussite: |
+  Les dates sont de vraies dates (Grist pourra calculer un âge, au chapitre 3.3), et le règlement se coche d'un clic. Bien typée, une colonne n'accepte plus n'importe quoi.

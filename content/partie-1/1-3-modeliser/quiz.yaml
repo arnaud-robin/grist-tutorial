@@ -1,0 +1,49 @@
+- question: Pourquoi dessiner le schéma avant de saisir ?
+  options:
+    - texte: Parce que changer la structure est rapide sur le papier, et long quand la base est remplie.
+      correct: true
+      explication: "Quelques minutes de réflexion évitent des heures de reprise."
+    - texte: Parce que Grist refuse de saisir sans schéma.
+      explication: "Grist vous laisse saisir tout de suite. C'est justement pour ça qu'il faut se discipliner."
+    - texte: Parce qu'un schéma est obligatoire pour partager un document.
+      explication: "Le partage ne dépend pas du schéma. Le schéma sert à construire une base solide."
+
+- question: "Chaque adhérent pratique un sport, chaque sport a plusieurs adhérents. Où mettre le lien ?"
+  options:
+    - texte: Dans la table des adhérents, une colonne qui pointe vers le sport.
+      correct: true
+      explication: "Le lien part du côté « plusieurs » : chaque adhérent dit quel est son sport."
+    - texte: Dans la table des sports, une colonne avec la liste de ses adhérents.
+      explication: "Il faudrait mettre à jour la ligne du sport à chaque inscription, avec plusieurs noms dans une cellule."
+    - texte: Dans une troisième table, obligatoirement.
+      explication: "Pour un seul sport par adhérent, une référence suffit. La troisième table sert quand un adhérent a plusieurs sports (chapitre 2.6)."
+
+- question: "Un même professeur encadre le judo et le yoga. Où ranger son téléphone ?"
+  options:
+    - texte: Dans une table Professeurs, vers laquelle les sports pointent.
+      correct: true
+      explication: "Ainsi son téléphone n'est écrit qu'une fois, même s'il encadre plusieurs sports."
+    - texte: Dans la table Sports, sur la ligne de chaque sport.
+      explication: "Le téléphone serait recopié sur le judo et sur le yoga ; s'il change, il faut penser aux deux."
+    - texte: Dans la table Adhérents.
+      explication: "Il serait recopié sur chaque adhérent du judo et du yoga."
+
+- question: "Une commande peut contenir plusieurs articles, chacun avec sa quantité. Où va la quantité ?"
+  options:
+    - texte: Dans une table Lignes de commande, reliée à la commande et à l'article.
+      correct: true
+      explication: "La quantité parle de « tel article dans telle commande » : elle a sa propre table."
+    - texte: Dans la table Commandes.
+      explication: "Une commande a plusieurs articles, donc plusieurs quantités : une seule colonne ne suffit pas."
+    - texte: Dans la table Articles.
+      explication: "Un article est commandé dans plusieurs commandes, avec des quantités différentes."
+
+- question: "Deux collègues proposent deux schémas différents pour le même besoin. Que conclure ?"
+  options:
+    - texte: Les deux peuvent être justes ; on les teste avec des exemples réels.
+      correct: true
+      explication: "Il n'y a pas une seule bonne structure. Celle qui n'oblige à recopier aucune information pour vos cas réels convient."
+    - texte: L'un des deux a forcément tort.
+      explication: "Pas forcément : la structure dépend aussi de ce qu'on veut suivre."
+    - texte: Il faut prendre celui qui a le moins de tables.
+      explication: "Moins de tables, ce n'est pas mieux si cela oblige à recopier des informations."

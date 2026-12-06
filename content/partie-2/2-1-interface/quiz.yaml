@@ -1,0 +1,49 @@
+- question: Où se trouve la liste des pages d'un document Grist ?
+  options:
+    - texte: Dans la colonne de gauche.
+      correct: true
+      explication: "Chaque nom est une page ; un clic l'affiche au centre."
+    - texte: Dans le panneau de création, à droite.
+      explication: "Le panneau de création règle les colonnes et les vues, il ne liste pas les pages."
+    - texte: En bas de l'écran, comme les onglets d'un tableur.
+      explication: "C'est l'habitude du tableur, mais Grist liste ses pages à gauche."
+
+- question: "Une page de Grist peut contenir…"
+  options:
+    - texte: Une ou plusieurs vues, de une ou plusieurs tables.
+      correct: true
+      explication: "Une page peut montrer les sports à gauche et les adhérents à droite, par exemple (partie 4)."
+    - texte: Exactement une table, toujours la même.
+      explication: "C'est le cas au départ, mais on peut ajouter des vues à une page."
+    - texte: Uniquement des graphiques.
+      explication: "Un graphique est une sorte de vue, parmi d'autres : table, fiche, formulaire…"
+
+- question: Vous voulez lire toutes les informations de Marie, sans faire défiler la table. Que faites-vous ?
+  options:
+    - texte: "Je clique sur sa ligne et j'appuie sur Espace pour ouvrir sa fiche."
+      correct: true
+      explication: "La fiche affiche un seul enregistrement, ses champs les uns sous les autres."
+    - texte: J'ouvre le panneau de création.
+      explication: "Le panneau règle la colonne ou la vue ; il n'affiche pas les données de Marie."
+    - texte: Je supprime les autres lignes.
+      explication: "Surtout pas : les autres adhérents seraient perdus. Une fiche ou un filtre suffit."
+
+- question: "Où changer le type d'une colonne ?"
+  options:
+    - texte: Dans le panneau de création, onglet Colonne.
+      correct: true
+      explication: "Le panneau de création règle tout ce qui ne se voit pas dans les cellules : type, formule, format."
+    - texte: Dans les données source.
+      explication: "Les données source listent les tables et leurs lignes ; on y règle pas le type."
+    - texte: En tapant le type dans la première cellule.
+      explication: "La première ligne est un enregistrement comme les autres, pas un en-tête de réglages."
+
+- question: "Une colonne a été masquée sur une page. Où vérifier qu'elle existe toujours ?"
+  options:
+    - texte: Dans les données source, qui montrent toutes les tables en entier.
+      correct: true
+      explication: "Les données source ne dépendent d'aucune page : chaque table y apparaît avec toutes ses colonnes."
+    - texte: Dans l'historique du document uniquement.
+      explication: "L'historique dit ce qui a changé, mais les données source montrent directement la table."
+    - texte: Nulle part, une colonne masquée est supprimée.
+      explication: "Masquer ne supprime rien : la colonne reste dans la table."

@@ -1,0 +1,33 @@
+titre: "Le fichier « fichier_v3_final_OK »"
+type: reperage
+duree: 6
+consigne: "Voici un extrait du fichier des adhérents, après un an de bons et loyaux services. Cliquez sur les cellules qui posent problème : il y en a cinq sortes."
+criteres: {}
+indices:
+  - "Cherchez une personne saisie deux fois, une information recopiée qui ne dit pas la même chose partout, et des cellules qui contiennent autre chose qu'une seule information."
+  - "Comparez le tarif du judo d'une ligne à l'autre. Regardez aussi la dernière ligne, et la colonne Téléphone."
+  - "Les problèmes : Marie Martin saisie deux fois (lignes 2 et 5), le tarif du judo à 125 pour Léa, « voir avec sa mère » dans Téléphone, « Judo, Yoga » dans Sport, et la ligne TOTAL."
+donnees:
+  mode: cellules
+  fichier: fichier_v3_final_OK.xlsx
+  colonnes: [Nom, Prénom, Sport, Tarif, Téléphone, Réglé]
+  lignes:
+    - [Martin, Marie, Judo, 120, 06 12 34 56 78, oui]
+    - [Durand, Paul, Tennis, 150, 06 98 76 54 32, non]
+    - [Bernard, Léa, Judo, 125, 07 11 22 33 44, oui]
+    - [MARTIN, Marie, judo, 120, 06 12 34 56 78, oui]
+    - [Petit, Hugo, Natation, 90, voir avec sa mère, non]
+    - [Robert, Emma, "Judo, Yoga", 220, 06 55 44 33 22, oui]
+    - [TOTAL, null, null, 825, null, null]
+  problemes:
+    - cellules: [[3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [0, 0], [0, 1]]
+      explication: "Marie Martin est saisie deux fois (« Martin » et « MARTIN ») : c'est un doublon. Le club compte une adhérente de trop."
+    - cellules: [[2, 3], [0, 3]]
+      explication: "Le tarif du judo est recopié sur chaque ligne : 120 pour Marie, 125 pour Léa. Lequel est le bon ? Saisi une seule fois, il ne pourrait pas se contredire."
+    - cellules: [[4, 4]]
+      explication: "« voir avec sa mère » n'est pas un numéro de téléphone : impossible d'appeler, de trier ou de vérifier."
+    - cellules: [[5, 2], [5, 3]]
+      explication: "« Judo, Yoga » met deux sports dans une cellule, avec un tarif additionné à la main : on ne peut plus compter les judokas ni vérifier le montant."
+    - cellules: [[6, 0], [6, 3]]
+      explication: "La ligne TOTAL n'est pas un adhérent. Elle fausse les tris et les comptes, et elle compte Marie deux fois."
+reussite: "Doublon, recopie qui se contredit, cellules fourre-tout, ligne de total : ce sont les maux typiques d'un tableur partagé. Une base de données bien construite les rend impossibles."

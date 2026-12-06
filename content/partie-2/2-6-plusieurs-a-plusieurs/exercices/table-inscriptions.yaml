@@ -1,0 +1,48 @@
+titre: Passer à une table Inscriptions
+type: refonte
+duree: 15
+consigne: |
+  Les colonnes Sport et Sport 2 atteignent leurs limites. Remplacez-les par une **table de liaison** : une table **Inscriptions**, avec une ligne par inscription.
+
+  - Une colonne **Adhérent**, de type Référence vers **Adherents** ;
+  - une colonne **Sport**, de type Référence vers **Sports** ;
+  - les **10 inscriptions** actuelles : le sport de chaque adhérent, plus le yoga de Marie et la natation de Paul. Aucune ne doit être perdue, aucune ne doit être en double.
+
+  Les colonnes Sport et Sport 2 des adhérents peuvent rester pour l'instant.
+criteres:
+  table-liaison:
+    libelle: Une table relie les adhérents et les sports par deux références
+    echec:
+      defaut: "Je ne trouve pas de table avec deux colonnes de type Référence : une vers Adherents, une vers Sports."
+      texte: "J'ai trouvé la table {table}, mais ses colonnes contiennent du texte tapé. Changez leur type en Référence : l'une vers Adherents, l'autre vers Sports."
+  complete:
+    libelle: Les 10 inscriptions y sont, aucune n'est perdue
+    echec:
+      defaut: "Il manque {n} inscription(s) sur {total}, par exemple {exemple}."
+      absente: Il faut d'abord la table de liaison, avec ses deux références.
+  sans-doublon:
+    libelle: Ni inscription en double, ni ligne vide ou incomplète
+    echec:
+      defaut: "Une inscription est en double : {exemple}. Supprimez l'une des deux lignes."
+      vide: "La table contient {n} ligne(s) vide(s). Supprimez-les."
+      incomplete: "Une ligne n'a qu'une moitié d'inscription ({qui}) : il lui manque l'adhérent ou le sport."
+      absente: Il faut d'abord la table de liaison, avec ses deux références.
+erreurs:
+  texte-pas-ref: "Votre table contient les noms tapés en texte. Pour que chaque ligne pointe vers un vrai adhérent et un vrai sport, changez le type des deux colonnes en Référence."
+  oubli-sport-2: "Il manque les deuxièmes sports : le yoga de Marie et la natation de Paul. Une inscription par ligne, même pour le même adhérent."
+  doublon: "Une même inscription apparaît deux fois. Une ligne = un enregistrement : supprimez le doublon."
+indices:
+  - "Une ligne de la nouvelle table = une inscription : un adhérent et un sport. Marie aura donc deux lignes."
+  - "**Ajouter** › **Ajouter une table vide**, renommez-la Inscriptions, puis donnez à deux colonnes le type **Référence** (panneau de création, onglet **Colonne**)."
+  - |
+    1. **Ajouter** › **Ajouter une table vide**. Renommez la table **Inscriptions**, la colonne A **Adhérent**, la colonne B **Sport** ; supprimez C.
+    2. **Adhérent** : Type de colonne **Référence**, table **Adherents**, montrer **Prénom**. **Sport** : **Référence** vers **Sports**, montrer **Nom**.
+    3. Remplissez 10 lignes. Astuce : copiez la colonne Prénom des adhérents et collez-la dans Adhérent, puis copiez leur colonne Sport et collez-la dans Sport. Ajoutez enfin Marie / Yoga et Paul / Natation.
+repere: bouton-nouveau
+etapes:
+  creer-table: "Ajouter › Ajouter une table vide : la future table Inscriptions."
+  colonnes-ref: "Deux colonnes de type Référence : Adhérent vers Adherents, Sport vers Sports."
+  affichage: "Montrer la colonne : le prénom de l'adhérent, le nom du sport."
+  remplir: "Une ligne par inscription : 8 premiers sports, plus le yoga de Marie et la natation de Paul."
+reussite: |
+  Chaque inscription a sa ligne. Marie peut s'inscrire à un troisième sport : il suffit d'ajouter une ligne. Et vous pourrez ajouter une date d'inscription ou un montant payé à chaque inscription, ce qui était impossible avec Sport 1 et Sport 2.

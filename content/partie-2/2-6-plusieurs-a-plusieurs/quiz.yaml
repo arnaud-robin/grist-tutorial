@@ -1,0 +1,49 @@
+- question: "Un agent peut suivre plusieurs formations, et une formation accueille plusieurs agents. Quelle relation est-ce ?"
+  options:
+    - texte: Une relation plusieurs-à-plusieurs.
+      correct: true
+      explication: "Plusieurs lignes d'un côté, plusieurs de l'autre. Une simple référence ne suffit pas."
+    - texte: Une simple référence de l'agent vers la formation.
+      explication: "Chaque agent ne pourrait suivre qu'une seule formation."
+    - texte: Une simple référence de la formation vers l'agent.
+      explication: "Chaque formation n'aurait qu'un seul stagiaire."
+
+- question: "Le club veut noter la date à laquelle Marie s'est inscrite à chacun de ses sports. Quelle structure ?"
+  options:
+    - texte: Une table Inscriptions, avec une colonne Date d'inscription.
+      correct: true
+      explication: "La date est une information du lien entre Marie et un sport : elle a sa place dans la table de liaison, une ligne par inscription."
+    - texte: Une colonne Sports de type Référence multiple, et une colonne Date dans Adherents.
+      explication: "Une seule date pour tous les sports de Marie : impossible de distinguer le judo du yoga."
+    - texte: Des colonnes Sport 1, Date 1, Sport 2, Date 2.
+      explication: "Ça marche pour deux sports, pas pour trois, et les comptes par sport deviennent pénibles."
+
+- question: "Pour les compétences de chaque agent (rien d'autre à noter sur le lien), quel type de colonne suffit ?"
+  options:
+    - texte: Une Référence multiple vers une table Compétences.
+      correct: true
+      explication: "Le lien ne porte aucune information : la référence multiple suffit, et elle est plus simple."
+    - texte: Une Référence vers la table Compétences.
+      explication: "Une référence simple ne pointe que vers une seule compétence."
+    - texte: Une colonne Texte avec les compétences séparées par des virgules.
+      explication: "Une cellule = une information. Impossible ensuite de compter les agents qui ont une compétence donnée."
+
+- question: "Dans la table Inscriptions, combien de lignes pour Marie, inscrite au judo et au yoga ?"
+  options:
+    - texte: Deux, une par inscription.
+      correct: true
+      explication: "Une ligne = un enregistrement, et ici l'enregistrement est une inscription."
+    - texte: Une seule, avec les deux sports dans la cellule.
+      explication: "Ce serait une référence multiple, pas une table de liaison."
+    - texte: Aucune, Marie est déjà dans la table Adherents.
+      explication: "Adherents décrit Marie ; Inscriptions décrit ses inscriptions. Ce sont deux sujets."
+
+- question: "Que contient la table Inscriptions au minimum ?"
+  options:
+    - texte: Une référence vers Adherents et une référence vers Sports.
+      correct: true
+      explication: "Ces deux références font le lien. On y ajoute ensuite les informations propres à chaque inscription."
+    - texte: Le nom, le prénom et l'e-mail de l'adhérent, et le tarif du sport.
+      explication: "Ce serait recopier des informations qui sont déjà dans Adherents et Sports. Une référence suffit."
+    - texte: Une seule colonne de type Référence multiple.
+      explication: "Une table de liaison pointe vers les deux tables qu'elle relie, une référence chacune."

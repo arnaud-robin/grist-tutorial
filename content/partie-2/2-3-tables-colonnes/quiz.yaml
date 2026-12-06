@@ -1,0 +1,49 @@
+- question: Vous venez de créer un document Grist. Que contient-il ?
+  options:
+    - texte: Une table Table1, avec trois colonnes A, B et C.
+      correct: true
+      explication: "C'est le point de départ de tout document. Renommez la table et ses colonnes avant de saisir."
+    - texte: Rien du tout, il faut d'abord importer un fichier.
+      explication: "L'import est possible (partie 4), mais un document neuf contient déjà une table vide."
+    - texte: Une table pour chaque sujet que vous avez prévu.
+      explication: "Grist ne connaît pas votre structure : c'est à vous de créer les tables dont vous avez besoin."
+
+- question: Comment renommer la table Table1 en Sports ?
+  options:
+    - texte: En cliquant sur le titre de la vue (TABLE1), puis en changeant « Nom de la table ».
+      correct: true
+      explication: "Le champ « Nom de la table » renomme la table elle-même ; la page suit."
+    - texte: En double-cliquant sur l'en-tête de la colonne A.
+      explication: "Le double-clic sur un en-tête renomme une colonne, pas la table."
+    - texte: En changeant seulement « Titre de la vue ».
+      explication: "Le titre de la vue ne change que l'affichage de cette vue. La table garde son nom, et les formules aussi."
+
+- question: L'accueil du club n'a pas besoin de voir le tarif. Que faire ?
+  options:
+    - texte: Masquer la colonne Tarif dans la vue de l'accueil.
+      correct: true
+      explication: "La colonne disparaît de cette vue seulement. Le tarif reste dans la table pour le trésorier."
+    - texte: Supprimer la colonne Tarif.
+      explication: "Le tarif serait perdu pour tout le monde, y compris le trésorier."
+    - texte: Effacer les valeurs de la colonne.
+      explication: "Les tarifs seraient perdus, et la colonne vide resterait visible."
+
+- question: "Le club veut suivre les sports de 2026 et de 2027. Quelle structure choisir ?"
+  options:
+    - texte: Une seule table Sports, avec une colonne Saison.
+      correct: true
+      explication: "Une table = un sujet. La saison est une information de chaque ligne ; un filtre affiche une seule saison."
+    - texte: Deux tables, Sports 2026 et Sports 2027.
+      explication: "Le même sujet serait coupé en deux : impossible de comparer ou de compter sur les deux saisons."
+    - texte: Une colonne par saison dans la table Sports.
+      explication: "Il faudrait ajouter une colonne chaque année, et les formules ne suivraient pas."
+
+- question: "Après avoir saisi vos deux sports, une ligne vide traîne en bas de la table, sous la ligne de saisie. Est-ce grave ?"
+  options:
+    - texte: Oui, c'est un enregistrement sans contenu ; il faut le supprimer.
+      correct: true
+      explication: "Une ligne = un enregistrement. Une ligne vide compterait comme un sport dans les totaux. Clic droit sur son numéro › Supprimer."
+    - texte: Non, Grist l'ignore toujours.
+      explication: "Grist la compte comme une ligne de la table. Seule la ligne grisée tout en bas, celle qui sert à saisir, n'est pas une vraie ligne."
+    - texte: Non, il suffit de la masquer.
+      explication: "On masque des colonnes, pas des lignes. Une ligne vide se supprime."

@@ -1,0 +1,39 @@
+- question: "Dans le TP, où ranger la date à laquelle Marie s'est inscrite au yoga ?"
+  options:
+    - texte: Dans la table des inscriptions, sur la ligne Marie / Yoga.
+      correct: true
+      explication: "C'est une information de l'inscription, pas de Marie ni du yoga."
+    - texte: Dans la table des adhérents.
+      explication: "Marie a deux inscriptions, à deux dates différentes : une seule colonne chez les adhérents ne suffit pas."
+    - texte: Dans la table des sports.
+      explication: "Le yoga a plusieurs adhérents, chacun inscrit à une date différente."
+
+- question: "Quel type pour la colonne Places de la table des sports ?"
+  options:
+    - texte: Entier.
+      correct: true
+      explication: "Un nombre de places n'a pas de décimales."
+    - texte: Texte.
+      explication: "On ne pourrait pas calculer les places restantes (chapitre 3.5)."
+    - texte: Choix unique.
+      explication: "Les nombres de places ne sont pas une liste de valeurs connues à l'avance."
+
+- question: "Comment afficher le tarif sur chaque inscription sans le recopier ?"
+  options:
+    - texte: "Avec un champ rapporté, la formule $Sport.Tarif."
+      correct: true
+      explication: "Le tarif reste saisi une seule fois, dans la table des sports."
+    - texte: En tapant le tarif sur chaque inscription.
+      explication: "Si le tarif change, il faudrait le corriger sur chaque inscription."
+    - texte: En copiant-collant la colonne Tarif des sports.
+      explication: "Le copier-coller recopie des valeurs : elles ne suivront pas les changements."
+
+- question: "La table des inscriptions contient deux colonnes de type Référence. Vers quelles tables ?"
+  options:
+    - texte: Vers les adhérents et vers les sports.
+      correct: true
+      explication: "Chaque ligne relie un adhérent à un sport."
+    - texte: Les deux vers les sports.
+      explication: "On ne saurait pas quel adhérent est inscrit."
+    - texte: Vers les adhérents et vers les inscriptions.
+      explication: "Une table ne pointe pas vers elle-même pour faire le lien ; elle relie les deux autres."

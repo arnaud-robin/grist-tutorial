@@ -1,0 +1,28 @@
+# Termes ajoutés par les chapitres des parties 1 et 2 (même format que content/glossaire.yaml).
+- terme: source unique de vérité
+  definition: "Le principe selon lequel chaque information n'existe qu'à un seul endroit, partagé par tous. Plus de « dernière version » à chercher : il n'y en a qu'une."
+  chapitre: 1-1-pourquoi
+- terme: doublon
+  definition: "Le même enregistrement saisi deux fois, souvent avec une petite différence (« Martin » et « MARTIN »). Les doublons faussent les comptes."
+  variantes: [doublons]
+  chapitre: 1-1-pourquoi
+- terme: schéma
+  definition: "Le plan d'une base de données : ses tables, leurs colonnes et les liens entre elles. On le dessine avant de saisir."
+  variantes: [structure, modèle de données]
+  chapitre: 1-3-modeliser
+- terme: document
+  definition: "Un fichier Grist. Il réunit des tables reliées entre elles et les pages qui les présentent (par exemple, le document du Relais Sportif)."
+  variantes: [documents]
+  chapitre: 2-1-interface
+- terme: fiche
+  definition: "L'affichage d'un seul enregistrement, ses champs les uns sous les autres, comme une fiche cartonnée. On l'ouvre avec la touche Espace sur une ligne. Une vue Fiche le montre en permanence ; la « Liste de fiches » les montre toutes, les unes sous les autres."
+  variantes: [fiches, vue Fiche, liste de fiches]
+  chapitre: 2-1-interface
+- terme: conversion de type
+  definition: "Le changement du type d'une colonne (de Texte à Date, par exemple). Grist convertit les valeurs existantes ; celles qu'il ne comprend pas s'affichent en rouge."
+  variantes: [conversion, convertir]
+  chapitre: 2-4-types
+- terme: relation plusieurs-à-plusieurs
+  definition: "Un lien où chaque ligne d'une table peut être liée à plusieurs lignes de l'autre, et inversement : un adhérent pratique plusieurs sports, un sport a plusieurs adhérents."
+  variantes: [plusieurs-à-plusieurs]
+  chapitre: 2-6-plusieurs-a-plusieurs

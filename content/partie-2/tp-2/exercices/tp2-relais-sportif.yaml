@@ -1,0 +1,81 @@
+titre: "TP 2 · La structure du Relais Sportif"
+type: a-vous
+duree: 45
+consigne: |
+  Construisez, dans ce document neuf, la base du Relais Sportif décrite dans l'énoncé à gauche : les **sports**, les **adhérents** et leurs **inscriptions**, avec les bons types, les références, les données de l'énoncé, et le tarif de chaque inscription affiché sans être recopié.
+
+  Les noms des tables et des colonnes sont libres.
+criteres:
+  sports:
+    libelle: Une table des sports, avec un tarif et des places numériques
+    echec:
+      defaut: Je ne trouve pas de table qui contienne Judo, Tennis et Yoga.
+      horaire: "J'ai trouvé les sports, mais pas leurs horaires (« Mardi 18h »…)."
+      tarif-absent: "Je ne trouve pas de colonne Tarif dans la table des sports."
+      tarif-type: "La colonne {colonne} est de type {type} : un tarif doit être numérique pour être additionné."
+      places-absent: "Je ne trouve pas de colonne Places dans la table des sports."
+      places-type: "La colonne {colonne} est de type {type} : un nombre de places est un Entier."
+      valeurs: "Le tarif ou le nombre de places du {sport} ne correspond pas à l'énoncé."
+  adherents:
+    libelle: Une table des adhérents, avec une vraie date de naissance
+    echec:
+      defaut: Je ne trouve pas de table qui contienne Marie, Paul et Léa.
+      email: "J'ai trouvé les adhérents, mais pas leurs e-mails."
+      date-absente: "Je ne trouve pas les dates de naissance des adhérents."
+      date-type: "La colonne {colonne} est de type {type} : choisissez Date."
+      manque: "{prenom} manque dans la table des adhérents."
+      date-valeur: "La date de naissance de {prenom} ne correspond pas à l'énoncé."
+  regle:
+    libelle: Le règlement est une case à cocher, cochée pour Marie et Léa
+    echec:
+      defaut: Je ne trouve pas de colonne de type Booléen pour le règlement dans la table des adhérents.
+      type: "La colonne {colonne} est de type {type} : choisissez Booléen, une case à cocher."
+      valeurs: "La case Réglé de {prenom} ne correspond pas à l'énoncé."
+  liaison:
+    libelle: Une table des inscriptions, reliée aux adhérents et aux sports, avec une date
+    echec:
+      defaut: "Je ne trouve pas de table des inscriptions avec deux références : une vers les adhérents, une vers les sports."
+      texte: "J'ai trouvé une autre table, mais elle ne contient pas deux colonnes de type Référence (adhérents et sports)."
+      sport-dans-adherents: "Vos adhérents pointent directement vers un sport. Mais Marie fait deux sports : il faut une table des inscriptions, une ligne par inscription."
+      date: "La table {table} n'a pas de colonne de type Date pour la date d'inscription."
+  inscriptions-donnees:
+    libelle: Les 5 inscriptions de l'énoncé, avec leur date
+    echec:
+      defaut: "Il manque l'inscription de {exemple}."
+      date: "L'inscription de {exemple} devrait être datée du {date}."
+      en-trop: "La table des inscriptions a {n} lignes au lieu de {total} : supprimez les lignes vides ou en double."
+      absente: Il faut d'abord la table des inscriptions.
+  tarif-rapporte:
+    libelle: Chaque inscription affiche le tarif de son sport (champ rapporté)
+    echec:
+      defaut: "Je ne trouve pas, dans la table des inscriptions, de colonne qui affiche le tarif du sport."
+      tape: "La colonne {colonne} contient des tarifs tapés à la main : utilisez un champ rapporté."
+  tarif-suit:
+    libelle: Si le tarif du judo change, les inscriptions au judo suivent
+    echec:
+      defaut: "J'ai passé le judo à 130 € : la colonne {colonne} n'a suivi que sur {n} inscription(s) au judo sur {total}."
+      absente: Il faut d'abord une colonne qui affiche le tarif.
+      mutation: "La vérification n'a pas pu changer le tarif du judo."
+erreurs:
+  sport-dans-adherents: "Marie est inscrite au judo et au yoga : une colonne Sport dans la table des adhérents ne suffit pas. Créez une table des inscriptions (chapitre 2.6)."
+  tarif-texte: "Le tarif des sports est en Texte. Changez son type en Numérique (chapitre 2.4)."
+  date-texte: "La date de naissance est en Texte. Changez son type en Date (chapitre 2.4)."
+  tarif-tape: "Le tarif des inscriptions est tapé à la main : s'il change dans les sports, il ne suivra pas. Utilisez un champ rapporté (chapitre 2.5)."
+indices:
+  - "Commencez par le schéma : combien de sujets dans l'énoncé ? Lequel relie les deux autres ?"
+  - "Trois tables : Sports, Adherents, Inscriptions. Inscriptions a deux colonnes de type Référence et une Date. Le tarif s'y affiche avec **+** › **Champ rapporté**."
+  - |
+    1. Renommez Table1 en **Sports** (Nom, Tarif en Numérique, Horaire, Places en Entier) et saisissez les 3 sports.
+    2. **Ajouter** › **Ajouter une table vide** : **Adherents** (Nom, Prénom, E-mail, Date de naissance en Date, Réglé en Booléen), 4 adhérents.
+    3. **Ajouter une table vide** : **Inscriptions** : Adhérent (Référence vers Adherents), Sport (Référence vers Sports), Date d'inscription (Date). Saisissez les 5 inscriptions.
+    4. Dans Inscriptions : **+** › **Champ rapporté** › **Sport** › **Tarif**.
+repere: bouton-nouveau
+etapes:
+  sports: "Table1 devient Sports : quatre colonnes typées, trois sports."
+  adherents: "Une table Adherents : date de naissance en Date, Réglé en Booléen."
+  inscriptions: "Une table Inscriptions : deux références et une date."
+  affichage: "Les références montrent le prénom de l'adhérent et le nom du sport."
+  saisir-inscriptions: Les cinq inscriptions de l'énoncé.
+  tarif: "Un champ rapporté : $Sport.Tarif."
+reussite: |
+  Le Relais Sportif a sa base : trois tables reliées, des types justes, aucune information recopiée. C'est sur cette structure que vous écrirez vos premières formules, en partie 3.

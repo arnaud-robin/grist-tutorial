@@ -1,0 +1,49 @@
+- question: "Le dossier partagé contient « adherents_v2.xlsx » et « adherents_v3_final.xlsx ». Quel problème cela illustre-t-il ?"
+  options:
+    - texte: Les versions multiples d'un même fichier.
+      correct: true
+      explication: "Chaque copie évolue de son côté ; plus personne ne sait laquelle est à jour."
+    - texte: Les doublons.
+      explication: "Un doublon est un enregistrement saisi deux fois dans une table. Ici, c'est le fichier entier qui existe en plusieurs exemplaires."
+    - texte: Un problème de type de colonne.
+      explication: "Les types concernent les valeurs d'une colonne, pas les copies du fichier."
+
+- question: Que veut dire « source unique de vérité » ?
+  options:
+    - texte: Chaque information n'est saisie qu'à un seul endroit, partagé par tous.
+      correct: true
+      explication: "S'il faut la corriger, on la corrige une fois, et tout le monde voit la correction."
+    - texte: Une seule personne a le droit de modifier le fichier.
+      explication: "Plusieurs personnes peuvent travailler sur la même source. L'important, c'est qu'il n'y en ait qu'une."
+    - texte: Le fichier le plus récent fait foi.
+      explication: "C'est justement la règle fragile des versions multiples : le plus récent n'est pas forcément le plus juste."
+
+- question: Le tarif du judo est recopié sur la ligne de chaque judoka. Que risque-t-on ?
+  options:
+    - texte: Qu'au prochain changement de tarif, une ligne soit oubliée et que le fichier se contredise.
+      correct: true
+      explication: "C'est le danger de la recopie. Dans une base de données, le tarif n'est écrit qu'une fois, dans la table des sports."
+    - texte: Rien, tant que tout le monde fait attention.
+      explication: "Sur des dizaines de lignes et plusieurs personnes, l'oubli finit toujours par arriver."
+    - texte: Que le fichier devienne trop lourd à ouvrir.
+      explication: "Le poids n'est pas le vrai problème : c'est l'incohérence entre les lignes."
+
+- question: Pour lequel de ces besoins le tableur reste-t-il un bon choix ?
+  options:
+    - texte: Simuler rapidement le budget d'un événement.
+      correct: true
+      explication: "Un calcul ponctuel, fait par une personne : le tableur est parfait pour ça."
+    - texte: Suivre les demandes des usagers d'une mairie pendant un an, à plusieurs.
+      explication: "Un suivi dans la durée, à plusieurs : c'est le terrain d'une base de données."
+    - texte: Tenir la liste des inscriptions du club, partagée entre la trésorière et les professeurs.
+      explication: "Plusieurs personnes, des mises à jour régulières : une base de données évite les versions multiples."
+
+- question: Qu'est-ce qui distingue Grist d'un tableur ?
+  options:
+    - texte: Ses tables ont un sujet, ses colonnes un type, et les tables sont reliées entre elles.
+      correct: true
+      explication: "Grist ressemble à un tableur, mais il fonctionne comme une base de données."
+    - texte: Grist n'a pas de formules.
+      explication: "Grist a des formules, écrites une fois pour toute une colonne (partie 3)."
+    - texte: Grist ne fonctionne qu'avec des données chiffrées.
+      explication: "Grist gère du texte, des dates, des cases à cocher, des pièces jointes…"

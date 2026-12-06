@@ -1,0 +1,6 @@
+- question: Faut-il supprimer les colonnes Sport et Sport 2 une fois la table Inscriptions créée ?
+  reponse: "À terme, oui : sinon la même information serait à deux endroits. Mais les champs rapportés Tarif et Horaire des adhérents utilisent la colonne Sport. Reprenez-les d'abord dans la table Inscriptions (`$Sport.Tarif`), puis supprimez les anciennes colonnes."
+- question: Comment voir, depuis la fiche d'un adhérent, la liste de ses inscriptions ?
+  reponse: "Avec une page qui montre les adhérents et, à côté, les inscriptions de l'adhérent sélectionné. C'est l'objet du chapitre 4.3, [Lier des vues](#/chapitre/4-3-lier-vues)."
+- question: Peut-on transformer une colonne Référence multiple en table de liaison ?
+  reponse: "Oui, en créant la table de liaison puis en y saisissant une ligne par valeur de la référence multiple. Il n'y a pas de bouton automatique : c'est pourquoi il vaut mieux choisir la table de liaison dès le départ quand on hésite."

@@ -1,0 +1,63 @@
+titre: La table des sports
+type: pas-a-pas
+duree: 10
+consigne: |
+  Le Relais Sportif ouvre son document Grist. Il est vide : une seule table, **Table1**, avec trois colonnes **A**, **B** et **C**. Faites-en la table des sports.
+
+  1. Cliquez sur le titre de la vue (**TABLE1**, au-dessus des colonnes). Dans **Nom de la table**, tapez **Sports**, puis **Enregistrer**.
+  2. Double-cliquez sur l'en-tête **A** et renommez la colonne **Nom**. Faites de même : **B** devient **Tarif**, **C** devient **Horaire**.
+  3. Cliquez sur le **+** à droite des en-têtes, puis **Ajouter une colonne**, et nommez-la **Places**.
+  4. Saisissez deux lignes :
+
+  | Nom | Tarif | Horaire | Places |
+  |---|---|---|---|
+  | Judo | 120 | Mardi 18h | 20 |
+  | Tennis | 150 | Mercredi 17h | 12 |
+criteres:
+  table-renommee:
+    libelle: La table s'appelle Sports (et plus Table1)
+    echec:
+      defaut: "Votre table s'appelle encore {table}. Cliquez sur le titre de la vue, puis changez « Nom de la table »."
+      absente: Je ne trouve pas la table à construire. Si vous l'avez supprimée, cliquez sur « Recommencer ».
+  colonnes:
+    libelle: Les colonnes s'appellent Nom, Tarif, Horaire et Places
+    echec:
+      defaut: Je ne trouve pas les quatre colonnes attendues.
+      manque: "Je ne trouve pas de colonne {nom}{defaut}."
+      par-defaut: "Les quatre colonnes sont là, mais il reste une colonne {colonne}, avec son nom par défaut. Renommez-la ou supprimez-la."
+      absente: Je ne trouve pas la table à construire.
+  donnees:
+    libelle: Le judo et le tennis sont saisis, chaque valeur dans sa colonne
+    echec:
+      defaut: Les deux sports ne sont pas encore saisis.
+      absente: Il faut d'abord une colonne Nom.
+      sport: "Je ne trouve pas encore la ligne {sport} dans la colonne Nom."
+      valeur: "Sur la ligne {sport}, la colonne {colonne} contient {trouve} au lieu de {attendu}."
+  deux-lignes:
+    libelle: La table a exactement deux lignes
+    echec:
+      defaut: "La table a {n} ligne(s) au lieu de 2. Supprimez les lignes vides ou en trop (clic droit sur le numéro de ligne › Supprimer)."
+erreurs:
+  table-pas-renommee: "Vos données sont bien là, mais la table s'appelle encore Table1. Cliquez sur le titre TABLE1 au-dessus des colonnes pour la renommer."
+  valeurs-decalees: "Certaines valeurs sont dans la mauvaise colonne : par exemple un horaire dans la colonne Tarif. Chaque information va dans la colonne de son nom."
+  ligne-vide: "Votre table contient une ligne vide. Une ligne = un enregistrement : supprimez-la (clic droit sur son numéro › Supprimer)."
+  colonne-par-defaut: "Il reste une colonne avec un nom par défaut (une seule lettre). Donnez-lui un nom qui dit ce qu'elle contient, ou supprimez-la."
+indices:
+  - Commencez par la table, puis les colonnes, puis seulement les données. Une table a un nom, et chaque colonne aussi.
+  - "Le nom de la table se change en cliquant sur le titre de la vue (**TABLE1**). Une colonne se renomme en double-cliquant sur son en-tête."
+  - |
+    1. Clic sur **TABLE1** › *Nom de la table* : **Sports** › **Enregistrer**.
+    2. Double-clic sur **A** : **Nom**, Entrée. Puis **B** : **Tarif**, **C** : **Horaire**.
+    3. **+** › **Ajouter une colonne** : **Places**.
+    4. Tapez Judo, Tab, 120, Tab, Mardi 18h, Tab, 20, Entrée. Puis la ligne du tennis.
+repere: titre-vue
+etapes:
+  renommer-table: "Clic sur le titre de la vue : Nom de la table, Sports, Enregistrer."
+  renommer-colonnes: "Double-clic sur chaque en-tête : A devient Nom, B devient Tarif, C devient Horaire."
+  ajouter-places: "Le + à droite des en-têtes ajoute la colonne Places."
+  saisir: "On saisit les deux sports, une ligne par sport."
+reussite: |
+  Votre première table est construite : un sujet (les sports), des colonnes bien nommées, une ligne par sport. Grist a même deviné que Tarif et Places contiennent des nombres.
+liens:
+  - titre: Renommer une table
+    href: "#/chapitre/2-3-tables-colonnes#renommer-une-table"

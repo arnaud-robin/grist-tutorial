@@ -1,0 +1,34 @@
+titre: Le schéma du Relais Sportif
+type: modelisation
+duree: 10
+consigne: |
+  « Le Relais Sportif propose plusieurs sports. Chaque sport a un tarif annuel, un horaire et un nombre de places. Il est encadré par un professeur, dont nous gardons le nom et le téléphone ; un même professeur peut encadrer plusieurs sports : Mme Garcia donne les cours de judo et de yoga. Chaque adhérent, dont nous notons le nom, le prénom, l'e-mail et la date de naissance, s'inscrit à un sport. »
+
+  Rangez chaque information dans une table, puis reliez les tables. Les noms des tables sont libres ; ajoutez-en si besoin.
+criteres: {}
+indices:
+  - "Combien de sujets dans ce texte ? Cherchez les noms communs : sport, professeur, adhérent."
+  - "Trois tables. Comme Mme Garcia encadre deux sports, son téléphone serait recopié si on le mettait dans la table des sports."
+  - "Adhérents (nom, prénom, e-mail, date de naissance) → Sports (nom du sport, tarif, horaire, places) → Professeurs (nom, téléphone du professeur). Chaque adhérent pointe vers son sport, chaque sport vers son professeur."
+donnees:
+  colonnes: [Nom, Prénom, E-mail, Date de naissance, Nom du sport, Tarif, Horaire, Places, Nom du professeur, Téléphone du professeur]
+  tables: [Table 1, Table 2]
+  attendu:
+    groupes:
+      - [Nom, Prénom, E-mail, Date de naissance]
+      - [Nom du sport, Tarif, Horaire, Places]
+      - [Nom du professeur, Téléphone du professeur]
+    liens:
+      - [Nom, Nom du sport]
+      - [Nom du sport, Nom du professeur]
+  correction:
+    - nom: Adhérents
+      colonnes: [Nom, Prénom, E-mail, Date de naissance]
+      liens: [Sports]
+    - nom: Sports
+      colonnes: [Nom du sport, Tarif, Horaire, Places]
+      liens: [Professeurs]
+    - nom: Professeurs
+      colonnes: [Nom du professeur, Téléphone du professeur]
+reussite: |
+  Trois sujets, trois tables, deux liens. Le téléphone de Mme Garcia n'est écrit qu'une fois, même si elle encadre deux sports. C'est ce schéma (sans les professeurs pour commencer) que vous construirez dans Grist en partie 2.
