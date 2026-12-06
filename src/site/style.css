@@ -91,7 +91,7 @@ body.fg-plein-ecran .fg-atelier { display: flex; position: fixed; inset: 0; heig
 .fg-sommaire { margin: 1rem 0 2rem; }
 .fg-cours-texte h2 { margin-top: 2.5rem; scroll-margin-top: 1rem; }
 .fg-cours-texte img { max-width: 100%; }
-.fg-cours-texte table { display: block; overflow-x: auto; }
+.fg-cours-texte .fr-table { margin: 1.5rem 0; }
 .fg-terme { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline dotted 2px; text-underline-offset: 3px; cursor: help; }
 .fg-bulle-terme { position: absolute; z-index: 1000; max-width: 330px; background: var(--background-default-grey); border: 1px solid var(--border-default-grey); box-shadow: 0 6px 18px rgba(0, 0, 18, .16); padding: .75rem 1rem; border-radius: 4px; font-size: .9rem; }
 .fg-essayez { border: 2px dashed var(--border-plain-blue-france); border-radius: 8px; padding: .75rem 1rem; margin: 1.5rem 0; background: var(--background-alt-blue-france); }
@@ -158,7 +158,6 @@ body.fg-plein-ecran .fg-atelier { display: flex; position: fixed; inset: 0; heig
 .fg-resultats li { margin-bottom: 1rem; }
 .fg-resultats mark { background: var(--background-contrast-yellow-tournesol); }
 .fg-imprimer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.fg-aide-memoire table { display: table; }
 
 /* ---------- Repérage, modélisation, chrono ---------- */
 .fg-tableur-scroll { overflow-x: auto; margin: .5rem 0 1rem; }

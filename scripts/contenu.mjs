@@ -22,6 +22,10 @@ const err = (m) => erreurs.push(m);
 const warn = (m) => avertissements.push(m);
 
 marked.setOptions({ gfm: true, breaks: false });
+// Markdown tables get the DSFR table markup (borders, header, horizontal scroll on narrow screens).
+marked.use({ hooks: { postprocess: (h) => h
+  .replace(/<table>/g, '<div class="fr-table fr-table--bordered fr-table--multiline fr-table--no-caption"><div class="fr-table__wrapper"><div class="fr-table__container"><div class="fr-table__content"><table>')
+  .replace(/<\/table>/g, '</table></div></div></div></div>') } });
 
 const lireYaml = (f) => (existsSync(f) ? yaml.load(readFileSync(f, 'utf8')) : undefined);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
