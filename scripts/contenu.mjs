@@ -42,9 +42,12 @@ function attrs(s = '') {
 }
 
 // ---------- Glossary ----------
-const glossaire = (lireYaml(join(C, 'glossaire.yaml')) || []).map((g) => ({ ...g, cle: normTerme(g.terme), definitionHtml: marked.parseInline(g.definition) }));
+// content/glossaire.yaml, plus any content/glossaire/*.yaml (one per part, so writers do not clash).
+const glossaireBrut = [lireYaml(join(C, 'glossaire.yaml')) || [], ...(existsSync(join(C, 'glossaire')) ? readdirSync(join(C, 'glossaire')).filter((f) => f.endsWith('.yaml')).sort().map((f) => lireYaml(join(C, 'glossaire', f)) || []) : [])].flat();
+const glossaire = glossaireBrut.map((g) => ({ ...g, cle: normTerme(g.terme), definitionHtml: marked.parseInline(g.definition) }));
 const glossIndex = new Map();
 for (const g of glossaire) {
+  if (glossIndex.has(g.cle)) err(`glossaire : terme en double : « ${g.terme} »`);
   glossIndex.set(g.cle, g);
   for (const v of g.variantes || []) glossIndex.set(normTerme(v), g);
 }
