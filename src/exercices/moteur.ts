@@ -5,7 +5,7 @@
 // detected first and get their own message.
 import type { PanneauGrist } from '../grist/panneau';
 import { InspectionDoc } from '../grist/inspection';
-import type { Exercice } from './registre';
+import { type Exercice, brancherAccesSession, debrancherAccesSession } from './registre';
 import type { Contexte, Resultat, Critere } from './types';
 import { ConfigAcces, accesVide } from './acces';
 
@@ -50,6 +50,7 @@ export class SessionExercice {
     this.doc = new InspectionDoc(p);
     this.acces = acces ?? structuredClone(exo.acces?.depart ?? accesVide());
     this.criteres = exo.criteres.map((c) => this.initial(c));
+    if (exo.acces) brancherAccesSession({ de: this, lire: () => this.acces, ecrire: (a) => this.setAcces(a) });
   }
 
   private initial(c: Critere): EtatCritere {
@@ -71,6 +72,7 @@ export class SessionExercice {
 
   fermer() {
     this.ferme = true;
+    debrancherAccesSession(this);
     this.stop?.();
     clearTimeout(this.timerAuto);
     this.listeners.clear();

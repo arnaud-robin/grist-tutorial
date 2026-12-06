@@ -45,6 +45,8 @@ export interface ErreurFrequente {
   simuler: (doc: InspectionDoc) => Action[];
   /** For the tests: start from the start state instead of the solution state. */
   depuisDepart?: boolean;
+  /** For the tests of access exercises: changes the simulator's rules to produce this error (applied with `simuler`). */
+  simulerAcces?: (c: ConfigAcces, doc: InspectionDoc) => ConfigAcces;
 }
 
 export interface Etape {
@@ -111,6 +113,10 @@ export interface ExerciceCode {
     variante?: (doc: InspectionDoc) => Action[];
     /** A "typed by hand" solution, refused by the mutations (test 5). Default: formulas turned into data. */
     enDur?: (doc: InspectionDoc) => Action[];
+    /** Access exercises: the simulator's rules of a "hard-coded" solution (test 5), applied with `enDur`. */
+    enDurAcces?: (c: ConfigAcces, doc: InspectionDoc) => ConfigAcces;
+    /** Access exercises: the simulator's rules of the variant (test 4), applied with `variante`. */
+    varianteAcces?: (c: ConfigAcces, doc: InspectionDoc) => ConfigAcces;
   };
 }
 
