@@ -57,4 +57,4 @@ La version est épinglée dans `package.json`. Après une montée de version : `
 
 ## Licence
 
-MIT.
+[MIT](LICENSE).
