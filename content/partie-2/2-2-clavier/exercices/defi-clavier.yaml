@@ -1,0 +1,10 @@
+titre: Le défi du clavier
+type: chrono
+duree: 15
+consigne: Six séries de missions, à faire au clavier. Chaque clic dans Grist coûte 5 secondes quand le chronomètre tourne.
+indices:
+  - Chaque mission indique les touches à utiliser si vous hésitez quelques secondes.
+  - Sur Mac, Ctrl devient ⌘.
+  - "Vous pouvez passer une mission : elle sera comptée comme passée."
+niveaux: [move, select, edit, rows, history, cols]
+reussite: Vous maîtrisez l'essentiel du clavier de Grist. Rejouez le défi pour battre votre temps.

@@ -1,0 +1,29 @@
+{
+  "name": "formation-grist",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Formation Grist en ligne : un cours autonome avec des exercices vérifiés dans un vrai Grist, dans le navigateur.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.cjs",
+    "test": "node tests/run.cjs",
+    "captures": "node scripts/captures/run.cjs",
+    "typecheck": "tsc -p .",
+    "dev": "node scripts/build.mjs --watch",
+    "ci": "npm run typecheck && npm run build && npm test && npm run captures && npm run build"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "js-yaml": "^5.5.0",
+    "marked": "^18.4.0",
+    "playwright": "1.58",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@gouvfr/dsfr": "^1.15.4",
+    "grist-static": "0.1.6",
+    "jspdf": "^4.2.1"
+  }
+}

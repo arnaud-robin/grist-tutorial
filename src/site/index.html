@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr" data-fr-scheme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Formation Grist</title>
+  <meta name="description" content="Un cours en ligne gratuit et autonome pour apprendre Grist, avec des exercices vérifiés automatiquement dans un vrai Grist, dans votre navigateur.">
+  <meta name="theme-color" content="#000091">
+  <link rel="stylesheet" href="dsfr/dsfr.min.css">
+  <link rel="stylesheet" href="dsfr/utility/icons/icons.min.css">
+  <link rel="stylesheet" href="dsfr/dsfr.print.min.css" media="print">
+  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" href="dsfr/favicon/apple-touch-icon.png">
+  <link rel="icon" href="dsfr/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="dsfr/favicon/favicon.ico" type="image/x-icon">
+  <!-- Grist and its Python engine, served from this site: preloaded while the learner reads. -->
+  <script src="grist/latest.js"></script>
+</head>
+<body>
+  <div class="fr-skiplinks">
+    <nav class="fr-container" role="navigation" aria-label="Accès rapide">
+      <ul class="fr-skiplinks__list">
+        <li><a class="fr-link" href="#fg-vue">Contenu</a></li>
+        <li><a class="fr-link" href="#fg-atelier">Grist en direct</a></li>
+        <li><a class="fr-link" href="#fg-pied">Pied de page</a></li>
+      </ul>
+    </nav>
+  </div>
+  <header role="banner" class="fr-header">
+    <div class="fr-header__body">
+      <div class="fr-container">
+        <div class="fr-header__body-row">
+          <div class="fr-header__brand fr-enlarge-link">
+            <div class="fr-header__brand-top">
+              <div class="fr-header__logo"><p class="fr-logo">République<br>Française</p></div>
+              <div class="fr-header__navbar">
+                <button class="fr-btn--search fr-btn" data-fr-opened="false" aria-controls="fg-modal-recherche" title="Rechercher">Rechercher</button>
+                <button class="fr-btn--menu fr-btn" data-fr-opened="false" aria-controls="fg-modal-menu" aria-haspopup="menu" title="Menu">Menu</button>
+              </div>
+            </div>
+            <div class="fr-header__service">
+              <a href="#/" title="Accueil · Formation Grist"><p class="fr-header__service-title">Formation Grist <span class="fr-badge fr-badge--sm fr-badge--green-menthe">Bêta</span></p></a>
+              <p class="fr-header__service-tagline">Apprendre Grist en pratiquant, à son rythme</p>
+            </div>
+          </div>
+          <div class="fr-header__tools">
+            <div class="fr-header__tools-links">
+              <ul class="fr-btns-group">
+                <li><a class="fr-btn fr-icon-user-line" href="#/progression">Ma progression</a></li>
+              </ul>
+            </div>
+            <div class="fr-header__search fr-modal" id="fg-modal-recherche">
+              <div class="fr-container fr-container-lg--fluid">
+                <button class="fr-btn--close fr-btn" aria-controls="fg-modal-recherche" title="Fermer">Fermer</button>
+                <form class="fr-search-bar" id="fg-recherche-entete" role="search">
+                  <label class="fr-label" for="fg-recherche-entete-q">Rechercher dans le cours</label>
+                  <input class="fr-input" placeholder="Rechercher dans le cours" type="search" id="fg-recherche-entete-q" name="q">
+                  <button class="fr-btn" title="Rechercher" type="submit">Rechercher</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fr-header__menu fr-modal" id="fg-modal-menu" aria-labelledby="fg-bouton-menu">
+      <div class="fr-container">
+        <button class="fr-btn--close fr-btn" aria-controls="fg-modal-menu" title="Fermer" id="fg-bouton-menu">Fermer</button>
+        <div class="fr-header__menu-links"></div>
+        <nav class="fr-nav" role="navigation" aria-label="Menu principal">
+          <ul class="fr-nav__list">
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#/">Le cours</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#/examen">Examen final</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#/glossaire">Glossaire</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#/aide-memoire">Aide-mémoire</a></li>
+            <li class="fr-nav__item"><a class="fr-nav__link" href="#/recherche">Recherche</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="fg-main" class="fg-main" role="main">
+    <div id="fg-vue" class="fg-vue" tabindex="-1"></div>
+    <div id="fg-separateur" class="fg-separateur" role="separator" aria-orientation="vertical" aria-label="Largeur du panneau Grist (flèches gauche et droite)" aria-controls="fg-atelier" tabindex="0" aria-valuemin="380"></div>
+    <aside id="fg-atelier" class="fg-atelier" aria-label="Grist en direct" tabindex="-1"></aside>
+  </main>
+
+  <footer class="fr-footer" role="contentinfo" id="fg-pied">
+    <div class="fr-container">
+      <div class="fr-footer__body">
+        <div class="fr-footer__brand fr-enlarge-link"><a href="#/" title="Accueil · Formation Grist"><p class="fr-logo">République<br>Française</p></a></div>
+        <div class="fr-footer__content">
+          <p class="fr-footer__content-desc">Un cours en ligne gratuit pour apprendre Grist, destiné aux agents publics. Grist tourne dans votre navigateur grâce à grist-static : aucun compte, aucune donnée envoyée.</p>
+          <ul class="fr-footer__content-list">
+            <li class="fr-footer__content-item"><a class="fr-footer__content-link" target="_blank" rel="noopener" href="https://www.getgrist.com" title="Grist, nouvelle fenêtre">getgrist.com</a></li>
+            <li class="fr-footer__content-item"><a class="fr-footer__content-link" target="_blank" rel="noopener" href="https://grist.numerique.gouv.fr" title="Grist de l'État, nouvelle fenêtre">grist.numerique.gouv.fr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fr-footer__bottom">
+        <ul class="fr-footer__bottom-list">
+          <li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="#/page/accessibilite">Accessibilité : partiellement conforme</a></li>
+          <li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="#/page/donnees-personnelles">Données personnelles</a></li>
+          <li class="fr-footer__bottom-item"><a class="fr-footer__bottom-link" href="#/page/a-propos">À propos</a></li>
+        </ul>
+        <div class="fr-footer__bottom-copy"><p>Code et contenu publiés en open source.</p></div>
+      </div>
+    </div>
+  </footer>
+  <div id="fg-annonce" class="fr-sr-only" aria-live="polite" role="status"></div>
+  <script type="module" src="dsfr/dsfr.module.min.js"></script>
+  <script nomodule src="dsfr/dsfr.nomodule.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+titre: Afficher l'horaire du cours
+type: a-vous
+duree: 5
+consigne: |
+  Les adhérents demandent souvent à quelle heure est leur cours. Affichez, dans la table **Adherents**, l'**horaire** du sport de chaque adhérent.
+
+  L'horaire ne doit être saisi qu'à un seul endroit : si le cours de judo change d'heure, il doit changer chez les 4 judokas sans rien faire.
+criteres:
+  colonne:
+    libelle: Une colonne des adhérents affiche l'horaire de leur cours
+    echec:
+      defaut: Je ne trouve pas, dans la table des adhérents, de colonne qui affiche l'horaire de leur sport.
+      partiel: "La colonne {colonne} affiche le bon horaire pour {n} adhérent(s) sur {total}."
+  formule:
+    libelle: Cette colonne va chercher l'horaire dans la table Sports
+    echec:
+      defaut: "La colonne {colonne} contient des horaires tapés à la main : si un cours change d'heure, elle ne suivra pas."
+      absente: Il faut d'abord une colonne qui affiche l'horaire.
+  suit-sport:
+    libelle: Si l'horaire du judo change, la colonne suit chez les 4 judokas
+    echec:
+      defaut: "J'ai déplacé le judo au jeudi 18h dans la table Sports : la colonne {colonne} n'a suivi que chez {n} judoka(s) sur {total}."
+      absente: Il faut d'abord une colonne qui affiche l'horaire.
+      mutation: La vérification n'a pas pu changer l'horaire du judo. Vérifiez que la table Sports existe toujours.
+erreurs:
+  valeurs-tapees: "Votre colonne Horaire contient du texte tapé : elle n'est pas reliée à la table Sports. Utilisez un champ rapporté."
+  formule-erreur: "Votre formule renvoie une erreur. Vérifiez le nom de la colonne après le point : $Sport.Horaire."
+  mauvais-champ: "Votre nouvelle colonne affiche une autre information du sport (les places), pas l'horaire."
+indices:
+  - C'est le même geste que pour le tarif, avec une autre colonne de la table Sports.
+  - "Le **+** à droite des en-têtes de colonnes propose **Champ rapporté**."
+  - "**+** › **Champ rapporté** › **Sport** › **Horaire**. La formule créée est `$Sport.Horaire`."
+repere: ajout-colonne
+etapes:
+  ajout-colonne: Cliquez sur le + à droite des en-têtes de colonnes.
+  champ-rapporte: "Champ rapporté › Sport › Horaire : la formule $Sport.Horaire va chercher l'horaire."
+reussite: |
+  Vous savez maintenant afficher n'importe quelle information d'une table liée, sans jamais la recopier. C'est le cœur d'une base de données bien faite.

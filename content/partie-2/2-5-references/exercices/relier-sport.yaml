@@ -1,0 +1,45 @@
+titre: Relier chaque adhérent à son sport
+type: pas-a-pas
+duree: 8
+consigne: |
+  Dans la table **Adherents**, la colonne **Sport** contient le nom du sport, tapé à la main. Transformez-la en **référence** vers la table **Sports**.
+
+  1. Cliquez sur une cellule de la colonne **Sport** de la table Adherents.
+  2. Ouvrez le panneau de création (icône en haut à droite de Grist), onglet **Colonne**.
+  3. Dans **Type de colonne**, choisissez **Référence**.
+  4. Vérifiez que **Données de la table** indique **Sports** et **Montrer la colonne** indique **Nom**.
+  5. Cliquez sur **Appliquer**.
+criteres:
+  colonne-ref:
+    libelle: La colonne Sport des adhérents est une référence vers la table Sports
+    echec:
+      defaut: Je ne trouve pas de colonne de type Référence vers Sports dans la table des adhérents.
+      texte: "J'ai trouvé la table {table}, mais sa colonne {colonne} est encore de type {type} : elle n'est pas reliée à la table Sports."
+      mauvaise-table: "Votre colonne {colonne} est bien une référence, mais vers la table {cible} au lieu de Sports."
+  affiche-nom:
+    libelle: La référence affiche le nom du sport
+    echec:
+      defaut: "La référence affiche « {affiche} » au lieu du nom du sport : réglez « Montrer la colonne » sur Nom."
+  aucune-perte:
+    libelle: Chaque adhérent est relié au bon sport
+    echec:
+      defaut: "{n} adhérent(s) ne sont pas reliés au bon sport, par exemple {prenom}. Choisissez le bon sport dans sa cellule."
+erreurs:
+  texte-pas-ref: "Votre colonne Sport contient encore du texte tapé : elle n'est pas reliée à la table Sports. Changez son type en Référence."
+  affiche-identifiant: "La colonne affiche des numéros : c'est l'identifiant interne de la ligne. Dans le panneau de création, réglez « Montrer la colonne » sur Nom."
+  valeurs-perdues: "Certaines cellules de la colonne Sport sont vides ou en rouge : elles ne pointent vers aucun sport. Choisissez le bon sport dans chaque cellule."
+indices:
+  - Quel **type de colonne** permet de pointer vers une ligne d'une autre table ?
+  - "Cliquez sur la colonne Sport, puis : panneau de création › onglet **Colonne** › **Type de colonne**."
+  - |
+    Choisissez **Référence** dans *Type de colonne*. Grist propose alors *Données de la table* : **Sports**, et *Montrer la colonne* : **Nom**. Cliquez sur **Appliquer** pour convertir les valeurs.
+repere: type-colonne
+etapes:
+  choisir-colonne: Cliquez sur une cellule de la colonne Sport.
+  ouvrir-panneau: Ouvrez le panneau de création, onglet Colonne.
+  convertir: "Type de colonne : Référence, vers la table Sports, en montrant le Nom. Appliquer."
+reussite: |
+  La colonne Sport ne contient plus du texte, mais un lien vers la ligne de chaque sport. Une faute de frappe n'est plus possible : on choisit le sport dans une liste.
+liens:
+  - titre: Le type Référence
+    href: "#/chapitre/2-5-references#le-type-reference"

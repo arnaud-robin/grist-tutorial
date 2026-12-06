@@ -1,0 +1,135 @@
+# Contribuer au cours
+
+Ce guide s'adresse aux formateurs qui écrivent les chapitres et aux développeurs qui écrivent les vérifications. Le chapitre pilote [2.5 Les références](content/partie-2/2-5-references/) sert de modèle : partez de lui.
+
+## Le ton
+
+Vouvoiement chaleureux, phrases courtes, exemples tirés de l'administration (mairie, préfecture, association). Un terme technique est défini à sa première apparition, et lié au glossaire avec `[[terme]]`. Le fil rouge des parties 1 à 5 est l'association Le Relais Sportif.
+
+## Écrire un chapitre
+
+1. Ajoutez ou retrouvez le chapitre dans `content/programme.yaml` (son `id` donne le nom du dossier).
+2. Créez `content/partie-N/<id>/index.md`. Le chapitre passe de « prévu » à « publié » dès que ce fichier existe.
+
+```markdown
+---
+titre: Les références
+objectifs:
+  - relier deux tables avec une colonne de type Référence
+duree: 40
+prerequis: [2-4-types]
+bacASable: bac-2-5        # le document du Grist en direct (un état de content/etats/)
+---
+
+## Un titre de section          (chaque ## entre dans le sommaire et la recherche)
+
+Du texte, avec un [[terme du glossaire]].
+```
+
+Les blocs disponibles :
+
+| Bloc | Effet |
+|---|---|
+| `:::retenir Titre` … `:::` | À retenir (repris dans la fiche du chapitre) |
+| `:::attention Titre` … `:::` | Piège fréquent |
+| `:::pourquoi Titre` … `:::` | Une comparaison, le pourquoi |
+| `:::plus-loin Titre` … `:::` | Pour aller plus loin |
+| `:::essayez <id>` … `:::` | Une manipulation dans le Grist en direct, vérifiée sans note (voir `essayez.ts`) |
+| `::exercice{<id>}` | Un exercice (voir plus bas) |
+| `::quiz` | Le quiz du chapitre (`quiz.yaml`) |
+| `::capture{<id> alt="…"}` | Une capture d'écran générée (voir `captures.ts`) |
+| `::animation{<id> alt="…"}` | Une animation : la démonstration d'un exercice, enregistrée |
+| `::repere{cible="<nom>" texte="…"}` | Un bouton qui montre un élément dans le Grist en direct |
+| ` ```formule ` | Une formule, avec un bouton Copier |
+| ` ```schema ` | Un schéma de tables |
+
+Les noms d'éléments (`cible`, `repere`) sont ceux de [src/grist/selecteurs.ts](src/grist/selecteurs.ts).
+
+## Le quiz
+
+`quiz.yaml` : une liste de questions, chacune avec ses options. Chaque option a une explication, la bonne comme les mauvaises : l'apprenant apprend aussi de ses erreurs.
+
+```yaml
+- question: Le cours de judo passe du mardi au jeudi. Que faut-il modifier ?
+  options:
+    - texte: L'horaire du judo, une seule fois, dans la table Sports.
+      correct: true
+      explication: L'horaire n'est saisi qu'à un seul endroit.
+    - texte: L'horaire sur la ligne de chacun des 4 judokas.
+      explication: C'est ce qu'il faudrait faire si l'horaire était recopié.
+```
+
+## Les exercices
+
+Un exercice a deux fichiers dans `exercices/`, liés par leurs identifiants :
+
+- **`<id>.yaml`, le texte (formateurs)** : titre, type, consigne, le libellé de chaque critère et ses messages d'échec, les messages des erreurs fréquentes, 3 indices (une piste, où aller, la solution détaillée), les légendes de la démonstration, le message de réussite.
+- **`<id>.ts`, le code (développeurs)** : le document de départ, les critères, les mutations, les détecteurs d'erreurs fréquentes et la solution.
+
+La construction refuse un critère sans libellé, une erreur sans message, une étape sans légende, et l'inverse.
+
+### Les messages d'échec disent ce qui a été trouvé
+
+Un critère renvoie `ko('cle', { variables })`, et le YAML associe à chaque clé un message :
+
+```yaml
+criteres:
+  colonne-ref:
+    libelle: La colonne Sport des adhérents est une référence vers la table Sports
+    echec:
+      defaut: Je ne trouve pas de colonne de type Référence vers Sports.
+      texte: "J'ai trouvé la table {table}, mais sa colonne {colonne} est encore de type {type}."
+```
+
+### Tolérance
+
+On vérifie le résultat, jamais le chemin. Trouvez les tables et les colonnes par leur contenu (`tableContenant`, `colonneContenant`, `colonnesRefVers` dans [src/exercices/tolerant.ts](src/exercices/tolerant.ts)), pas par leur nom : l'apprenant a le droit d'appeler sa table « Adhérents », « adherents » ou « Membres ». Les trouveurs partagés d'un fil rouge vont dans `content/etats/`.
+
+### Mutations
+
+Une valeur juste peut avoir été tapée à la main. Une **mutation** modifie le document, vérifie que le résultat suit, puis annule tout sans toucher à l'historique de l'apprenant :
+
+```ts
+{
+  id: 'suit-sport',
+  mutation: ({ doc }) => [[['UpdateRecord', 'Sports', judo, { Tarif: 135 }]]],
+  verifier: ({ doc }) => (tousLesJudokasA(135) ? ok() : ko()),
+}
+```
+
+### Les 5 tests obligatoires
+
+`npm test` les joue pour chaque exercice :
+
+1. la solution, rejouée depuis le départ, remplit tous les critères ;
+2. le document de départ ne les remplit pas ;
+3. chaque erreur fréquente, simulée (`simuler`), déclenche son propre message ;
+4. une variante de la solution avec d'autres noms est acceptée (`tests.variante`, par défaut : tout renommer) ;
+5. une solution « tapée à la main » est refusée par les mutations (`tests.enDur`, par défaut : les formules deviennent des valeurs).
+
+Pour l'examen, les scénarios sont aussi testés : la solution les réussit tous, le document de départ échoue aux obligatoires.
+
+## Les captures d'écran
+
+On ne fait jamais de capture à la main. `captures.ts` décrit chaque capture du chapitre, et `npm run captures` la génère avec la version épinglée de Grist :
+
+```ts
+export default {
+  'type-reference': {
+    etat: 'bac-2-5',                                         // document de départ
+    clics: ['cellule:Sport@0', 'ouvrir-panneau-creation'],   // éléments cliqués, dans l'ordre
+    reperes: [{ cible: 'type-colonne', texte: 'Type de colonne : Référence', cote: 'gauche' }],
+    cadre: 'panneau-creation',                               // zone gardée
+    hauteurMax: 560,
+  },
+  'relier-sport-demo': { exercice: 'relier-sport', animation: 'solution' },
+} satisfies Record<string, CaptureDef>;
+```
+
+Chaque capture a un texte alternatif (`alt`) dans le chapitre. L'intégration continue échoue si une capture ne peut plus être produite.
+
+## Avant d'envoyer
+
+```sh
+npm run typecheck && npm run build && npm test
+```

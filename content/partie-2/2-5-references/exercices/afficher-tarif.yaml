@@ -1,0 +1,40 @@
+titre: Afficher le tarif de chaque adhérent
+type: pas-a-pas
+duree: 6
+consigne: |
+  Le trésorier veut voir, dans la table **Adherents**, le tarif du sport de chaque adhérent. Le tarif est déjà dans la table Sports : ne le recopiez pas, faites-le **rapporter**.
+
+  1. Dans la table Adherents, cliquez sur le **+** à droite des en-têtes de colonnes.
+  2. Choisissez **Champ rapporté**, puis **Sport**, puis **Tarif**.
+  3. Une colonne apparaît, avec la formule `$Sport.Tarif`.
+criteres:
+  colonne:
+    libelle: Une colonne des adhérents affiche le tarif de leur sport
+    echec:
+      defaut: Je ne trouve pas, dans la table des adhérents, de colonne qui affiche le tarif de leur sport.
+      partiel: "La colonne {colonne} affiche le bon tarif pour {n} adhérent(s) sur {total}."
+  formule:
+    libelle: Cette colonne est un champ rapporté (une formule), pas des valeurs tapées
+    echec:
+      defaut: "La colonne {colonne} contient des valeurs tapées à la main : si un tarif change, elle ne suivra pas."
+      absente: Il faut d'abord une colonne qui affiche le tarif.
+  suit-sport:
+    libelle: Si le tarif du judo change, la colonne suit chez les 4 judokas
+    echec:
+      defaut: "J'ai passé le tarif du judo à 135 € dans la table Sports : la colonne {colonne} n'a suivi que chez {n} judoka(s) sur {total}."
+      absente: Il faut d'abord une colonne qui affiche le tarif.
+      mutation: La vérification n'a pas pu changer le tarif du judo. Vérifiez que la table Sports existe toujours.
+erreurs:
+  valeurs-tapees: "Votre colonne contient le bon tarif, mais tapé à la main. Supprimez-la et créez plutôt un champ rapporté : + › Champ rapporté › Sport › Tarif."
+  formule-erreur: "Votre formule renvoie une erreur. Vérifiez le nom de la colonne après le point : $Sport.Tarif, avec un T majuscule et sans s."
+  mauvais-champ: "Votre nouvelle colonne affiche une autre information du sport (l'horaire ou les places), pas le tarif."
+indices:
+  - Le tarif est dans la table Sports, et chaque adhérent pointe déjà vers son sport. Comment aller le chercher sans le recopier ?
+  - "Cliquez sur le **+** à droite des en-têtes de colonnes de la table Adherents : le menu propose **Champ rapporté**."
+  - "**+** › **Champ rapporté** › **Sport** › **Tarif**. Ou bien : ajoutez une colonne, tapez `=` puis la formule `$Sport.Tarif`, et validez avec Entrée."
+repere: ajout-colonne
+etapes:
+  ajout-colonne: Cliquez sur le + à droite des en-têtes de colonnes.
+  champ-rapporte: "Champ rapporté › Sport › Tarif : Grist crée la colonne avec la formule $Sport.Tarif."
+reussite: |
+  Le tarif n'est saisi qu'une fois, dans Sports. La colonne Tarif des adhérents va le chercher grâce à la référence : changez le tarif du judo, il change chez tous les judokas.

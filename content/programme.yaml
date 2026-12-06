@@ -1,0 +1,154 @@
+# Le programme du cours (PRD §4) : 6 parties, 25 chapitres, 4 TP et l'examen final.
+# Un chapitre dont le dossier content/partie-N/<id>/index.md n'existe pas encore
+# s'affiche « en cours d'écriture », avec ses notions et ses exercices prévus.
+titre: Formation Grist
+parties:
+  - id: 1
+    titre: Comprendre
+    resume: Pourquoi une base de données plutôt qu'un tableur, les 3 règles d'une bonne table, et penser la structure avant de saisir.
+    items:
+      - id: 1-1-pourquoi
+        titre: Pourquoi une base de données
+        notions: Limites du tableur (doublons, recopie, versions multiples), source unique de vérité, tableur ou base de données, la place de Grist
+        exercicesPrevus: "Repérage : un faux Excel « fichier_v3_final_OK », on clique sur les cellules qui posent problème"
+      - id: 1-2-trois-regles
+        titre: Les 3 règles
+        notions: Une table = un sujet, une ligne = un enregistrement, une cellule = une information
+        exercicesPrevus: "Modélisation : répartir des colonnes dans les bonnes tables. Repérage : trouver la règle violée dans 4 tableaux"
+      - id: 1-3-modeliser
+        titre: Modéliser avant de saisir
+        notions: Penser la structure avant de saisir, il n'y a pas une seule bonne structure
+        exercicesPrevus: "Modélisation : le Relais Sportif. Modélisation : les commandes à plusieurs articles (4 tables)"
+  - id: 2
+    titre: Construire ses premières tables
+    resume: L'interface, le clavier, les tables, les types de colonnes et les références entre tables, sur le fil rouge du Relais Sportif.
+    items:
+      - id: 2-1-interface
+        titre: L'interface
+        notions: Accueil, document, pages, vues, panneau de création, données source
+        exercicesPrevus: "Visite guidée avec repères, puis 4 micro-manipulations"
+      - id: 2-2-clavier
+        titre: Le clavier
+        notions: Se déplacer, sélectionner, saisir, lignes, annuler, colonnes
+        exercicesPrevus: "Défi chrono : niveaux 1 à 6 du speedrun"
+      - id: 2-3-tables-colonnes
+        titre: Tables et colonnes
+        notions: Créer une table, la renommer, ajouter, renommer, masquer des colonnes
+        exercicesPrevus: "Pas à pas : la table Sport"
+      - id: 2-4-types
+        titre: Les types de colonnes
+        notions: Texte, Numérique, Entier, Date, Case à cocher, Choix, Choix multiple, Pièce jointe
+        exercicesPrevus: "À vous : la table Adhérents. Débogage : un Tarif en Texte. Refonte : « Judo / judo / JUDO » en Choix propre"
+      - id: 2-5-references
+        titre: Les références
+        notions: Type Référence, colonne d'affichage, champs rapportés
+        exercicesPrevus: "Pas à pas : relier chaque adhérent à son sport. Pas à pas : afficher le tarif. À vous : afficher l'horaire"
+      - id: 2-6-plusieurs-a-plusieurs
+        titre: Plusieurs-à-plusieurs
+        notions: Liste de références, table de liaison, quand choisir l'une ou l'autre
+        exercicesPrevus: "À vous : un 2e sport. Refonte : passer à une table Inscriptions"
+      - id: tp-2
+        kind: tp
+        titre: "TP 2 · Le Relais Sportif"
+        notions: Toute la partie 2
+        exercicesPrevus: Construire la structure complète à partir d'un énoncé, sans pas à pas
+  - id: 3
+    titre: Calculer
+    resume: "Les formules : une seule formule pour toute la colonne, les conditions, le texte et les dates, parcourir les relations, réparer une formule."
+    items:
+      - id: 3-1-premiere-formule
+        titre: Première formule
+        notions: Le signe =, $colonne, une seule formule pour toute la colonne, opérations
+        exercicesPrevus: "Pas à pas : la colonne Tarif. Défi chrono : niveau 7 du speedrun"
+      - id: 3-2-conditions
+        titre: Conditions et cellules vides
+        notions: if / else, and / or, cases à cocher, cellule vide (None)
+        exercicesPrevus: "À vous : le reste à payer. Série de 5 formules courtes"
+      - id: 3-3-texte-dates
+        titre: Texte et dates
+        notions: Assembler du texte, majuscules, TODAY, DATEADD, écart entre deux dates
+        exercicesPrevus: "À vous : « Bonjour Marie », l'âge d'un adhérent, la date de fin d'abonnement"
+      - id: 3-4-donnee-ou-formule
+        titre: Donnée ou formule
+        notions: Colonne de données ou de formule, formule d'initialisation, horodatage, valeur par défaut
+        exercicesPrevus: "Pas à pas : date d'inscription automatique. À vous : statut « Nouveau » par défaut"
+      - id: 3-5-relations
+        titre: Parcourir les relations
+        notions: $Référence.colonne, lookupRecords, lookupOne, len, SUM, listes de références
+        exercicesPrevus: "À vous : nombre d'adhérents par sport, montant encaissé par sport, places restantes"
+      - id: 3-6-reparer
+        titre: Réparer une formule
+        notions: "Lire une erreur (#TypeError, #AttributeError, #NameError), pièges classiques"
+        exercicesPrevus: "Débogage : 3 formules cassées à réparer"
+      - id: tp-3
+        kind: tp
+        titre: "TP 3 · Les comptes du club"
+        notions: Toute la partie 3
+        exercicesPrevus: Tarifs, reste à payer, places restantes, alerte « complet »
+  - id: 4
+    titre: Présenter et collecter
+    resume: Les vues, les filtres, les pages maître-détail, les tableaux de bord, les formulaires et l'import de données.
+    items:
+      - id: 4-1-vues
+        titre: Les vues
+        notions: Table, Fiche, Fiches, Graphique, ajouter une vue à une page
+        exercicesPrevus: "Pas à pas : ajouter une vue Fiche des adhérents"
+      - id: 4-2-filtrer-trier
+        titre: Filtrer et trier
+        notions: Filtres pour soi et filtres épinglés, tris enregistrés
+        exercicesPrevus: "Pas à pas : la page Impayés. À vous : la page Payés"
+      - id: 4-3-lier-vues
+        titre: Lier des vues
+        notions: « Sélectionnée par », pages maître-détail
+        exercicesPrevus: "À vous : une page Sports, avec les adhérents du sport sélectionné"
+      - id: 4-4-analyser
+        titre: Analyser
+        notions: Tables récapitulatives, graphiques, mise en forme conditionnelle
+        exercicesPrevus: "À vous : tableau de bord (inscrits par sport, montant dû), impayés en rouge"
+      - id: 4-5-formulaires
+        titre: Les formulaires
+        notions: Champs utilisés, champs obligatoires, valeurs par défaut, titre et description
+        exercicesPrevus: "Pas à pas : le formulaire d'inscription. À vous : le formulaire d'avis anonyme"
+      - id: 4-6-importer
+        titre: Importer des données
+        notions: Import CSV et Excel, correspondance des colonnes, mise à jour d'une table par import
+        exercicesPrevus: "À vous : importer la liste des nouveaux adhérents, puis une mise à jour des e-mails"
+      - id: tp-4
+        kind: tp
+        titre: "TP 4 · Le tableau de bord du club"
+        notions: Toute la partie 4
+        exercicesPrevus: Pages, filtres, tableau de bord, formulaire d'inscription
+  - id: 5
+    titre: Partager et sécuriser
+    resume: Partager un document, les règles d'accès, l'historique et les sauvegardes, et ce qu'on peut faire ensuite.
+    items:
+      - id: 5-1-partager
+        titre: Partager un document
+        notions: Propriétaire, éditeur, lecteur, inviter, l'invitation n'envoie pas de mail, lien public
+        exercicesPrevus: Cours, captures et quiz
+      - id: 5-2-regles-acces
+        titre: Les règles d'accès
+        notions: Règles par table, par colonne, par ligne, user.Email, « voir en tant que »
+        exercicesPrevus: "À vous : chaque prof ne voit que les adhérents de son sport, la colonne Règlement n'est modifiable que par le trésorier"
+      - id: 5-3-historique
+        titre: Historique et sauvegardes
+        notions: Historique des actions, instantanés, copies de travail
+        exercicesPrevus: Cours, captures et quiz
+      - id: 5-4-plus-loin
+        titre: Aller plus loin
+        notions: Vues personnalisées (carte, calendrier), boutons d'action, API et webhooks, intégrations, assistant de formules
+        exercicesPrevus: Cours et captures, sans exercice
+      - id: tp-5
+        kind: tp
+        titre: "TP 5 · Ouvrir le club aux profs"
+        notions: 5.1 à 5.3
+        exercicesPrevus: Règles d'accès du Relais Sportif
+  - id: 6
+    titre: "Examen final : la mairie"
+    resume: Centraliser les demandes des usagers d'une mairie, les répartir entre les services et s'assurer qu'elles reçoivent une réponse. Sans pas à pas.
+    items:
+      - id: examen
+        kind: examen
+        titre: "Examen final : la mairie"
+        notions: Tout le cours
+        exercicesPrevus: Les demandes de la mairie, vérifiées par scénarios, et un quiz final de 15 questions

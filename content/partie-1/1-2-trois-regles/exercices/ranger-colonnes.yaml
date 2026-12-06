@@ -1,0 +1,27 @@
+titre: Ranger les informations du club
+type: modelisation
+duree: 8
+consigne: |
+  Le Relais Sportif tient tout dans un seul grand tableau. Rangez chaque information dans la table de son sujet, puis reliez les tables. Les noms des tables sont libres.
+criteres: {}
+indices:
+  - "Pour chaque information, demandez-vous : de quoi parle-t-elle, de l'adhérent ou du sport ?"
+  - Il faut deux tables. Le tarif, l'horaire et le nombre de places sont les mêmes pour tous les judokas.
+  - "Une table Adhérents (nom, prénom, e-mail, date d'inscription), une table Sports (nom du sport, tarif, horaire, places). Les adhérents sont reliés aux sports."
+donnees:
+  colonnes: [Nom, Prénom, E-mail, Date d'inscription, Nom du sport, Tarif, Horaire, Places]
+  tables: [Table 1, Table 2]
+  attendu:
+    groupes:
+      - [Nom, Prénom, E-mail, Date d'inscription]
+      - [Nom du sport, Tarif, Horaire, Places]
+    liens:
+      - [Nom, Nom du sport]
+  correction:
+    - nom: Adhérents
+      colonnes: [Nom, Prénom, E-mail, Date d'inscription]
+      liens: [Sports]
+    - nom: Sports
+      colonnes: [Nom du sport, Tarif, Horaire, Places]
+reussite: |
+  Deux sujets, deux tables, reliées. Le tarif du judo n'est plus écrit qu'une fois. C'est la structure que vous construirez dans Grist au chapitre 2.5.

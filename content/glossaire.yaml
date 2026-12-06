@@ -1,0 +1,76 @@
+# Le glossaire du cours. Dans un chapitre : [[terme]] ou [[texte affiché|terme]].
+- terme: base de données
+  definition: Un ensemble de tables reliées entre elles, où chaque information n'est saisie qu'une fois.
+  chapitre: 1-1-pourquoi
+- terme: table
+  definition: Un ensemble de lignes qui décrivent toutes le même sujet (les adhérents, les sports, les demandes). Une table = un sujet.
+  variantes: [tables]
+  chapitre: 1-2-trois-regles
+- terme: enregistrement
+  definition: Une ligne d'une table, qui décrit une seule chose (un adhérent, une demande).
+  variantes: [enregistrements, ligne]
+  chapitre: 1-2-trois-regles
+- terme: cellule
+  definition: "L'intersection d'une ligne et d'une colonne : une seule information sur un enregistrement (le prénom de Marie, le tarif du judo)."
+  variantes: [cellules]
+  chapitre: 1-2-trois-regles
+- terme: colonne
+  definition: Une information décrite pour chaque ligne d'une table (le nom, le tarif). Chaque colonne a un type.
+  variantes: [colonnes]
+  chapitre: 2-3-tables-colonnes
+- terme: type de colonne
+  definition: "La nature des valeurs d'une colonne : Texte, Numérique, Date, Booléen (case à cocher), Choix, Référence… Il décide de ce qu'on peut saisir et calculer."
+  variantes: [type, types]
+  chapitre: 2-4-types
+- terme: référence
+  definition: Une colonne dont chaque cellule pointe vers une ligne d'une autre table. Elle évite de recopier des informations.
+  variantes: [références]
+  chapitre: 2-5-references
+- terme: colonne d'affichage
+  definition: "Pour une colonne Référence, la colonne de la table liée que la cellule montre (« Montrer la colonne »). Elle ne change pas la ligne pointée."
+  chapitre: 2-5-references
+- terme: champ rapporté
+  definition: "Une colonne qui affiche une information d'une table liée, grâce à une référence. C'est une formule comme `$Sport.Tarif`."
+  variantes: [champs rapportés]
+  chapitre: 2-5-references
+- terme: référence multiple
+  definition: Une colonne dont chaque cellule peut pointer vers plusieurs lignes d'une autre table.
+  variantes: [liste de références]
+  chapitre: 2-6-plusieurs-a-plusieurs
+- terme: table de liaison
+  definition: "Une table qui relie deux autres tables, une ligne par lien (par exemple Inscriptions : un adhérent, un sport, une date)."
+  chapitre: 2-6-plusieurs-a-plusieurs
+- terme: formule
+  definition: "Un calcul écrit une seule fois pour toute une colonne, qui commence par = (par exemple `$Tarif * 2`). Grist le refait tout seul quand les données changent."
+  variantes: [formules]
+  chapitre: 3-1-premiere-formule
+- terme: formule d'initialisation
+  definition: Une formule qui donne une valeur à la création d'une ligne (une date, un statut par défaut), puis laisse la valeur modifiable.
+  chapitre: 3-4-donnee-ou-formule
+- terme: panneau de création
+  definition: "Le panneau à droite de Grist, qu'on ouvre avec l'icône en haut à droite. Il règle la colonne (type, formule) ou la vue sélectionnée."
+  chapitre: 2-1-interface
+- terme: page
+  definition: Un écran du document, dans la liste de gauche. Une page contient une ou plusieurs vues.
+  variantes: [pages]
+  chapitre: 2-1-interface
+- terme: vue
+  definition: "Une façon de présenter les données d'une table dans une page : table, fiche, fiches, graphique, formulaire."
+  variantes: [vues, widget]
+  chapitre: 4-1-vues
+- terme: données source
+  definition: L'écran qui liste toutes les tables du document, avec toutes leurs lignes et colonnes, indépendamment des pages.
+  chapitre: 2-1-interface
+- terme: filtre épinglé
+  definition: Un filtre enregistré dans la vue et affiché en haut de celle-ci. Tout le monde le voit, contrairement à un filtre pour soi.
+  chapitre: 4-2-filtrer-trier
+- terme: table récapitulative
+  definition: Une table calculée par Grist qui regroupe les lignes d'une table (par sport, par service) pour compter ou additionner.
+  chapitre: 4-4-analyser
+- terme: règle d'accès
+  definition: "Une règle qui dit qui peut lire, modifier, créer ou supprimer quelles données (une table, une colonne, certaines lignes)."
+  variantes: [règles d'accès]
+  chapitre: 5-2-regles-acces
+- terme: tableur
+  definition: "Un logiciel comme Excel ou LibreOffice Calc : une grande grille de cellules, très libre, où rien n'empêche de recopier ou de mélanger les sujets."
+  chapitre: 1-1-pourquoi

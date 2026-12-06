@@ -1,0 +1,50 @@
+titre: Quelle règle est enfreinte ?
+type: reperage
+duree: 5
+consigne: Chacun de ces quatre petits tableaux enfreint une des 3 règles. Pour chacun, choisissez laquelle.
+criteres: {}
+indices:
+  - Pour chaque tableau, cherchez d'abord une colonne qui parle d'autre chose que le sujet, une ligne qui n'est pas comme les autres, ou une cellule qui contient deux choses.
+  - Une ligne de total ou de titre enfreint la règle des lignes. Deux valeurs dans une cellule enfreignent la règle des cellules.
+  - "Tableau 1 : une cellule. Tableau 2 : un sujet. Tableau 3 : une ligne. Tableau 4 : une cellule."
+donnees:
+  mode: choix
+  question: Quelle règle ce tableau enfreint-il ?
+  choix:
+    - Une table = un sujet
+    - Une ligne = un enregistrement
+    - Une cellule = une information
+  tableaux:
+    - titre: Adhérents
+      colonnes: [Adhérent, Sport]
+      lignes:
+        - [Martin Marie, Judo]
+        - [Durand Paul, Tennis]
+        - [Bernard Léa, Judo]
+      reponse: 2
+      explication: "« Martin Marie » réunit le nom et le prénom : impossible de trier par prénom. Deux colonnes, Nom et Prénom."
+    - titre: Adhérents
+      colonnes: [Nom, Sport, Tarif du sport, Horaire du sport]
+      lignes:
+        - [Martin, Judo, 120, Mardi 18h]
+        - [Durand, Tennis, 150, Mercredi 17h]
+        - [Bernard, Judo, 120, Mardi 18h]
+      reponse: 0
+      explication: "Le tarif et l'horaire parlent du sport, et ils sont recopiés pour chaque judoka. Ils ont leur place dans une table Sports."
+    - titre: Cotisations
+      colonnes: [Adhérent, Montant]
+      lignes:
+        - [Martin, 120]
+        - [Durand, 150]
+        - [TOTAL, 270]
+      reponse: 1
+      explication: "« TOTAL » n'est pas une cotisation. Elle fausserait les sommes et les tris : le total se calcule à part."
+    - titre: Adhérents
+      colonnes: [Nom, Sports]
+      lignes:
+        - [Martin, "Judo, Yoga"]
+        - [Durand, Tennis]
+        - [Petit, "Natation, Judo"]
+      reponse: 2
+      explication: "« Judo, Yoga » met deux sports dans une cellule : on ne peut plus compter les adhérents du yoga. Le chapitre 2.6 montre comment faire."
+reussite: Vous reconnaissez les trois règles. Vous les verrez enfreintes dans beaucoup de fichiers, et vous saurez quoi faire.

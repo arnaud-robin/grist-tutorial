@@ -1,0 +1,39 @@
+- question: Une table Adhérents contient une colonne « Tarif du sport ». Quelle règle est enfreinte ?
+  options:
+    - texte: Une table = un sujet.
+      correct: true
+      explication: Le tarif parle du sport, pas de l'adhérent. Il a sa place dans une table Sports.
+    - texte: Une ligne = un enregistrement.
+      explication: Chaque ligne reste un adhérent. Le problème est la colonne, qui parle d'un autre sujet.
+    - texte: Une cellule = une information.
+      explication: Chaque cellule ne contient qu'un tarif. C'est le sujet de la colonne qui ne va pas.
+
+- question: La dernière ligne d'un tableau de dépenses s'appelle « TOTAL ». Que faire ?
+  options:
+    - texte: La supprimer, et calculer le total à part.
+      correct: true
+      explication: Un total n'est pas un enregistrement. Grist le calcule dans une table récapitulative ou une formule.
+    - texte: La garder, elle est pratique.
+      explication: Elle sera comptée comme une dépense dans les filtres, les tris et les graphiques.
+    - texte: La colorer en gras.
+      explication: "La mise en forme ne change rien : la ligne reste mélangée aux données."
+
+- question: Une colonne « Contact » contient « Paul Durand, 06 12 34 56 78 ». Que faire ?
+  options:
+    - texte: La séparer en plusieurs colonnes (nom, prénom, téléphone).
+      correct: true
+      explication: Une cellule, une information. On peut alors trier par nom ou chercher un numéro.
+    - texte: Rien, toute l'information est là.
+      explication: Elle est là, mais on ne peut ni trier par nom, ni appeler en un clic, ni repérer les doublons.
+    - texte: Créer une table Contacts avec cette seule colonne.
+      explication: "Le problème reste le même dans la nouvelle table : il faut séparer les informations."
+
+- question: Combien de tables pour des adhérents, chacun inscrit à un seul sport, avec le tarif et l'horaire de chaque sport ?
+  options:
+    - texte: Deux, Adhérents et Sports, reliées.
+      correct: true
+      explication: Deux sujets, deux tables. Chaque adhérent pointe vers son sport.
+    - texte: Une seule, avec toutes les colonnes.
+      explication: Le tarif et l'horaire seraient recopiés sur chaque adhérent.
+    - texte: Une par sport.
+      explication: Les adhérents seraient éparpillés, et on ne pourrait plus les compter ensemble.

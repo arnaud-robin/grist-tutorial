@@ -1,0 +1,49 @@
+- question: Le cours de judo passe du mardi au jeudi. Avec une colonne Sport de type Référence et un champ rapporté Horaire, que faut-il modifier ?
+  options:
+    - texte: L'horaire du judo, une seule fois, dans la table Sports.
+      correct: true
+      explication: L'horaire n'est saisi qu'à un seul endroit. Le champ rapporté `$Sport.Horaire` suit tout seul chez les 4 judokas.
+    - texte: L'horaire sur la ligne de chacun des 4 judokas.
+      explication: C'est ce qu'il faudrait faire si l'horaire était recopié. Le champ rapporté évite justement cette recopie.
+    - texte: La colonne Sport de chaque judoka.
+      explication: La colonne Sport pointe toujours vers la même ligne Judo. C'est cette ligne qu'on modifie, pas les adhérents.
+
+- question: La colonne Sport est une référence vers Sports. Ses cellules affichent « 1 », « 2 », « 1 »… Que se passe-t-il ?
+  options:
+    - texte: La colonne d'affichage (« Montrer la colonne ») est réglée sur l'identifiant de ligne.
+      correct: true
+      explication: La référence fonctionne, mais elle affiche le numéro interne de la ligne. Choisissez Nom dans « Montrer la colonne ».
+    - texte: La conversion a échoué, il faut tout ressaisir.
+      explication: Non, les liens sont bons. Seul l'affichage est à régler.
+    - texte: La table Sports est vide.
+      explication: "Si la table était vide, il n'y aurait aucune ligne vers laquelle pointer : les cellules seraient vides ou en rouge."
+
+- question: Que contient vraiment une cellule d'une colonne de type Référence ?
+  options:
+    - texte: Un lien vers une ligne d'une autre table.
+      correct: true
+      explication: Exactement. Le texte affiché vient de la ligne pointée, selon la colonne d'affichage.
+    - texte: Une copie du nom du sport.
+      explication: "Non : si on renomme « Judo » en « Judo-Jujitsu » dans Sports, toutes les cellules qui y font référence affichent le nouveau nom."
+    - texte: Une formule.
+      explication: Une colonne Référence est une colonne de données. Ce sont les champs rapportés, comme `$Sport.Tarif`, qui sont des formules.
+
+- question: Quelle formule affiche le tarif du sport de chaque adhérent ?
+  options:
+    - texte: "`$Sport.Tarif`"
+      correct: true
+      explication: "`$Sport` désigne la ligne du sport de l'adhérent, `.Tarif` la colonne Tarif de cette ligne."
+    - texte: "`$Tarif`"
+      explication: "`$Tarif` chercherait une colonne Tarif dans la table Adherents elle-même. Elle n'existe pas : Grist affiche une erreur."
+    - texte: "`Sports.Tarif`"
+      explication: Il manque le `$`, et il faut partir de la référence de la ligne (`$Sport`), pas du nom de la table.
+
+- question: Après la conversion en Référence, la cellule de Nathan est en rouge. Pourquoi ?
+  options:
+    - texte: Le texte de sa cellule ne correspondait à aucun nom de la table Sports.
+      correct: true
+      explication: Une faute de frappe, par exemple « Tenis ». Choisissez le bon sport dans la liste de la cellule.
+    - texte: Nathan n'a pas payé sa cotisation.
+      explication: "Le rouge d'une référence ne dit rien du paiement : il signale une valeur qui ne pointe vers aucune ligne."
+    - texte: Grist n'accepte que 4 adhérents par sport.
+      explication: Il n'y a pas de limite de ce genre dans une référence.

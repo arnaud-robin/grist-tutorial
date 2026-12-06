@@ -1,0 +1,6 @@
+- question: Pourquoi ne pas utiliser une colonne Choix unique pour le sport ?
+  reponse: Une colonne **Choix unique** évite les fautes de frappe, mais elle ne contient que le nom. Elle ne permet pas d'aller chercher le tarif ou l'horaire du sport. Dès qu'un sujet a ses propres informations (tarif, horaire, places), il mérite sa table et une référence.
+- question: Que se passe-t-il si je supprime le sport Yoga de la table Sports ?
+  reponse: Les adhérents qui faisaient du yoga gardent une référence vers une ligne qui n'existe plus. Grist l'affiche en rouge. Avant de supprimer une ligne, vérifiez qui y fait référence.
+- question: Une référence peut-elle pointer vers plusieurs lignes ?
+  reponse: Oui, avec le type **Référence multiple**. C'est le sujet du chapitre suivant, [Plusieurs-à-plusieurs](#/chapitre/2-6-plusieurs-a-plusieurs).

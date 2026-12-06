@@ -1,0 +1,135 @@
+titre: Les demandes de la mairie
+type: examen
+duree: 120
+consigne: |
+  Anne, secrétaire de mairie, a recopié dans la table **Demandes** les demandes reçues cette semaine. Construisez-lui un outil pour les centraliser, les répartir entre les services et s'assurer que chacune reçoit une réponse. Ses besoins sont détaillés à gauche, dans l'énoncé.
+
+  Quand vous pensez avoir fini, cliquez sur **Vérifier mon document** : le correcteur joue alors la vie de la mairie sur une copie de votre document.
+criteres:
+  structure:
+    libelle: "Structure : les demandes sont reliées à une table des services"
+    indice: Un service est un sujet à part entière, avec sa propre table. Les demandes y pointent avec une colonne de type **Référence**.
+    echec:
+      pas-demandes: Je ne trouve plus la table des demandes (celle qui contient « Nid-de-poule rue des Lilas »).
+      pas-services: "Je ne trouve pas de table des services : une table avec une ligne pour Voirie, État civil et Urbanisme."
+      pas-ref: "La table {table} n'a pas de colonne de type Référence vers la table {services}."
+      non-relies: "{n} demandes ne sont reliées à aucun service."
+  valeurs-auto:
+    libelle: "Construction : une nouvelle demande reçoit un numéro, la date du jour et le statut « Nouveau »"
+    indice: "Une **formule d'initialisation** remplit une colonne de données à la création de la ligne, sans la recalculer ensuite. Pour le numéro, pensez à `$id`."
+    echec:
+      structure: Il faut d'abord relier les demandes aux services.
+      numero: "J'ai ajouté une demande : elle n'a pas reçu de numéro unique tout seul."
+      date: "J'ai ajouté une demande : aucune colonne de date n'a pris la date du jour."
+      date-formule: "La colonne {colonne} est une formule : elle affichera la date du jour sur toutes les demandes, demain aussi. Il faut une formule d'initialisation."
+      pas-statut: Je ne trouve pas de colonne de statut proposant « Nouveau ».
+      statut: "J'ai ajouté une demande : son statut est « {valeur} » au lieu de « Nouveau »."
+      statut-formule: "Le statut est une formule : on ne pourra plus le changer. Il faut une colonne de données avec une formule d'initialisation."
+  vues:
+    libelle: "Vues : les demandes prioritaires, le détail d'une demande, les demandes de chaque service"
+    indice: Une page avec un **filtre enregistré** montre les demandes urgentes non traitées. Une vue liée (« Sélectionnée par ») montre les demandes du service choisi.
+    echec:
+      structure: Il faut d'abord relier les demandes aux services.
+      prioritaires: "Je ne trouve pas de vue des demandes prioritaires : une vue des demandes avec un filtre enregistré sur l'urgence."
+      fiche: Je ne trouve pas de vue « Fiche » des demandes, pour voir le détail d'une demande.
+      services: "Je ne trouve pas les demandes par service : une vue des demandes liée à la liste des services, ou une vue filtrée par service."
+  commentaires:
+    libelle: "Commentaires : une table de commentaires liée aux demandes, affichée avec la demande"
+    indice: "Les commentaires sont un nouveau sujet : une table, avec une référence vers la demande. Sur la page de la demande, la vue des commentaires est **sélectionnée par** la vue des demandes."
+    echec:
+      pas-table: Je ne trouve pas de table de commentaires reliée aux demandes par une référence.
+      pas-vue: "La table {table} n'est affichée sur aucune page."
+      pas-liee: "La vue de la table {table} n'est pas liée à une vue des demandes : réglez « Sélectionner par »."
+  formulaire:
+    libelle: "Formulaire : les usagers peuvent déposer une demande"
+    indice: "Ajoutez une vue de type **Formulaire** sur la table des demandes, avec au moins l'objet et le service."
+    echec:
+      pas-formulaire: Je ne trouve pas de formulaire sur la table des demandes.
+      champs: "Il manque au formulaire : {manque}."
+  acces:
+    libelle: "Règles d'accès : chaque service ne voit que ses demandes"
+    indice: "Un **attribut utilisateur** retrouve l'agent par son e-mail, avec son service. Une règle sur la table des demandes refuse la lecture quand `rec.Service` n'est pas le service de l'agent."
+    echec:
+      pas-attribut: "Aucun attribut utilisateur : il faut retrouver, pour chaque agent, son service."
+      pas-regle: Les règles n'empêchent pas encore un agent de voir les demandes d'un autre service (testez avec « Voir en tant que »).
+erreurs:
+  service-texte: "Vous avez une table des services, mais la colonne Service des demandes contient encore du texte tapé. Changez son type en Référence."
+  statut-formule: "Votre colonne de statut est une formule : elle vaudra toujours « Nouveau », même quand un agent voudra la changer. Faites-en une colonne de données avec une formule d'initialisation."
+  date-formule: "Votre date de réception est une formule TODAY() : demain, toutes les demandes afficheront la date de demain. Il faut une formule d'initialisation, calculée une seule fois."
+scenarios:
+  arrivee:
+    libelle: Une demande urgente arrive par le formulaire
+    chapitre: 3-4-donnee-ou-formule
+    echec:
+      defaut: La demande n'a pas pu être ajoutée.
+      structure: "La demande n'a pas pu être ajoutée : je ne trouve pas la table des demandes avec son objet."
+      urgence: "Je ne trouve pas de colonne pour dire qu'une demande est urgente."
+      numero: La nouvelle demande n'a pas reçu de numéro.
+      date: La nouvelle demande n'a pas reçu la date du jour.
+      date-formule: "La date de réception est une formule : elle changera chaque jour."
+      pas-statut: Je ne trouve pas de colonne de statut.
+      statut: "La nouvelle demande a le statut « {valeur} » au lieu de « Nouveau »."
+      statut-formule: "Le statut est une formule : un agent ne pourra pas le changer."
+  repartie:
+    libelle: Elle apparaît dans les demandes prioritaires et sur la page du service
+    chapitre: 4-2-filtrer-trier
+    echec:
+      defaut: La demande n'apparaît pas où il faut.
+      precedent: La demande n'a pas pu arriver (scénario précédent).
+      pas-prioritaire: "La demande urgente n'apparaît dans aucune vue des demandes prioritaires."
+      pas-service: "La demande n'apparaît pas sur la page de son service (Voirie)."
+  traitee:
+    libelle: Un agent la passe en « Traitée » et elle sort des prioritaires
+    chapitre: 4-2-filtrer-trier
+    echec:
+      defaut: Le changement de statut n'a pas pu être joué.
+      precedent: La demande n'a pas pu arriver (scénario précédent).
+      pas-statut: Je ne trouve pas de colonne de statut.
+      pas-traitee: "La colonne de statut ne propose pas de valeur « Traitée » (ou Terminée, Close…)."
+      reste: "La demande traitée apparaît encore dans « {vue} » : le filtre doit aussi écarter les demandes traitées."
+  commentaire:
+    libelle: Un commentaire s'affiche sur la bonne demande, et seulement sur elle
+    chapitre: 4-3-lier-vues
+    echec:
+      defaut: Le commentaire n'a pas pu être ajouté.
+      precedent: La demande n'a pas pu arriver (scénario précédent).
+      pas-table: Je ne trouve pas de table de commentaires reliée aux demandes.
+      pas-liee: Les commentaires ne sont pas affichés dans une vue liée aux demandes.
+      absent: Le commentaire n'apparaît pas quand on sélectionne sa demande.
+      partout: "Le commentaire apparaît aussi sur d'autres demandes : la vue doit être liée par la colonne qui pointe vers la demande."
+  cloisonnement:
+    libelle: Un agent ne voit que les demandes de son service
+    chapitre: 5-2-regles-acces
+    echec:
+      defaut: Les règles d'accès ne cloisonnent pas encore les services.
+      structure: Il faut d'abord relier les demandes aux services.
+      aucune-regle: "Aucune règle sur la table des demandes ne dépend de la ligne (rec)."
+      formule: "Une règle ne fonctionne pas : {erreur}"
+      voit-autre: "{agent} ({service}) voit une demande du service {autre}."
+      ne-voit-pas: "{agent} ne voit pas toutes les demandes du service {service}."
+indices:
+  - Relisez les besoins d'Anne un par un, et repérez pour chacun la notion du cours qui y répond.
+  - Commencez par la structure (tables et références), puis les valeurs automatiques, les vues, et enfin les règles d'accès.
+  - "Pendant l'examen, seuls les indices de niveau 1 sont disponibles, étape par étape."
+etapes:
+  table-services: Créer une table Services avec Voirie, État civil et Urbanisme.
+  relier-services: Changer la colonne Service des demandes en Référence vers Services.
+  urgence: Faire de la colonne Urgent un Booléen.
+  statut: Ajouter un Statut en Choix unique, avec « Nouveau » en formule d'initialisation.
+  numero: Ajouter un numéro de demande calculé à partir de $id.
+  date-auto: "Mettre TODAY() en formule d'initialisation de la date de réception."
+  table-agents: Créer une table Agents (nom, e-mail, service).
+  table-commentaires: Créer une table Commentaires avec une référence vers la demande.
+  page-prioritaires: Ajouter une page des demandes.
+  filtres-prioritaires: "La nommer « Demandes prioritaires », filtrer sur Urgent et écarter les demandes traitées."
+  page-demande: Ajouter une page Demande.
+  fiche-demande: Y ajouter une vue Fiche des demandes.
+  vue-commentaires: Y ajouter la table des commentaires.
+  lier-demande: Lier la fiche et les commentaires à la demande sélectionnée.
+  page-services: Ajouter une page avec la liste des services.
+  demandes-du-service: Y ajouter les demandes.
+  lier-service: Lier les demandes au service sélectionné.
+  formulaire: Ajouter un formulaire de dépôt de demande.
+  regles-acces: "Règles d'accès : attribut Agent (Agents, par e-mail), et refuser les demandes des autres services."
+reussite: |
+  Le document d'Anne fonctionne : les demandes arrivent avec un numéro, une date et un statut, se répartissent entre les services, se commentent et restent cloisonnées.

@@ -1,0 +1,29 @@
+- question: Vous venez d'effacer une colonne par erreur. Que faites-vous ?
+  options:
+    - texte: Ctrl + Z (⌘ + Z sur Mac).
+      correct: true
+      explication: L'annulation défait la dernière action, même une suppression de colonne.
+    - texte: Je recrée la colonne et je ressaisis les données.
+      explication: Inutile, l'annulation remet la colonne avec ses données.
+    - texte: Je ferme le document sans enregistrer.
+      explication: Grist enregistre chaque modification tout de suite. L'annulation est la bonne réponse.
+
+- question: Comment modifier une cellule sans retaper toute sa valeur ?
+  options:
+    - texte: Appuyer sur Entrée, puis modifier.
+      correct: true
+      explication: Entrée ouvre la cellule avec sa valeur actuelle.
+    - texte: Taper directement la correction.
+      explication: Taper directement remplace toute la valeur.
+    - texte: Appuyer sur Suppr.
+      explication: Suppr vide la cellule.
+
+- question: Quel raccourci va directement à la dernière ligne ?
+  options:
+    - texte: Ctrl + ↓ (⌘ + ↓ sur Mac).
+      correct: true
+      explication: Ctrl + flèche va au bout de la colonne.
+    - texte: Fin.
+      explication: Fin va au bout de la ligne, à la dernière colonne.
+    - texte: Page suivante, plusieurs fois.
+      explication: Ça marche, mais Ctrl + ↓ y va d'un coup.

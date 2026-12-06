@@ -1,0 +1,149 @@
+- question: Anne veut savoir combien de demandes chaque service a reçues. Quel outil est le plus adapté ?
+  options:
+    - texte: Une table récapitulative des demandes, regroupée par service.
+      correct: true
+      explication: La table récapitulative compte les lignes de chaque groupe, et se met à jour toute seule.
+    - texte: Un filtre par service, en comptant les lignes à la main.
+      explication: Ça marche une fois, mais il faut recompter à chaque nouvelle demande.
+    - texte: Une colonne Nombre tapée dans la table Services.
+      explication: Un nombre tapé ne suit pas les nouvelles demandes. Il faut le calculer.
+
+- question: Dans la table Services, quelle formule compte les demandes de chaque service ?
+  options:
+    - texte: "`len(Demandes.lookupRecords(Service=$id))`"
+      correct: true
+      explication: lookupRecords retrouve les demandes qui pointent vers ce service, len les compte.
+    - texte: "`len(Demandes)`"
+      explication: Cette formule ne filtre pas par service.
+    - texte: "`$Demandes.Service`"
+      explication: La table Services n'a pas de colonne Demandes, et cela ne compterait rien.
+
+- question: Une demande est passée par erreur en « Traitée ». Comment retrouver qui l'a modifiée ?
+  options:
+    - texte: Avec l'historique du document, onglet Activité.
+      correct: true
+      explication: L'activité garde chaque modification, avec son auteur et sa date.
+    - texte: En demandant aux agents.
+      explication: L'historique le dit précisément, sans enquête.
+    - texte: Ce n'est pas possible dans Grist.
+      explication: Si, l'historique garde toutes les modifications.
+
+- question: Karim, de l'État civil, doit voir les demandes de son service mais pas les modifier. Que faites-vous ?
+  options:
+    - texte: Une règle d'accès qui lui refuse la modification (U) en gardant la lecture (R).
+      correct: true
+      explication: Les permissions se règlent séparément pour lire, modifier, créer et supprimer.
+    - texte: Je l'invite comme propriétaire.
+      explication: Un propriétaire peut tout faire, y compris changer les règles.
+    - texte: Je lui envoie un export PDF chaque semaine.
+      explication: L'export sera vite périmé. Le partage avec une règle d'accès reste à jour.
+
+- question: Le numéro de demande est `"D-%03d" % $id`. Que devient le numéro D-004 si on supprime la demande D-003 ?
+  options:
+    - texte: Il reste D-004.
+      correct: true
+      explication: L'identifiant d'une ligne ne change jamais, même quand on supprime d'autres lignes.
+    - texte: Il devient D-003.
+      explication: Ce serait le cas avec un numéro calculé d'après la position de la ligne, pas avec $id.
+    - texte: Il devient vide.
+      explication: Non, la ligne D-004 existe toujours, avec son identifiant.
+
+- question: Une demande arrive sans service. Où la voit-on ?
+  options:
+    - texte: Dans les vues qui ne filtrent pas sur le service, mais sur aucune page de service.
+      correct: true
+      explication: Une vue filtrée par service, ou liée à la liste des services, n'affiche que les demandes de ce service.
+    - texte: Sur la page de tous les services.
+      explication: Non, une référence vide ne correspond à aucun service.
+    - texte: Nulle part, Grist la refuse.
+      explication: Grist accepte une référence vide. Rendez le champ obligatoire dans le formulaire.
+
+- question: Comment s'assurer que les habitants indiquent toujours le service dans le formulaire ?
+  options:
+    - texte: En rendant le champ Service obligatoire dans le formulaire.
+      correct: true
+      explication: Un champ obligatoire empêche l'envoi tant qu'il est vide.
+    - texte: En mettant une formule dans la colonne Service.
+      explication: Une formule empêcherait au contraire l'habitant de choisir.
+    - texte: En triant les demandes par service.
+      explication: Un tri change l'ordre, pas ce qui est saisi.
+
+- question: Anne veut une colonne « En retard » quand une demande non traitée a plus de 15 jours. Quel type de colonne ?
+  options:
+    - texte: Une colonne de formule, recalculée chaque jour.
+      correct: true
+      explication: "Par exemple : `$Statut != \"Traitée\" and DAYS(TODAY(), $Recue_le) > 15`."
+    - texte: Une colonne de données avec une formule d'initialisation.
+      explication: Elle serait calculée une seule fois, à l'arrivée de la demande. Elle ne passerait jamais « En retard ».
+    - texte: Une colonne Booléen que les agents cochent.
+      explication: Ça oblige à vérifier chaque demande chaque jour. Le calcul le fait pour vous.
+
+- question: Pourquoi mettre la date de réception en formule d'initialisation plutôt qu'en formule TODAY() ?
+  options:
+    - texte: Pour qu'elle soit calculée une fois, à l'arrivée, puis ne bouge plus.
+      correct: true
+      explication: Une formule TODAY() afficherait la date du jour sur toutes les demandes, chaque jour.
+    - texte: Parce que TODAY() ne marche pas dans Grist.
+      explication: TODAY() marche, mais elle se recalcule.
+    - texte: Pour aller plus vite.
+      explication: La vitesse n'a rien à voir. C'est une question de valeur qui ne doit plus changer.
+
+- question: Une nouvelle commune rejoint l'intercommunalité. Quelle est la bonne façon d'ajouter ses demandes ?
+  options:
+    - texte: Importer son fichier dans la table Demandes existante, en faisant correspondre les colonnes.
+      correct: true
+      explication: L'import peut ajouter des lignes à une table qui existe déjà.
+    - texte: Créer une table Demandes_2 pour cette commune.
+      explication: Deux tables pour le même sujet, c'est retrouver les problèmes du tableur.
+    - texte: Recopier les demandes une par une.
+      explication: L'import le fait sans erreur de recopie.
+
+- question: Une agente de la Voirie part en congé. Comment son remplaçant voit-il les demandes de la Voirie ?
+  options:
+    - texte: On l'ajoute dans la table Agents avec le service Voirie.
+      correct: true
+      explication: Les règles reposent sur l'attribut utilisateur. Il suffit de modifier les données, pas les règles.
+    - texte: On écrit une nouvelle règle avec son e-mail.
+      explication: Possible, mais il faudra la retirer à son départ. La table Agents évite d'écrire les e-mails dans les règles.
+    - texte: On lui donne le mot de passe de l'agente.
+      explication: Jamais. Chaque personne a son propre compte.
+
+- question: Comment Anne peut-elle garder la version du document d'avant une grosse réorganisation ?
+  options:
+    - texte: En faisant une copie ou en notant une sauvegarde avant de commencer.
+      correct: true
+      explication: Une copie ou une sauvegarde permet de revenir en arrière en une fois.
+    - texte: En annulant les modifications une par une après coup.
+      explication: Possible au début, beaucoup moins après des dizaines de modifications.
+    - texte: Ce n'est pas utile, Grist ne perd rien.
+      explication: Grist garde l'historique, mais une copie avant une réorganisation reste prudente.
+
+- question: Quelle structure évite de recopier le nom de l'usager sur chaque demande, s'il en dépose souvent ?
+  options:
+    - texte: Une table Usagers, et une référence de la demande vers l'usager.
+      correct: true
+      explication: Un usager est un sujet à part. Ses coordonnées sont saisies une seule fois.
+    - texte: Une colonne Usager de type Texte.
+      explication: Le nom serait recopié, avec des fautes et des versions différentes.
+    - texte: Une colonne Choix unique avec tous les usagers.
+      explication: La liste deviendrait immense et ne garderait pas leurs coordonnées.
+
+- question: Les demandes prioritaires doivent apparaître en premier, les plus anciennes en haut. Que faites-vous ?
+  options:
+    - texte: Un tri enregistré sur la date de réception, croissant.
+      correct: true
+      explication: Un tri enregistré s'applique pour tout le monde, à chaque ouverture.
+    - texte: Je déplace les lignes à la main.
+      explication: Une nouvelle demande arriverait à la fin, et l'ordre serait à refaire.
+    - texte: Un filtre sur la date.
+      explication: Un filtre cache des lignes, il ne change pas leur ordre.
+
+- question: Pourquoi ne pas mettre un onglet par service dans un même tableur, comme avant ?
+  options:
+    - texte: Parce que les demandes seraient éparpillées, sans vue d'ensemble ni règle commune.
+      correct: true
+      explication: Une seule table, des vues filtrées et des règles d'accès donnent à chacun sa vue, sur les mêmes données.
+    - texte: Parce que Grist n'a pas d'onglets.
+      explication: Grist a des pages. Mais le problème est d'éparpiller un même sujet.
+    - texte: Il n'y a aucune différence.
+      explication: Avec un onglet par service, une demande qui change de service doit être déplacée, et on ne peut plus tout compter.
