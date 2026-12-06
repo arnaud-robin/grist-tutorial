@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const { chromium } = require('playwright');
 const { serve, ROOT } = require('../../tests/server.cjs');
 
-const PORT = 8792;
+const PORT = Number(process.env.FG_PORT_CAPTURES) || 8792;
 const OUT = path.join(__dirname, '..', '..', 'captures');
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 const VIEWPORT = { width: 1280, height: 800 };
@@ -66,7 +66,15 @@ async function cliquer(page, nom) {
         ctx = await browser.newContext(opts);
         const page = await ouvrir(ctx, base);
         await page.evaluate((i) => window.__fgCaptures.preparer(i), id);
+        // An import: the file chooser opened by a click receives the capture's file.
+        if (def.fichier) page.on('filechooser', (fc) => fc.setFiles({ name: def.fichier.nom, mimeType: 'text/csv', buffer: Buffer.from(def.fichier.contenu, 'utf8') }));
         for (const c of def.clics) await cliquer(page, c);
+        // Keys pressed after the clicks ("texte:…" types a text), e.g. to open the formula editor.
+        for (const k of def.touches ?? []) {
+          if (k.startsWith('texte:')) await page.keyboard.type(k.slice(6), { delay: 20 });
+          else await page.keyboard.press(k);
+          await page.waitForTimeout(700);
+        }
         await page.mouse.move(0, 0);
         const clip = await page.evaluate((i) => window.__fgCaptures.finir(i), id);
         const png = await page.screenshot({ clip, animations: 'disabled' });

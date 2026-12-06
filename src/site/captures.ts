@@ -21,6 +21,8 @@ export interface CaptureDef {
   actions?: Action[] | ((doc: InspectionDoc) => Action[]);
   /** Named elements clicked in order, with a real mouse. */
   clics?: string[];
+  /** Keys pressed after the clicks (Playwright names, or "texte:…" to type a text), e.g. to open the formula editor. */
+  touches?: string[];
   /** Highlights drawn on the screenshot. */
   reperes?: { cible: string; texte?: string; cote?: 'gauche' | 'droite' }[];
   /** Named element whose area is kept, with a margin (default: the whole of Grist). */
@@ -28,6 +30,8 @@ export interface CaptureDef {
   marge?: number;
   /** Maximum height kept from the top of the area, in CSS pixels. */
   hauteurMax?: number;
+  /** A file given to Grist when a click opens the file chooser (an import). */
+  fichier?: { nom: string; contenu: string };
   /** An animation: the exercise's solution, replayed by « Montrez-moi ». */
   animation?: 'solution';
 }
@@ -47,7 +51,7 @@ export function outilsCaptures(atelier: Atelier, CAPTURES: Record<string, Captur
   let reperes: Reperes | null = null;
   return {
     liste: () => Object.keys(CAPTURES),
-    def: (id: string) => { const d = CAPTURES[id]; return d && { clics: d.clics ?? [], animation: d.animation ?? null }; },
+    def: (id: string) => { const d = CAPTURES[id]; return d && { clics: d.clics ?? [], touches: d.touches ?? [], animation: d.animation ?? null, fichier: d.fichier ?? null }; },
     /** Loads the starting state and applies the actions. */
     async preparer(id: string) {
       const d = CAPTURES[id];
