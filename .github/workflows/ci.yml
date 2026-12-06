@@ -26,8 +26,9 @@ jobs:
       # The DSFR's install script needs files it does not ship.
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
-      - run: npm run typecheck
+      # The build generates src/generated/, which the type check needs.
       - run: npm run build -- --clean
+      - run: npm run typecheck
       - run: npm test
       - name: Captures d'écran
         run: npm run captures && npm run build
