@@ -1,0 +1,59 @@
+titre: Le tableau de bord du trésorier
+type: a-vous
+duree: 12
+consigne: |
+  Avant l'assemblée générale, le trésorier veut une page **Tableau de bord** qui montre, pour chaque sport :
+
+  - le nombre d'inscrits ;
+  - le montant qui reste à payer ;
+
+  et, à côté, un **graphique** de ces chiffres par sport.
+criteres:
+  recap:
+    libelle: Une table récapitulative regroupe les adhérents par sport
+    echec:
+      defaut: "Je ne trouve pas de table récapitulative des adhérents groupés par sport. Dans « Choisir la vue », cliquez sur le **Σ** à droite de Adherents, puis sur **Sport**."
+      mauvais-groupe: "Votre table récapitulative regroupe les adhérents par {colonne}, pas par Sport."
+      sans-groupe: "Votre table récapitulative n'a pas de colonne de regroupement : elle fait un seul total pour tout le club. Choisissez **Sport** dans « Grouper par »."
+  inscrits:
+    libelle: Elle donne le nombre d'inscrits de chaque sport
+    echec:
+      defaut: "Je ne trouve pas, dans la table récapitulative, de colonne qui compte les adhérents de chaque sport (la colonne count de Grist)."
+      pas-de-recap: Il faut d'abord la table récapitulative par sport.
+  montant-du:
+    libelle: Elle donne le montant qui reste à payer pour chaque sport
+    echec:
+      defaut: "Je ne trouve pas de colonne qui additionne le Reste à payer de chaque sport. Ajoutez une colonne avec la formule SUM($group.Reste)."
+      pas-de-recap: Il faut d'abord la table récapitulative par sport.
+  graphique:
+    libelle: Un graphique montre ces chiffres par sport
+    echec:
+      defaut: "Je ne trouve pas de graphique. Ajouter › Ajouter une vue à la page › **Graphique**, avec les données groupées par sport (Σ)."
+      source: "Votre graphique part de la table {table}. Choisissez les adhérents groupés par sport : le **Σ** de Adherents, puis Sport."
+  page:
+    libelle: Le récapitulatif et le graphique sont ensemble sur une page Tableau de bord
+    echec:
+      defaut: Le récapitulatif et le graphique sont sur deux pages différentes. Mettez-les sur la même page.
+      nom: "Votre page s'appelle « {page} ». Renommez-la **Tableau de bord**."
+      pas-encore: Il faut d'abord le récapitulatif et le graphique.
+  suit-inscriptions:
+    libelle: Quand une nouvelle judoka s'inscrit, le récapitulatif du judo suit
+    echec:
+      defaut: "J'ai inscrit une nouvelle judoka qui n'a pas payé : {quoi} du judo n'a pas suivi. Des chiffres tapés à la main ne se mettent pas à jour."
+      pas-de-recap: Il faut d'abord la table récapitulative par sport.
+      mutation: La vérification n'a pas pu ajouter d'adhérent. Vérifiez que la table Adherents existe toujours.
+erreurs:
+  groupe-paye: "Votre table récapitulative est groupée sur une autre colonne que Sport. Ajoutez-en une groupée par **Sport**."
+  sans-groupe: "Votre table récapitulative n'a pas de regroupement : un seul total pour tout le club. Recommencez en cliquant sur **Sport** sous « Grouper par »."
+  graphique-adherents: "Votre graphique part de la table des adhérents : il trace une barre par adhérent. Prenez les données **groupées par sport** (le Σ à côté de Adherents, puis Sport)."
+indices:
+  - "Grist sait regrouper les lignes d'une table et calculer, pour chaque groupe, un nombre et des totaux : c'est une table récapitulative."
+  - "**Ajouter** › **Ajouter une page** › Table, puis le **Σ** à droite de Adherents, puis **Sport**. Pour le graphique : **Ajouter une vue à la page** › **Graphique**, avec le même Σ."
+  - "Ajouter une page › Table › Σ Adherents › Sport › Ajouter une page : Grist crée les colonnes count (inscrits) et Reste à payer (la somme). Renommez la page Tableau de bord. Puis Ajouter une vue à la page › Graphique › Σ Adherents › Sport › Ajouter à la page."
+repere: bouton-nouveau
+etapes:
+  page-recap: "Ajouter une page › Table, Σ Adherents, grouper par Sport : Grist compte (count) et additionne (Reste à payer)."
+  renommer: "… › Renommer › Tableau de bord."
+  graphique: "Ajouter une vue à la page › Graphique, Σ Adherents par Sport. Un graphique en barres apparaît."
+reussite: |
+  Votre tableau de bord se calcule tout seul : chaque nouvelle inscription, chaque paiement change les chiffres et le graphique, sans rien ressaisir.

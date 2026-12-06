@@ -1,0 +1,52 @@
+- question: Vous créez une table récapitulative des adhérents groupés par Sport. Combien de lignes contient-elle ?
+  options:
+    - texte: Une par sport pratiqué.
+      correct: true
+      explication: Chaque groupe (chaque sport) donne une ligne.
+    - texte: Une par adhérent.
+      explication: Ça, c'est la table Adherents elle-même. Le récapitulatif regroupe.
+    - texte: Une seule, avec le total du club.
+      explication: C'est ce qu'on obtient sans rien choisir sous « Grouper par ».
+- question: Que contient la colonne count d'une table récapitulative ?
+  options:
+    - texte: Le nombre de lignes du groupe, ici le nombre d'adhérents du sport.
+      correct: true
+      explication: Grist la crée toute seule à chaque table récapitulative.
+    - texte: Le numéro de la ligne.
+      explication: Le numéro de ligne est à gauche, dans la marge. count compte.
+    - texte: La somme des montants.
+      explication: Les sommes sont dans les autres colonnes, comme Reste à payer.
+- question: Une nouvelle judoka s'inscrit. Que devient le récapitulatif ?
+  options:
+    - texte: Le nombre d'inscrits et le reste à payer du judo se mettent à jour tout seuls.
+      correct: true
+      explication: Les chiffres sont des formules sur $group, recalculées à chaque changement.
+    - texte: Il faut le recréer.
+      explication: Le récapitulatif suit les adhérents, inutile d'y toucher.
+    - texte: Il faut ajouter une ligne à la main dans le récapitulatif.
+      explication: On ne modifie pas un récapitulatif ; on inscrit l'adhérente dans Adherents.
+- question: Votre graphique montre une barre par adhérent au lieu d'une barre par sport. Pourquoi ?
+  options:
+    - texte: Il part de la table Adherents au lieu des adhérents groupés par sport.
+      correct: true
+      explication: Refaites-le en cliquant sur le Σ de Adherents, puis Sport.
+    - texte: Le type de graphique est mauvais.
+      explication: Le type change le dessin, pas ce qu'on compte. C'est la source qui compte.
+    - texte: Il manque un filtre.
+      explication: Un filtre retire des barres, il ne regroupe pas.
+- question: Vous voulez les impayés en rouge. Quelle condition mettre dans le style conditionnel ?
+  options:
+    - texte: not $Paye
+      correct: true
+      explication: Vraie quand la case Payé n'est pas cochée.
+    - texte: $Paye
+      explication: Ce serait l'inverse, ceux qui ont payé en rouge.
+    - texte: Aucune, il suffit de mettre le texte en rouge.
+      explication: Sans condition, tout le monde serait en rouge.
+- question: Paul paie sa cotisation et on coche Payé. Que devient sa ligne rouge ?
+  options:
+    - texte: Elle redevient normale toute seule.
+      correct: true
+      explication: La condition est recalculée, comme une formule.
+    - texte: Elle reste rouge jusqu'à ce qu'on enlève la couleur.
+      explication: C'est ce qui arrive avec une couleur posée à la main, pas avec un style conditionnel.

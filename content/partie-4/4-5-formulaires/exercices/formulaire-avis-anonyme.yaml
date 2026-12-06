@@ -1,0 +1,60 @@
+titre: Le formulaire d'avis anonyme
+type: a-vous
+duree: 8
+consigne: |
+  En fin de saison, le club demande leur avis aux adhérents. Les avis sont rangés dans la table **Avis** : sport, note sur 5, commentaire. La colonne **Adhérent** ne sert que pour les avis recueillis de vive voix.
+
+  Créez un formulaire **anonyme** sur la table Avis :
+
+  - il demande le sport, la note et un commentaire, et **jamais** qui répond ;
+  - la note est obligatoire ;
+  - il a son propre titre.
+criteres:
+  formulaire:
+    libelle: Il y a un formulaire sur la table Avis
+    echec:
+      defaut: Je ne trouve aucun formulaire sur la table Avis.
+      autre-table: "Votre formulaire remplit la table {table}. Les avis doivent arriver dans la table **Avis**."
+  champs:
+    libelle: Il demande le sport, la note et le commentaire
+    echec:
+      defaut: "Il manque au formulaire : {manque}."
+      pas-de-formulaire: Il faut d'abord un formulaire sur la table Avis.
+  anonyme:
+    libelle: Il ne demande pas qui répond
+    echec:
+      defaut: "Le formulaire contient le champ Adhérent : il n'est plus anonyme. Retirez ce champ."
+      pas-de-formulaire: Il faut d'abord un formulaire sur la table Avis.
+  note-obligatoire:
+    libelle: La note est obligatoire
+    echec:
+      defaut: "La note n'est pas obligatoire. Cliquez sur le champ Note, onglet Champ › Champ obligatoire."
+      pas-de-formulaire: Il faut d'abord un formulaire sur la table Avis.
+  titre:
+    libelle: Le formulaire a son propre titre
+    echec:
+      defaut: "Le titre est encore « Titre du formulaire ». Double-cliquez dessus pour l'écrire."
+      pas-de-formulaire: Il faut d'abord un formulaire sur la table Avis.
+  soumission:
+    libelle: Un avis envoyé arrive daté du jour, sans nom
+    echec:
+      defaut: L'avis envoyé n'arrive pas comme prévu.
+      adherent: "L'avis envoyé arrive avec un adhérent : le formulaire n'est pas anonyme."
+      date: "L'avis envoyé arrive sans date. La colonne Reçu le doit garder sa valeur par défaut, TODAY()."
+      pas-de-formulaire: Il faut d'abord un formulaire sur la table Avis.
+      mutation: La simulation de l'envoi a échoué. Vérifiez que la table Avis existe toujours.
+erreurs:
+  formulaire-adherents: "Votre formulaire est sur la table Adherents. Pour recueillir des avis, créez-le sur la table **Avis**."
+  adherent-dans-formulaire: "Le champ **Adhérent** est dans le formulaire : chacun devrait dire qui il est. Pour un avis anonyme, retirez-le (et laissez aussi Reçu le de côté)."
+  note-facultative: "La note n'est pas obligatoire : un avis sans note est difficile à exploiter. Onglet Champ › Champ obligatoire."
+indices:
+  - "Anonyme veut dire : aucun champ ne permet de savoir qui répond. Lequel des champs de la table Avis le permettrait ?"
+  - "Ajouter › Ajouter une page › **Formulaire**, données Avis. Retirez les champs inutiles avec la petite croix du champ ; les réglages d'un champ sont dans l'onglet **Champ**."
+  - "Formulaire sur Avis ; retirez **Adhérent** et Reçu le ; Note : Champ obligatoire ; double-cliquez sur le titre pour écrire par exemple « Votre avis sur le Relais Sportif »."
+repere: champ-formulaire:Adhérent
+etapes:
+  nouvelle-page: "Ajouter › Ajouter une page › Formulaire, données Avis."
+  renommer: "… › Renommer › Donner son avis."
+  champs: "On retire Adhérent et Reçu le, la note devient obligatoire, on écrit le titre."
+reussite: |
+  Un formulaire anonyme, et pourtant chaque avis arrive daté. Les adhérents peuvent répondre franchement : c'est la condition pour que les avis soient utiles.

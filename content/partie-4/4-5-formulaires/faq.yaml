@@ -1,0 +1,8 @@
+- question: Peut-on avoir plusieurs formulaires sur la même table ?
+  reponse: "Oui : par exemple un formulaire d'inscription et un formulaire de réinscription plus court. Toutes les réponses arrivent dans la même table."
+- question: Les personnes qui remplissent le formulaire voient-elles la table ?
+  reponse: "Non. Elles ne voient que le formulaire publié. Les autres adhérents et leurs données restent invisibles."
+- question: Comment savoir qu'une nouvelle réponse est arrivée ?
+  reponse: "La ligne apparaît dans la table et dans les pages qui la montrent, comme Impayés. Une colonne Inscrit le avec TODAY() permet de trier les réponses par date."
+- question: Si j'ajoute une colonne à la table, apparaît-elle dans le formulaire ?
+  reponse: "Elle arrive dans la liste « Non utilisé » de l'onglet Formulaire : c'est à vous de l'ajouter si elle doit être demandée."

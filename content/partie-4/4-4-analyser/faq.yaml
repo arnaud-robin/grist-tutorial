@@ -1,0 +1,8 @@
+- question: Puis-je renommer la colonne count ?
+  reponse: "Oui, comme toute colonne : « Inscrits », par exemple. La formule ne change pas."
+- question: Comment compter seulement ceux qui ont payé, par sport ?
+  reponse: "Ajoutez une colonne au récapitulatif avec la formule len([a for a in $group if a.Paye])."
+- question: Peut-on mettre plusieurs règles de style ?
+  reponse: "Oui, « Ajouter une autre règle ». Si plusieurs règles sont vraies, Grist les combine ; la première de la liste l'emporte en cas de conflit."
+- question: Le graphique affiche aussi count, je ne veux que le montant.
+  reponse: "Cliquez sur le graphique, panneau de création : retirez la série count de la liste des séries."

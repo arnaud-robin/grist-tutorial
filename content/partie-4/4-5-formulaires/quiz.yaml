@@ -1,0 +1,52 @@
+- question: Un futur adhérent envoie le formulaire d'inscription. Que se passe-t-il dans Grist ?
+  options:
+    - texte: Une nouvelle ligne est ajoutée à la table Adherents.
+      correct: true
+      explication: Un formulaire est une vue de la table ; chaque réponse est une ligne.
+    - texte: Un e-mail est envoyé à la secrétaire, qui recopie la fiche.
+      explication: Plus besoin de recopier, la réponse arrive directement dans la table.
+    - texte: Une nouvelle table est créée pour chaque réponse.
+      explication: Toutes les réponses arrivent dans la même table, celle du formulaire.
+- question: Pourquoi retirer le champ Payé du formulaire d'inscription ?
+  options:
+    - texte: Parce que chacun pourrait cocher qu'il a payé ; c'est au trésorier de le faire.
+      correct: true
+      explication: Le formulaire ne demande que ce que la personne peut remplir elle-même.
+    - texte: Parce qu'un formulaire ne sait pas afficher une case à cocher.
+      explication: Il le sait très bien. Le problème est de laisser n'importe qui la cocher.
+    - texte: Parce que la colonne Payé serait supprimée de la table.
+      explication: Retirer un champ du formulaire ne touche pas à la colonne.
+- question: Payé et Inscrit le ne sont pas dans le formulaire. Que valent-ils pour un nouvel inscrit ?
+  options:
+    - texte: Payé est décoché, Inscrit le vaut la date du jour grâce à TODAY().
+      correct: true
+      explication: Ce sont leurs valeurs par défaut. Le nouvel inscrit apparaît dans la page Impayés.
+    - texte: Les deux sont vides, il faudra les remplir.
+      explication: La formule d'initialisation TODAY() remplit la date toute seule.
+    - texte: La réponse est refusée, car il manque des colonnes.
+      explication: Seuls les champs obligatoires du formulaire peuvent bloquer l'envoi.
+- question: Comment empêcher l'envoi d'une inscription sans sport ?
+  options:
+    - texte: Cliquer sur le champ Sport, onglet Champ, et cocher Champ obligatoire.
+      correct: true
+      explication: Un astérisque rouge apparaît, et le formulaire refuse une réponse sans sport.
+    - texte: Mettre le champ Sport en premier.
+      explication: L'ordre ne rend pas un champ obligatoire.
+    - texte: Ajouter un style conditionnel rouge sur Sport.
+      explication: Un style colore les cellules de la table, il ne contrôle pas le formulaire.
+- question: Le questionnaire de satisfaction doit être anonyme. Que faire du champ Adhérent ?
+  options:
+    - texte: Le retirer du formulaire.
+      correct: true
+      explication: Sans ce champ, rien ne permet de savoir qui a répondu.
+    - texte: Le laisser, mais facultatif.
+      explication: Quelqu'un le remplira, et l'anonymat n'est plus garanti.
+    - texte: Supprimer la colonne Adhérent de la table.
+      explication: Inutile, elle sert aux avis recueillis de vive voix. Il suffit de la retirer du formulaire.
+- question: Pourquoi ne pouvez-vous pas publier le formulaire dans cette formation ?
+  options:
+    - texte: Parce que ce Grist tourne dans votre navigateur, sans serveur pour recevoir les réponses.
+      correct: true
+      explication: Dans un Grist installé sur un serveur, Publier puis Partager donne le lien du formulaire.
+    - texte: Parce que Grist ne sait pas publier de formulaire.
+      explication: Il le sait, avec le bouton Publier, sur un Grist hébergé.

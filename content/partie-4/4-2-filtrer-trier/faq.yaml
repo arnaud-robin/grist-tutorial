@@ -1,0 +1,6 @@
+- question: Puis-je filtrer sur une plage de valeurs, par exemple un reste à payer supérieur à 100 € ?
+  reponse: "Oui. Pour une colonne numérique ou de date, le menu de filtre propose aussi un minimum et un maximum."
+- question: J'ai enregistré un filtre par erreur. Comment revenir en arrière ?
+  reponse: "Ouvrez **Trier et filtrer** et cliquez sur la corbeille du filtre, puis **Enregistrer**. Ou utilisez **Annuler** (flèche en haut de Grist) juste après."
+- question: Peut-on trier sur plusieurs colonnes ?
+  reponse: "Oui : dans **Trier et filtrer**, **Ajouter une colonne** sous TRI. Grist trie d'abord sur la première, puis sur la suivante en cas d'égalité (par sport, puis par nom)."

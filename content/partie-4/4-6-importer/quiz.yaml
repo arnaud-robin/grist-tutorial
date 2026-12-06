@@ -1,0 +1,48 @@
+- question: Vous importez trois nouveaux adhérents. Quelle table de destination choisir ?
+  options:
+    - texte: Adherents, la table qui existe déjà.
+      correct: true
+      explication: Les lignes du fichier s'ajoutent aux adhérents, et profitent des formules et des pages existantes.
+    - texte: Nouvelle Table.
+      explication: Les nouveaux seraient dans une table à part, invisibles dans la page Impayés et le tableau de bord.
+    - texte: Sports.
+      explication: Le fichier contient des adhérents, pas des sports.
+- question: Dans le fichier, l'adresse s'appelle « Courriel ». Que fait Grist à l'import ?
+  options:
+    - texte: Il laisse E-mail sur « Passer » ; il faut lui associer Courriel à la main.
+      correct: true
+      explication: Grist n'associe d'office que les colonnes de même nom. Vérifiez toujours la correspondance.
+    - texte: Il comprend tout seul que Courriel veut dire E-mail.
+      explication: Il ne devine pas les synonymes. Sans réglage, les e-mails ne seraient pas importés.
+    - texte: Il refuse le fichier.
+      explication: L'import est possible ; la colonne non associée est simplement ignorée.
+- question: Le fichier contient « Judo » dans la colonne Sport. Que devient-il dans la table Adherents ?
+  options:
+    - texte: Une référence vers la ligne Judo de la table Sports.
+      correct: true
+      explication: Grist cherche le sport du même nom et relie l'adhérent à lui.
+    - texte: Un simple texte, sans lien avec la table Sports.
+      explication: La colonne Sport est une référence ; Grist fait le lien.
+- question: Vous avez importé deux fois le même fichier par erreur. Que se passe-t-il ?
+  options:
+    - texte: Les adhérents du fichier sont en double.
+      correct: true
+      explication: Un import ajoute toujours les lignes. Annulez juste après, ou supprimez les doublons.
+    - texte: Rien, Grist reconnaît les lignes déjà importées.
+      explication: Seulement avec « Mettre à jour les enregistrements existants ».
+- question: Pour mettre à jour les e-mails, sur quels champs fusionner ?
+  options:
+    - texte: Nom et Prénom.
+      correct: true
+      explication: Ils permettent de reconnaître l'adhérent et ne changent pas.
+    - texte: E-mail.
+      explication: C'est la valeur qui change ; Grist ne trouverait personne et ajouterait des lignes.
+    - texte: Sport.
+      explication: Plusieurs adhérents ont le même sport ; Grist ne saurait pas lequel mettre à jour.
+- question: Lors d'une mise à jour par import, la colonne Sport est sur « Passer ». Que devient le sport des adhérents ?
+  options:
+    - texte: Il ne change pas.
+      correct: true
+      explication: Une colonne sur Passer n'est pas touchée par l'import.
+    - texte: Il est vidé.
+      explication: Seule une colonne associée à une colonne vide du fichier serait vidée.

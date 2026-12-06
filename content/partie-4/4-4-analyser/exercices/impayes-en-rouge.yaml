@@ -1,0 +1,46 @@
+titre: Les impayés en rouge
+type: a-vous
+duree: 8
+consigne: |
+  Dans la page **Adherents**, le trésorier veut repérer d'un coup d'œil ceux qui n'ont pas payé : affichez-les **en rouge**.
+
+  Quand un adhérent paie, sa ligne doit redevenir normale, sans que personne ne touche aux couleurs.
+criteres:
+  regle:
+    libelle: Les adhérents ont une règle de style conditionnel
+    echec:
+      defaut: "Je ne trouve pas de style conditionnel sur les adhérents. Panneau de création › Vue › **Ajouter un style conditionnel** (pour toute la ligne), ou Colonne › Ajouter un style conditionnel (pour une colonne)."
+  bons-adherents:
+    libelle: La règle s'applique exactement aux adhérents qui n'ont pas payé
+    echec:
+      defaut: "Votre règle s'applique à {n} adhérent(s) ; ils sont {total} à ne pas avoir payé. Vérifiez la condition, par exemple : not $Paye"
+      inverse: "Votre règle s'applique aux adhérents qui **ont** payé. La condition doit être l'inverse : not $Paye"
+      pas-de-regle: Il faut d'abord une règle avec une condition.
+  rouge:
+    libelle: Ces adhérents s'affichent en rouge
+    echec:
+      defaut: "La règle colore en {couleur}, pas en rouge. Choisissez un rouge pour le texte ou le fond."
+      aucune: "La règle n'a pas encore de couleur. Cliquez sur « Style de cellule » (ou « Aspect de la ligne ») sous la condition et choisissez un rouge."
+      pas-de-regle: Il faut d'abord une règle juste.
+  suit-paiements:
+    libelle: Quand Paul paie, il n'est plus en rouge ; une nouvelle adhérente qui n'a pas payé l'est
+    echec:
+      defaut: "J'ai coché « Payé » pour Paul : il est resté en rouge."
+      nouvelle: "J'ai inscrit une adhérente qui n'a pas payé, Zoé : elle n'est pas en rouge."
+      pas-de-regle: Il faut d'abord une règle en rouge.
+      mutation: La vérification n'a pas pu modifier les adhérents.
+erreurs:
+  rouge-sans-condition: "Vous avez mis une colonne en rouge pour tout le monde. Il faut un style **conditionnel** : rouge seulement si l'adhérent n'a pas payé. Remettez le style par défaut et utilisez « Ajouter un style conditionnel »."
+  regle-inverse: "Votre condition colore ceux qui ont payé. Écrivez plutôt : not $Paye (ou $Paye == False)."
+  pas-rouge: "Votre règle est juste, mais sa couleur n'est pas un rouge."
+indices:
+  - Un style conditionnel s'applique seulement aux lignes pour lesquelles une condition est vraie. Quelle condition dit « n'a pas payé » ?
+  - "Panneau de création › onglet **Vue** › **Ajouter un style conditionnel** (sous « Aspect de la ligne »). La condition est une formule, comme une colonne."
+  - "Ajouter un style conditionnel › tapez la condition `not $Paye` › Entrée › cliquez sur « Aspect de la ligne » › couleur du texte : un rouge › Appliquer."
+repere: style-conditionnel
+etapes:
+  ouvrir-panneau: "Ouvrez le panneau de création, onglet Vue."
+  style-ligne: "Ajouter un style conditionnel, sous « Aspect de la ligne »."
+  condition: "La condition not $Paye, et un texte rouge en gras. Les impayés passent en rouge."
+reussite: |
+  La couleur suit les données : cochez « Payé » pour un adhérent, sa ligne redevient normale. Personne ne colorie à la main, personne n'oublie.

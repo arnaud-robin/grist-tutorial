@@ -1,0 +1,49 @@
+- question: La page Adherents montre une table et une fiche des adhérents. Vous changez l'e-mail de Paul dans la fiche. Que se passe-t-il dans la table ?
+  options:
+    - texte: L'e-mail de Paul change aussi dans la table.
+      correct: true
+      explication: Les deux vues montrent la même table Adherents. Il n'y a qu'une seule valeur, affichée à deux endroits.
+    - texte: Rien, la fiche est une copie.
+      explication: Une vue ne copie jamais les données. C'est toute la différence avec un copier-coller dans un tableur.
+    - texte: Grist demande quelle version garder.
+      explication: Il n'y a pas deux versions, seulement deux façons de voir la même donnée.
+
+- question: Quelle vue choisir pour lire tout le dossier d'un adhérent, sans faire défiler vers la droite ?
+  options:
+    - texte: Une Fiche.
+      correct: true
+      explication: La fiche montre un seul enregistrement, ses champs les uns sous les autres.
+    - texte: Une Table.
+      explication: La table montre toutes les lignes, mais avec beaucoup de colonnes il faut faire défiler.
+    - texte: Un Graphique.
+      explication: Un graphique résume des chiffres ; il ne montre pas le détail d'un adhérent.
+
+- question: Vous supprimez la vue Fiche des adhérents (menu … › Supprimer la vue). Que deviennent les adhérents ?
+  options:
+    - texte: Ils sont toujours là, dans la table et dans les autres vues.
+      correct: true
+      explication: Supprimer une vue retire une fenêtre sur les données, pas les données elles-mêmes.
+    - texte: Ils sont supprimés.
+      explication: Non. Pour effacer des données, il faudrait supprimer des lignes ou la table elle-même.
+    - texte: Seuls ceux qui étaient affichés dans la fiche sont supprimés.
+      explication: Une vue n'a pas de lignes à elle. Rien n'est supprimé.
+
+- question: Vous êtes sur la page Adherents et voulez ajouter une fiche à côté de la table. Quel menu utilisez-vous ?
+  options:
+    - texte: Ajouter › Ajouter une vue à la page.
+      correct: true
+      explication: La nouvelle vue s'ajoute à la page où vous êtes.
+    - texte: Ajouter › Ajouter une page.
+      explication: Cela crée une nouvelle page, avec sa propre vue. La fiche ne serait pas à côté de la table.
+    - texte: Ajouter › Ajouter une table vide.
+      explication: Cela crée une nouvelle table, vide. Vous voulez montrer les adhérents qui existent déjà.
+
+- question: Dans une vue de consultation, vous masquez la colonne E-mail. Que se passe-t-il ?
+  options:
+    - texte: La colonne disparaît de cette vue seulement ; les e-mails restent dans la table.
+      correct: true
+      explication: Masquer est un réglage de la vue. Les autres vues et la table gardent la colonne.
+    - texte: Les e-mails sont effacés.
+      explication: Masquer n'efface rien. Supprimer la colonne, en revanche, effacerait les e-mails.
+    - texte: La colonne est masquée dans toutes les vues.
+      explication: Chaque vue a ses propres colonnes visibles.

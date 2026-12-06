@@ -1,0 +1,39 @@
+- question: "Sur une page, la table des adhérents est « Sélectionnée par » la table des sports. Vous cliquez sur Tennis. Que montre la table des adhérents ?"
+  options:
+    - texte: Seulement les adhérents dont le sport est le tennis.
+      correct: true
+      explication: La liaison filtre automatiquement les adhérents sur le sport sélectionné.
+    - texte: Tous les adhérents, avec le tennis en premier.
+      explication: La liaison ne trie pas, elle filtre.
+    - texte: Les sports pratiqués par les joueurs de tennis.
+      explication: C'est la vue des adhérents qui suit celle des sports, pas l'inverse.
+
+- question: Pourquoi Grist peut-il relier la vue des sports à celle des adhérents ?
+  options:
+    - texte: Parce que la colonne Sport des adhérents est une référence vers la table Sports.
+      correct: true
+      explication: La liaison suit la référence. Avec un sport tapé en texte, elle serait impossible.
+    - texte: Parce que les deux tables ont une colonne Nom.
+      explication: Le nom des colonnes ne compte pas. Seule une référence relie deux tables.
+    - texte: Parce que les deux vues sont des tables.
+      explication: Le type de vue ne compte pas. Une fiche ou une liste de fiches peut aussi suivre une autre vue.
+
+- question: La vue des sports est sur la page Sports, la vue des adhérents sur la page Adherents. Peut-on relier les deux ?
+  options:
+    - texte: Non, une vue ne peut suivre qu'une vue de la même page.
+      correct: true
+      explication: Ajoutez la vue des adhérents sur la page des sports avec « Ajouter une vue à la page ».
+    - texte: Oui, avec Sélectionné par.
+      explication: Sélectionné par ne propose que les vues de la page où l'on est.
+    - texte: Oui, en dupliquant la page.
+      explication: Dupliquer copie la page entière, mais ne relie pas deux pages entre elles.
+
+- question: Le club ajoute un nouveau sport, la danse. Que faut-il changer à la page maître-détail ?
+  options:
+    - texte: Rien. La danse apparaît dans la liste des sports, et ses adhérents s'afficheront quand on cliquera dessus.
+      correct: true
+      explication: C'est tout l'intérêt d'une page maître-détail par rapport à une page filtrée par sport.
+    - texte: Ajouter une nouvelle vue filtrée sur la danse.
+      explication: C'est ce qu'il faudrait faire avec des pages filtrées, une par sport.
+    - texte: Refaire la liaison.
+      explication: La liaison vaut pour tous les sports, existants et futurs.

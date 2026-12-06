@@ -1,0 +1,6 @@
+- question: Que se passe-t-il si j'ajoute un adhérent dans la vue du détail ?
+  reponse: "Grist remplit pour vous la colonne Sport avec le sport sélectionné. Pratique pour inscrire quelqu'un directement dans le bon cours."
+- question: Peut-on relier plus de deux vues ?
+  reponse: "Oui, en chaîne : sports › adhérents du sport › fiche de l'adhérent. Chaque vue a son propre réglage « Sélectionner par »."
+- question: Comment défaire une liaison ?
+  reponse: "Cliquez sur la vue du détail, panneau de création › Vue › Données source › Sélectionner par : choisissez « Choisir une vue » (aucune)."

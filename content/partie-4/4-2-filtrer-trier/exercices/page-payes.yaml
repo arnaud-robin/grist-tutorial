@@ -1,0 +1,64 @@
+titre: La page Payés
+type: a-vous
+duree: 6
+consigne: |
+  Le président veut la liste des adhérents **à jour de leur cotisation**, pour préparer les cartes du club. Ajoutez une page **Payés** :
+
+  - elle ne montre que les adhérents qui ont payé, avec un filtre enregistré et épinglé ;
+  - ils sont classés par **nom**, de A à Z ;
+  - la page **Impayés** reste comme elle est.
+criteres:
+  page:
+    libelle: Il y a une page Payés avec la table des adhérents
+    echec:
+      defaut: Je ne trouve pas de page Payés qui montre les adhérents.
+      nom: "Votre nouvelle page s'appelle « {page} ». Renommez-la **Payés**."
+  filtre:
+    libelle: Elle ne montre que les adhérents qui ont payé (filtre enregistré)
+    echec:
+      defaut: La vue de la page Payés montre tous les adhérents. Filtrez la colonne Payé.
+      pas-de-page: Il faut d'abord la page Payés.
+      non-enregistre: "Votre filtre est un filtre pour vous. Cliquez sur **Enregistrer** pour que tout le monde le voie."
+      inverse: "Votre page montre ceux qui n'ont **pas** payé. Gardez **true** et décochez **false**."
+      partiel: "Votre filtre montre {n} adhérent(s), mais pas exactement ceux qui ont payé."
+  epingle:
+    libelle: Le filtre est épinglé dans la barre de la vue
+    echec:
+      defaut: "Le filtre est enregistré mais pas épinglé. Trier et filtrer › épingle à côté du filtre."
+      pas-de-filtre: Il faut d'abord un filtre enregistré sur la colonne Payé.
+  tri:
+    libelle: Les adhérents sont classés par nom, de A à Z (tri enregistré)
+    echec:
+      defaut: "La vue n'est pas triée. Menu de la colonne Nom › Trier › A-Z, puis Enregistrer."
+      pas-de-page: Il faut d'abord la page Payés.
+      sens: "Le tri va de Z à A. Choisissez **A-Z**."
+      autre-colonne: "La vue est triée sur une autre colonne. Triez sur **Nom**, de A à Z."
+  suit-paiements:
+    libelle: Quand Paul paie, il entre dans la page ; Marie en sort si on décoche son paiement
+    echec:
+      defaut: "J'ai coché « Payé » pour {prenom} : il n'apparaît pas dans la page Payés."
+      nouvelle: "J'ai inscrit une nouvelle adhérente déjà payée, Zoé : elle n'apparaît pas dans la page Payés."
+      pas-de-filtre: Il faut d'abord un filtre enregistré.
+      mutation: La vérification n'a pas pu modifier les adhérents. Vérifiez que la table Adherents existe toujours.
+  impayes-intacte:
+    libelle: La page Impayés montre toujours les impayés
+    echec:
+      defaut: "La page Impayés ne montre plus les adhérents qui n'ont pas payé. Remettez-la comme avant (Annuler) et ajoutez une nouvelle page."
+erreurs:
+  impayes-transformee: "Vous avez modifié la page Impayés au lieu d'en créer une nouvelle. Annulez, puis ajoutez une page Payés (ou dupliquez la page Impayés et changez le filtre de la copie)."
+  filtre-inverse: "Votre page Payés montre les impayés : avez-vous dupliqué la page Impayés sans changer le filtre ? Gardez **true**, décochez **false**."
+  filtre-non-epingle: "Votre filtre est enregistré, mais pas épinglé dans la barre de la vue."
+  tri-inverse: "Votre tri va de Z à A. Les adhérents doivent être classés de A à Z."
+indices:
+  - C'est la page Impayés, à l'envers, avec un autre tri.
+  - "Une nouvelle page avec la table Adherents. Le filtre de la colonne **Payé**, le tri de la colonne **Nom**, puis **Enregistrer**."
+  - "Ajouter › Ajouter une page › Table, Adherents. Renommez-la Payés. Colonne Payé › Filtrer les données › décochez **false** › Close. Colonne Nom › Trier › A-Z. **Enregistrer**. Astuce : … › **Dupliquer la page** sur Impayés donne une copie à modifier."
+repere: liste-pages
+etapes:
+  nouvelle-page: "Ajouter › Ajouter une page › Table, données Adherents."
+  renommer: "… › Renommer › Payés."
+  filtrer: "Colonne Payé › Filtrer les données : on garde true."
+  trier: "Colonne Nom › Trier › A-Z."
+  enregistrer: "Enregistrer : filtre et tri sont pour tout le monde."
+reussite: |
+  Deux pages, deux filtres, et une seule table d'adhérents derrière. Quand un adhérent paie, il passe tout seul d'une page à l'autre.

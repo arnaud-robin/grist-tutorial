@@ -1,0 +1,37 @@
+titre: Mettre à jour les e-mails par import
+type: a-vous
+duree: 10
+consigne: |
+  Trois adhérents ont changé d'adresse e-mail. La secrétaire a préparé un fichier avec leur nom, leur prénom et leur nouvelle adresse : <a href="data:text/csv;charset=utf-8,%EF%BB%BFNom%2CPr%C3%A9nom%2CE-mail%0D%0AMartin%2CMarie%2Cmarie.martin%40laposte.net%0D%0ADurand%2CPaul%2Cpaul.durand%40orange.fr%0D%0AGarcia%2CIn%C3%A8s%2Cines.garcia%40free.fr%0D%0A" download="nouveaux-emails.csv">télécharger nouveaux-emails.csv</a>.
+
+  Importez ce fichier pour **mettre à jour** leurs adresses : aucun adhérent ne doit être ajouté, et rien d'autre ne doit changer.
+criteres:
+  emails-a-jour:
+    libelle: Marie, Paul et Inès ont leur nouvelle adresse
+    echec:
+      defaut: Les adresses de Marie, Paul et Inès n'ont pas changé.
+      partiel: "Seulement {n} adresse(s) sur 3 ont été mises à jour."
+      nouvelle-table: "Le fichier est dans une nouvelle table, {table}. Choisissez **Adherents** comme table de destination."
+  pas-de-doublon:
+    libelle: Aucun adhérent n'a été ajouté
+    echec:
+      defaut: "Ces prénoms apparaissent maintenant deux fois : {prenoms}. L'import a ajouté des lignes au lieu de mettre à jour."
+      nombre: "La table compte {n} adhérents au lieu de 11."
+  rien-perdu:
+    libelle: Le reste de leurs informations n'a pas changé
+    echec:
+      defaut: "{prenom} a perdu une information (son sport ou son paiement). Annulez l'import et recommencez : les colonnes absentes du fichier doivent rester sur « Passer »."
+      autres: "L'adresse d'autres adhérents a changé. Seuls Marie, Paul et Inès devaient changer."
+erreurs:
+  nouvelle-table: "Vous avez importé dans une **Nouvelle Table**. Supprimez-la et recommencez avec la table de destination **Adherents**."
+  ajoutes-au-lieu-de-maj: "Marie, Paul ou Inès sont maintenant en double : l'import a **ajouté** des lignes. Annulez, puis cochez **Mettre à jour les enregistrements existants** et fusionnez sur **Nom** et **Prénom** (pas sur E-mail : c'est lui qui change)."
+indices:
+  - "Pour mettre à jour, Grist doit savoir reconnaître un adhérent du fichier dans la table. Quelles colonnes ne changent pas, elles ?"
+  - "Dans la fenêtre d'import, sous la table de destination Adherents : **Mettre à jour les enregistrements existants**, puis « Fusionner les lignes si ces champs correspondent »."
+  - "Ajouter › Importer depuis un fichier › nouveaux-emails.csv. Destination : Adherents. Cochez Mettre à jour les enregistrements existants ; dans « Sélectionner les champs pour l'appairage », cochez **Nom** et **Prénom**. En face de E-mail, choisissez E-mail (et non Passer) ; laissez Sport sur Passer. Importer."
+repere: bouton-nouveau
+etapes:
+  importer: "Ajouter › Importer depuis un fichier, puis on choisit le fichier."
+  fusionner: "Mettre à jour les enregistrements existants, fusion sur Nom et Prénom : les 3 adresses changent, personne n'est ajouté."
+reussite: |
+  Trois adresses corrigées d'un coup, sans doublon. La mise à jour par import est précieuse quand un service vous renvoie chaque mois un fichier complet : Grist met à jour ce qui existe et ajoute ce qui est nouveau.

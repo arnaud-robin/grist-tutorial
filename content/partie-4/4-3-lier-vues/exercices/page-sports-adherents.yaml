@@ -1,0 +1,38 @@
+titre: Une page Sports, avec les adhérents du sport choisi
+type: a-vous
+duree: 8
+consigne: |
+  Les professeurs veulent une page où l'on clique sur un sport pour voir **ses** adhérents, et seulement eux.
+
+  Créez une page avec deux vues : à gauche la table des **sports**, à côté la table des **adhérents**, qui ne montre que les adhérents du sport sélectionné.
+criteres:
+  deux-vues:
+    libelle: Une même page montre les sports et les adhérents
+    echec:
+      defaut: Je ne trouve pas de page qui montre à la fois une vue des sports et une vue des adhérents.
+  liee:
+    libelle: La vue des adhérents est « sélectionnée par » la vue des sports
+    echec:
+      defaut: "Les deux vues sont sur la même page, mais pas reliées. Cliquez sur la vue des adhérents, puis panneau de création › Vue › Données source › **Sélectionner par** : la vue des sports."
+      inverse: "C'est la vue des sports qui suit les adhérents, pas l'inverse. Sur la vue des **adhérents**, réglez « Sélectionner par » sur la vue des sports."
+      pas-de-page: Il faut d'abord une page avec les deux vues.
+  bons-adherents:
+    libelle: Quand on choisit un sport, on voit exactement ses adhérents
+    echec:
+      defaut: "Quand je choisis le sport {sport}, la vue des adhérents ne montre pas exactement ses adhérents."
+      pas-liee: Il faut d'abord relier les deux vues.
+erreurs:
+  sens-inverse: "Vous avez relié les vues dans le mauvais sens : c'est la vue des **adhérents** qui doit être « Sélectionnée par » la vue des sports."
+  deux-pages: "Vos deux vues sont sur deux pages différentes : elles ne peuvent pas se suivre. Ajoutez la vue des adhérents sur la page des sports, avec **Ajouter une vue à la page**."
+  pas-liee: "Vos deux vues sont sur la même page mais ne se suivent pas : réglez « Sélectionner par » sur la vue des adhérents."
+indices:
+  - Il faut une page, deux vues, et dire à l'une de suivre l'autre.
+  - "**Ajouter une page** avec la table Sports, puis **Ajouter une vue à la page** avec la table Adherents. Le réglage s'appelle **Sélectionné par**."
+  - "Ajouter › Ajouter une page › Table, Sports. Puis Ajouter › Ajouter une vue à la page › Table, Adherents, **Sélectionné par** : SPORTS › Ajouter à la page."
+repere: selection-par
+etapes:
+  page-sports: "Ajouter › Ajouter une page › Table, données Sports."
+  vue-adherents: "Ajouter › Ajouter une vue à la page › Table, données Adherents."
+  lier: "Sélectionné par : SPORTS. La table des adhérents suit le sport choisi."
+reussite: |
+  Une page maître-détail : la vue des sports (le maître) pilote la vue des adhérents (le détail). Grist utilise la référence Sport des adhérents pour savoir qui montrer.

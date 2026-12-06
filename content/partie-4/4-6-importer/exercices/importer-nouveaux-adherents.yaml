@@ -1,0 +1,44 @@
+titre: Importer les nouveaux adhérents
+type: a-vous
+duree: 10
+consigne: |
+  Au forum des associations, trois personnes se sont inscrites sur l'ordinateur du club. Leur liste est dans un fichier CSV : <a href="data:text/csv;charset=utf-8,%EF%BB%BFNom%2CPr%C3%A9nom%2CCourriel%2CSport%0D%0AGarcia%2CIn%C3%A8s%2Cines.garcia%40exemple.fr%2CNatation%0D%0ARoux%2CTom%2Ctom.roux%40exemple.fr%2CJudo%0D%0ALef%C3%A8vre%2CSarah%2Csarah.lefevre%40exemple.fr%2CYoga%0D%0A" download="nouveaux-adherents.csv">télécharger nouveaux-adherents.csv</a>.
+
+  Importez-les **dans la table Adherents**, sans ressaisir quoi que ce soit : leur e-mail doit arriver dans la colonne **E-mail**, et leur sport doit être relié à la table Sports.
+criteres:
+  lignes:
+    libelle: Inès, Tom et Sarah sont dans la table Adherents
+    echec:
+      defaut: Je ne trouve pas Inès, Tom et Sarah dans la table des adhérents.
+      partiel: "Je ne trouve que {n} des 3 nouveaux adhérents dans la table des adhérents."
+      nouvelle-table: "Les nouveaux adhérents sont dans une nouvelle table, {table}. Ils doivent arriver dans **Adherents** : choisissez-la comme table de destination."
+  pas-de-doublon:
+    libelle: Personne n'apparaît deux fois
+    echec:
+      defaut: "Ces prénoms apparaissent plusieurs fois : {prenoms}. Avez-vous importé le fichier deux fois ? Supprimez les lignes en trop."
+      absents: Il faut d'abord importer les nouveaux adhérents.
+  emails:
+    libelle: Leur e-mail est dans la colonne E-mail
+    echec:
+      defaut: "L'e-mail de ces adhérents n'est pas dans la colonne E-mail : {prenoms}. Dans le fichier, la colonne s'appelle « Courriel » : associez-la à E-mail."
+      absents: Il faut d'abord importer les nouveaux adhérents.
+  sports:
+    libelle: Leur sport est relié à la table Sports
+    echec:
+      defaut: "Le sport de ces adhérents n'est pas le bon : {prenoms}."
+      absents: Il faut d'abord importer les nouveaux adhérents.
+erreurs:
+  nouvelle-table: "Vous avez importé dans une **Nouvelle Table**. Supprimez-la (Données source) et recommencez en choisissant **Adherents** comme table de destination."
+  importe-deux-fois: "Certains nouveaux adhérents sont en double : le fichier a été importé deux fois. Supprimez les lignes en trop (ou Annuler)."
+  courriel-oublie: "Les nouveaux adhérents n'ont pas d'e-mail : la colonne « Courriel » du fichier n'a été associée à rien. Annulez l'import, et dans la correspondance des colonnes, choisissez Courriel en face de E-mail."
+  sport-vide: "Les nouveaux adhérents n'ont pas de sport. Annulez l'import, et associez la colonne Sport du fichier à la colonne Sport."
+indices:
+  - Grist sait ajouter les lignes d'un fichier à une table qui existe déjà, à condition de lui dire quelle colonne du fichier va dans quelle colonne de la table.
+  - "**Ajouter** › **Importer depuis un fichier**. Dans la fenêtre, choisissez la table de destination **Adherents**, puis regardez la liste « Colonne Grist / Colonne source »."
+  - "Ajouter › Importer depuis un fichier › nouveaux-adherents.csv. Table de destination : Adherents. En face de **E-mail**, choisissez **Courriel** (au lieu de « Passer »). Vérifiez Nom, Prénom et Sport, puis **Importer**."
+repere: bouton-nouveau
+etapes:
+  importer: "Ajouter › Importer depuis un fichier, puis on choisit le fichier."
+  destination: "Table de destination : Adherents. Courriel va dans E-mail. Importer : les 3 adhérents arrivent."
+reussite: |
+  Trois adhérents ajoutés sans rien ressaisir, avec leur sport relié à la table Sports. La correspondance des colonnes est le seul moment où il faut être attentif : Grist ne devine pas que « Courriel » veut dire « E-mail ».

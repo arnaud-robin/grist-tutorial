@@ -1,0 +1,89 @@
+titre: Le tableau de bord du club
+type: a-vous
+duree: 45
+consigne: |
+  Le bureau du Relais Sportif vous confie son document. Construisez, sans pas à pas, ce que demande l'énoncé du TP (rappelé dans le chapitre) :
+
+  1. une page **Impayés** : seulement les adhérents qui n'ont pas payé, pour tout le monde, les plus grosses sommes en haut ;
+  2. une page **Sports** maître-détail : on clique sur un sport, on voit ses adhérents ;
+  3. une page **Tableau de bord** : par sport, le nombre d'inscrits et le reste à payer, avec un graphique ;
+  4. les impayés **en rouge** dans la table des adhérents ;
+  5. un **formulaire d'inscription** : nom, prénom, e-mail et sport (obligatoire), sans le paiement, avec un vrai titre.
+criteres:
+  impayes:
+    libelle: Une vue ne montre que les impayés, avec un filtre enregistré
+    echec:
+      defaut: Je ne trouve pas de vue des adhérents filtrée sur ceux qui n'ont pas payé.
+      non-enregistre: "Votre filtre est un filtre pour vous : cliquez sur **Enregistrer** en haut à droite de la vue."
+      inverse: Votre vue filtrée montre ceux qui ont payé, pas les impayés.
+  impayes-tri:
+    libelle: Les plus grosses sommes dues sont en haut
+    echec:
+      defaut: "La vue des impayés n'est pas triée par reste à payer, de Z à A."
+      pas-de-page: Il faut d'abord la vue des impayés.
+  maitre-detail:
+    libelle: Une page montre les adhérents du sport sélectionné
+    echec:
+      defaut: "Je ne trouve pas de vue des adhérents « Sélectionnée par » une vue des sports."
+  recap:
+    libelle: Une table récapitulative par sport donne les inscrits et le reste à payer
+    echec:
+      defaut: Je ne trouve pas de table récapitulative des adhérents groupés par sport.
+      inscrits: Votre récapitulatif par sport ne compte pas les inscrits.
+      du: Votre récapitulatif par sport n'additionne pas le reste à payer.
+  graphique:
+    libelle: Un graphique montre les chiffres par sport
+    echec:
+      defaut: Je ne trouve pas de graphique tiré des adhérents groupés par sport.
+  rouge:
+    libelle: Les impayés sont en rouge
+    echec:
+      defaut: Je ne trouve pas de style conditionnel sur les adhérents.
+      condition: Votre style conditionnel ne s'applique pas exactement aux adhérents qui n'ont pas payé.
+      couleur: Votre style conditionnel est juste, mais sa couleur n'est pas un rouge.
+  formulaire:
+    libelle: Un formulaire d'inscription est prêt
+    echec:
+      defaut: Je ne trouve pas de formulaire sur la table des adhérents.
+      champs: "Il manque au formulaire : {manque}."
+      paye: Le formulaire contient encore le champ Payé.
+      sport: Le sport n'est pas obligatoire dans le formulaire.
+      titre: Le formulaire porte encore le titre par défaut.
+  vie-du-club:
+    libelle: "Quand Paul paie et que Zoé s'inscrit, tout suit : impayés, tableau de bord, couleurs"
+    echec:
+      defaut: Après le paiement de Paul et l'inscription de Zoé, quelque chose n'a pas suivi.
+      impayes: "J'ai coché le paiement de Paul et inscrit Zoé : la vue des impayés ne montre plus exactement les impayés."
+      recap: "J'ai inscrit Zoé au judo : le tableau de bord n'a pas suivi. Des chiffres tapés à la main ne se mettent pas à jour."
+      rouge: "J'ai inscrit Zoé sans paiement : elle n'est pas en rouge."
+      mutation: La vérification n'a pas pu modifier les adhérents.
+  inscription:
+    libelle: Une inscription envoyée par le formulaire arrive datée du jour, dans les impayés
+    echec:
+      defaut: "J'ai simulé l'envoi du formulaire : la nouvelle inscription n'apparaît pas dans la vue des impayés."
+      date: "J'ai simulé l'envoi du formulaire : la date d'inscription est vide. Gardez la valeur par défaut de Inscrit le."
+      pas-de-formulaire: Il faut d'abord un formulaire qui demande au moins le prénom.
+      mutation: La simulation de l'envoi a échoué.
+erreurs:
+  filtre-inverse: "Votre page des impayés montre ceux qui ont payé : décochez **true** dans le filtre de la colonne Payé."
+  graphique-adherents: "Votre graphique part de la table des adhérents : une barre par adhérent. Prenez les adhérents **groupés par sport** (Σ)."
+  paye-dans-formulaire: "Le champ Payé est dans le formulaire : retirez-le, ce n'est pas au futur adhérent de le cocher."
+indices:
+  - "Reprenez les chapitres un par un : 4.2 pour la page Impayés, 4.3 pour la page Sports, 4.4 pour le tableau de bord et les couleurs, 4.5 pour le formulaire."
+  - "Tout part du bouton **Ajouter** (pages, vues, formulaire) et du panneau de création (Sélectionner par, style conditionnel, champs obligatoires). N'oubliez pas **Enregistrer** après un filtre."
+  - "Impayés : filtre Payé sans true, tri Z-A sur Reste à payer, Enregistrer. Sports : table Sports + table Adherents sélectionnée par SPORTS. Tableau de bord : Σ Adherents par Sport, et un Graphique avec le même Σ. Rouge : Vue › Ajouter un style conditionnel › not $Paye. Formulaire : sur Adherents, sans Payé ni Inscrit le, Sport obligatoire, titre."
+repere: bouton-nouveau
+etapes:
+  page-impayes: "Une page avec la table Adherents."
+  filtre-impayes: "Renommée Impayés, filtrée sur Payé (sans true), triée Z-A sur Reste à payer, enregistrée."
+  page-sports: "Une page avec la table Sports."
+  adherents-du-sport: "On y ajoute la table Adherents."
+  lier: "Sélectionné par : SPORTS."
+  recap: "Une page avec les adhérents groupés par sport (Σ)."
+  graphique: "Renommée Tableau de bord, avec un graphique groupé par sport."
+  style-ligne: "Vue › Ajouter un style conditionnel."
+  rouge: "Condition not $Paye, fond rouge clair."
+  formulaire: "Une page Formulaire sur Adherents."
+  champs-formulaire: "Sans Payé ni Inscrit le, Nom, Prénom et Sport obligatoires, un vrai titre."
+reussite: |
+  Le document du club est maintenant un vrai outil : chacun a sa page, les chiffres se calculent seuls, et les inscriptions pourront arriver par formulaire. Bravo, vous avez terminé la partie 4.

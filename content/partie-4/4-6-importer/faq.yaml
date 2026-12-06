@@ -1,0 +1,8 @@
+- question: Mon fichier est un classeur Excel, pas un CSV.
+  reponse: "Grist importe aussi les fichiers .xlsx. S'il y a plusieurs onglets, chacun apparaît dans la fenêtre d'import."
+- question: Mon CSV utilise des points-virgules.
+  reponse: "Grist reconnaît en général le séparateur tout seul. Sinon, ouvrez Options d'importation dans la fenêtre d'import pour le régler."
+- question: Que deviennent les sports inconnus, par exemple « Escalade » ?
+  reponse: "Il n'y a pas de ligne Escalade dans la table Sports : la cellule garde le texte, en rouge, comme une référence invalide. Ajoutez le sport dans Sports, puis corrigez la cellule."
+- question: Une mise à jour par import peut-elle ajouter des adhérents ?
+  reponse: "Oui : les lignes du fichier qui ne correspondent à personne sont ajoutées. Pratique pour un fichier mensuel avec les anciens et les nouveaux."

@@ -1,0 +1,43 @@
+titre: Ajouter une fiche des adhérents
+type: pas-a-pas
+duree: 6
+consigne: |
+  Au secrétariat, on veut voir d'un coup d'œil **tout** ce qu'on sait d'un adhérent, sans faire défiler la table. Ajoutez une vue **Fiche** à côté de la table des adhérents.
+
+  1. Allez sur la page **Adherents**.
+  2. Cliquez sur **Ajouter** (en haut à gauche), puis **Ajouter une vue à la page**.
+  3. Dans **Choisir la vue**, cliquez sur **Fiche**. Dans **Choisir les données source**, cliquez sur **Adherents**.
+  4. En bas, dans **Sélectionné par**, choisissez **ADHERENTS** : la fiche suivra la ligne choisie dans la table.
+  5. Cliquez sur **Ajouter à la page**, puis cliquez sur Paul dans la table : la fiche montre Paul.
+criteres:
+  fiche:
+    libelle: Il y a une vue Fiche des adhérents
+    echec:
+      defaut: Je ne trouve aucune vue Fiche sur la table des adhérents.
+      liste: "Vous avez ajouté une **Liste de fiches** : elle montre toutes les fiches les unes sous les autres. Choisissez **Fiche**, qui montre un seul adhérent à la fois."
+      autre-table: "Votre fiche montre la table {table}. Choisissez **Adherents** dans « Choisir les données source »."
+  meme-page:
+    libelle: La fiche est sur la même page que la table des adhérents
+    echec:
+      defaut: "Votre fiche est seule sur la page « {page} ». Ajoutez-la sur la page Adherents, à côté de la table."
+      absente: Il faut d'abord une vue Fiche des adhérents.
+  suit-selection:
+    libelle: La fiche suit l'adhérent sélectionné dans la table
+    echec:
+      defaut: "Votre fiche ne suit pas la table : elle montre toujours le même adhérent. Réglez « Sélectionné par » sur ADHERENTS."
+      absente: Il faut d'abord une fiche sur la page de la table.
+erreurs:
+  liste-de-fiches: "Vous avez choisi **Liste de fiches**. Supprimez cette vue (menu « … » de la vue › Supprimer la vue) et ajoutez une **Fiche**."
+  nouvelle-page: "Votre fiche est sur une nouvelle page, toute seule. Utilisez plutôt **Ajouter une vue à la page**, depuis la page Adherents."
+  pas-liee: "La fiche n'est reliée à rien : elle ne change pas quand vous cliquez sur un autre adhérent. Panneau de création › onglet **Vue** › **Données source** › **Sélectionner par** : ADHERENTS."
+indices:
+  - Une page peut contenir plusieurs vues. Laquelle montre un seul enregistrement à la fois, comme une fiche cartonnée ?
+  - "Bouton **Ajouter** › **Ajouter une vue à la page**. La fenêtre « Choisir la vue » s'ouvre."
+  - "**Fiche**, données **Adherents**, **Sélectionné par** : ADHERENTS, puis **Ajouter à la page**. Si la fiche existe déjà sans être reliée : panneau de création › **Vue** › **Données source** › **Sélectionner par** : ADHERENTS."
+repere: bouton-nouveau
+etapes:
+  ajouter: Le bouton Ajouter, en haut à gauche, puis « Ajouter une vue à la page ».
+  choisir-fiche: "Choisir la vue : Fiche. Données source : Adherents. Ajouter à la page."
+  selectionnee-par: "Sélectionné par : ADHERENTS. La fiche suit maintenant la ligne choisie dans la table."
+reussite: |
+  Votre page a maintenant deux vues des mêmes données : la table pour parcourir, la fiche pour lire un adhérent en entier. Rien n'est recopié : modifiez une valeur dans la fiche, la table suit.

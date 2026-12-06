@@ -1,0 +1,49 @@
+- question: Vous filtrez les adhérents sur le tennis pour répondre à un appel, sans cliquer sur Enregistrer. Que voit votre collègue qui ouvre la même page ?
+  options:
+    - texte: La liste complète des adhérents.
+      correct: true
+      explication: Un filtre non enregistré est un filtre pour vous. Il ne change rien pour les autres.
+    - texte: Seulement les joueurs de tennis.
+      explication: Il faudrait avoir cliqué sur Enregistrer pour que le filtre soit pour tout le monde.
+    - texte: Un message qui lui demande de valider votre filtre.
+      explication: Grist ne demande rien aux autres utilisateurs. Votre filtre reste le vôtre.
+
+- question: Un filtre sur la colonne Payé cache les adhérents qui ont payé. Que deviennent leurs lignes ?
+  options:
+    - texte: Elles sont toujours dans la table, simplement cachées dans cette vue.
+      correct: true
+      explication: Un filtre ne supprime jamais de données.
+    - texte: Elles sont supprimées.
+      explication: Non. Retirez le filtre et elles réapparaissent.
+    - texte: Elles sont déplacées dans une autre table.
+      explication: Rien ne bouge. Seul l'affichage de cette vue change.
+
+- question: Pourquoi créer une page Impayés plutôt que de filtrer la page Adherents ?
+  options:
+    - texte: Pour que la page Adherents garde la liste complète, et que chacun ait la page qui lui sert.
+      correct: true
+      explication: Un filtre enregistré change la vue pour tout le monde. Une page dédiée évite de priver les autres de la liste complète.
+    - texte: Parce qu'on ne peut pas filtrer la page Adherents.
+      explication: On peut, mais tout le monde perdrait la liste complète.
+    - texte: Pour avoir une copie des impayés.
+      explication: "La page Impayés ne copie rien : elle montre la même table, filtrée."
+
+- question: Paul paie et le trésorier coche sa case Payé. Que se passe-t-il dans la page Impayés ?
+  options:
+    - texte: Paul disparaît de la page, tout seul.
+      correct: true
+      explication: Le filtre s'applique en permanence aux données. Dès que Paul a payé, il ne correspond plus au filtre.
+    - texte: Il faut refaire le filtre.
+      explication: Non, un filtre enregistré se recalcule à chaque changement.
+    - texte: Paul reste jusqu'au rechargement du document.
+      explication: Non, la mise à jour est immédiate.
+
+- question: À quoi sert d'épingler un filtre ?
+  options:
+    - texte: À l'afficher dans la barre des filtres, pour que chacun voie que la vue ne montre pas tout.
+      correct: true
+      explication: Le filtre épinglé est visible au-dessus de la table, et se modifie d'un clic.
+    - texte: À l'enregistrer pour tout le monde.
+      explication: C'est le rôle du bouton Enregistrer. Un filtre peut être enregistré sans être épinglé.
+    - texte: À empêcher les autres de le modifier.
+      explication: Non. Pour empêcher des modifications, il faut des règles d'accès (partie 5).

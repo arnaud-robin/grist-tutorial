@@ -1,0 +1,62 @@
+titre: La page Impayés
+type: pas-a-pas
+duree: 10
+consigne: |
+  Le trésorier relance chaque mois les adhérents qui n'ont pas payé. Créez-lui une page **Impayés**, qui ne montre qu'eux, les plus grosses sommes en haut.
+
+  1. **Ajouter** › **Ajouter une page** › **Table**, données **Adherents** › **Ajouter une page**.
+  2. Renommez la page : dans la liste des pages, survolez « New page », cliquez sur **…** › **Renommer**, tapez **Impayés** puis Entrée.
+  3. Survolez l'en-tête de la colonne **Payé**, ouvrez son petit menu › **Filtrer les données**. Décochez **true** (les adhérents qui ont payé), puis cliquez sur **Close**.
+  4. Ouvrez le menu de la colonne **Reste à payer** › **Trier** › **Z-A** : les plus grosses sommes passent en haut.
+  5. En haut à droite de la vue, cliquez sur le bouton vert **Enregistrer** : le filtre et le tri sont maintenant pour tout le monde.
+criteres:
+  page:
+    libelle: Il y a une page Impayés avec la table des adhérents
+    echec:
+      defaut: Je ne trouve pas de page Impayés qui montre les adhérents.
+      nom: "Votre nouvelle page s'appelle « {page} ». Renommez-la **Impayés** : … › Renommer, dans la liste des pages."
+  filtre:
+    libelle: Elle ne montre que les adhérents qui n'ont pas payé (filtre enregistré)
+    echec:
+      defaut: La vue de la page Impayés montre tous les adhérents. Filtrez la colonne Payé.
+      pas-de-page: Il faut d'abord la page Impayés.
+      non-enregistre: "Votre filtre est un filtre pour vous : il disparaîtra au prochain chargement. Cliquez sur **Enregistrer**, en haut à droite de la vue."
+      inverse: "Votre page montre les adhérents qui **ont** payé. Dans le filtre de la colonne Payé, gardez **false** et décochez **true**."
+      partiel: "Votre filtre montre {n} adhérent(s), mais pas exactement ceux qui n'ont pas payé. Filtrez sur la colonne Payé : décochez seulement **true**."
+  epingle:
+    libelle: Le filtre est épinglé dans la barre de la vue
+    echec:
+      defaut: "Le filtre est enregistré mais pas épinglé : personne ne voit qu'il existe. Trier et filtrer (icône en haut à droite de la vue) › épingle à côté du filtre."
+      pas-de-filtre: Il faut d'abord un filtre enregistré sur la colonne Payé.
+  tri:
+    libelle: Les plus grosses sommes dues sont en haut (tri enregistré)
+    echec:
+      defaut: "La vue n'est pas triée. Menu de la colonne Reste à payer › Trier › Z-A, puis Enregistrer."
+      pas-de-page: Il faut d'abord la page Impayés.
+      sens: "Le tri va de la plus petite à la plus grande somme. Choisissez **Z-A** pour avoir les plus grosses en haut."
+      autre-colonne: "La vue est triée sur une autre colonne. Triez sur **Reste à payer**, de Z à A."
+  suit-paiements:
+    libelle: Quand Paul paie, il quitte la page ; un nouvel adhérent qui n'a pas payé y apparaît
+    echec:
+      defaut: "J'ai coché « Payé » pour {prenom} : il est resté dans la page Impayés."
+      nouvelle: "J'ai inscrit une nouvelle adhérente, Zoé, sans paiement : elle n'apparaît pas dans la page Impayés."
+      pas-de-filtre: Il faut d'abord un filtre enregistré.
+      mutation: La vérification n'a pas pu modifier les adhérents. Vérifiez que la table Adherents existe toujours.
+erreurs:
+  page-adherents-filtree: "Vous avez filtré la page **Adherents** elle-même : plus personne ne voit la liste complète. Retirez ce filtre et créez une **nouvelle page** Impayés."
+  filtre-inverse: "Votre filtre garde ceux qui ont payé (true). C'est l'inverse : décochez **true**, gardez **false**."
+  filtre-non-epingle: "Votre filtre est enregistré, mais pas épinglé : il n'apparaît pas dans la barre au-dessus de la table. Ouvrez Trier et filtrer et cliquez sur l'épingle."
+  tri-inverse: "Votre tri met les plus petites sommes en haut. Triez **Z-A** sur Reste à payer."
+indices:
+  - Un filtre cache des lignes sans les supprimer. Quelle colonne dit si un adhérent a payé ?
+  - "Menu de la colonne **Payé** › **Filtrer les données**. Puis le bouton **Enregistrer** en haut à droite de la vue."
+  - "Nouvelle page avec la table Adherents, renommée Impayés. Colonne Payé › Filtrer les données › décochez **true** › Close. Colonne Reste à payer › Trier › Z-A. Enfin **Enregistrer**."
+repere: barre-filtres
+etapes:
+  nouvelle-page: "Ajouter › Ajouter une page › Table, données Adherents."
+  renommer: "Dans la liste des pages : … › Renommer › Impayés."
+  filtrer: "Menu de la colonne Payé › Filtrer les données : on décoche true. Le filtre s'épingle dans la barre."
+  trier: "Menu de la colonne Reste à payer › Trier › Z-A."
+  enregistrer: "Le bouton vert Enregistrer, en haut à droite de la vue : filtre et tri sont pour tout le monde."
+reussite: |
+  La page Impayés se met à jour toute seule : quand un adhérent paie, il en sort ; quand un nouvel adhérent s'inscrit, il y entre. Personne n'a à refaire le filtre : il est enregistré et épinglé.

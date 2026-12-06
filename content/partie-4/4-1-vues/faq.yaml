@@ -1,0 +1,6 @@
+- question: Quelle différence entre une Fiche et la fiche qui s'ouvre avec la barre d'espace ?
+  reponse: "La barre d'espace (« Voir en fiche ») ouvre la fiche d'une ligne par-dessus la page, le temps de la consulter. Une vue **Fiche** reste sur la page, à côté de la table, et peut suivre la ligne sélectionnée."
+- question: Puis-je disposer les vues autrement sur la page ?
+  reponse: Oui. Faites glisser une vue par son titre pour la placer à côté ou en dessous d'une autre, et tirez sur les bords pour changer sa taille.
+- question: Peut-on mettre la même table deux fois sur une page ?
+  reponse: Oui, par exemple une table complète et une table filtrée. Chaque vue a ses propres filtres, tris et colonnes visibles.

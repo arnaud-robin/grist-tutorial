@@ -1,0 +1,48 @@
+# Glossaire de la partie 4 « Présenter et collecter » (même format que content/glossaire.yaml).
+- terme: filtre pour soi
+  definition: "Un filtre appliqué à une vue mais pas enregistré : vous seul le voyez, et il disparaît quand le document est rechargé. Le bouton vert « Enregistrer » le rend permanent pour tout le monde."
+  variantes: [filtres pour soi, filtre pour vous]
+  chapitre: 4-2-filtrer-trier
+- terme: tri enregistré
+  definition: "L'ordre des lignes d'une vue (par nom, par montant…), enregistré avec la vue : tout le monde voit les lignes dans cet ordre."
+  variantes: [tris enregistrés, tri]
+  chapitre: 4-2-filtrer-trier
+- terme: page maître-détail
+  definition: "Une page où une vue (le maître, par exemple les sports) pilote une autre vue (le détail, les adhérents du sport choisi), grâce à « Sélectionné par »."
+  variantes: [maître-détail]
+  chapitre: 4-3-lier-vues
+- terme: sélectionné par
+  definition: "Le réglage qui relie une vue à une autre de la même page : elle ne montre que les lignes liées à la ligne choisie dans l'autre vue."
+  variantes: [sélectionnée par, sélectionner par, liaison]
+  chapitre: 4-3-lier-vues
+- terme: graphique
+  definition: "Une vue qui dessine les chiffres d'une table : barres, courbes, secteurs… Elle se met à jour avec les données."
+  variantes: [graphiques]
+  chapitre: 4-4-analyser
+- terme: style conditionnel
+  definition: "Une mise en forme (couleur du texte ou du fond, gras) appliquée seulement aux cellules ou aux lignes pour lesquelles une condition est vraie."
+  variantes: [styles conditionnels, mise en forme conditionnelle]
+  chapitre: 4-4-analyser
+- terme: formulaire
+  definition: "Une vue en forme de questionnaire : chaque réponse envoyée ajoute une ligne à la table. Dans Grist, on le publie puis on partage son lien."
+  variantes: [formulaires]
+  chapitre: 4-5-formulaires
+- terme: champ obligatoire
+  definition: "Un champ de formulaire sans lequel la réponse ne peut pas être envoyée."
+  variantes: [champs obligatoires]
+  chapitre: 4-5-formulaires
+- terme: valeur par défaut
+  definition: "La valeur qu'une colonne reçoit quand une ligne est créée sans qu'on la remplisse : une case non cochée, ou le résultat d'une formule d'initialisation comme TODAY()."
+  variantes: [valeurs par défaut]
+  chapitre: 4-5-formulaires
+- terme: CSV
+  definition: "Un fichier texte où chaque ligne est un enregistrement et où les valeurs sont séparées par des virgules (ou des points-virgules). Excel, LibreOffice et la plupart des logiciels savent en produire."
+  variantes: [fichier CSV]
+  chapitre: 4-6-importer
+- terme: correspondance des colonnes
+  definition: "Dans la fenêtre d'import, le réglage qui dit, pour chaque colonne de la table, quelle colonne du fichier la remplit (ou « Passer »)."
+  chapitre: 4-6-importer
+- terme: champs de fusion
+  definition: "Lors d'une mise à jour par import, les colonnes qui permettent de reconnaître une ligne du fichier dans la table (le nom et le prénom, un numéro de dossier). Elles ne doivent pas changer."
+  variantes: [champ de fusion, fusion]
+  chapitre: 4-6-importer

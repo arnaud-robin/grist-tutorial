@@ -1,0 +1,61 @@
+titre: Le formulaire d'inscription
+type: pas-a-pas
+duree: 12
+consigne: |
+  Jusqu'ici, la secrétaire recopie les fiches d'inscription papier. Préparez un **formulaire** que les futurs adhérents rempliront eux-mêmes : chaque réponse deviendra une ligne de la table Adherents.
+
+  1. **Ajouter** › **Ajouter une page** › **Formulaire**, données **Adherents** › **Ajouter une page**. Renommez la page **Inscription**.
+  2. Retirez les champs **Payé** et **Inscrit le** : c'est le trésorier qui s'en occupe. Cliquez sur le champ, puis sur la petite croix en haut à droite (ou décochez-le dans le panneau de création, onglet **Formulaire**, liste **Utilisé**).
+  3. Cliquez sur le champ **Nom**, ouvrez le panneau de création, onglet **Champ** et activez **Champ obligatoire**. Faites de même pour **Prénom** et **Sport**.
+  4. Double-cliquez sur « Titre du formulaire » et remplacez-le par **Inscription au Relais Sportif**. Remplacez aussi « Votre description se place ici. » par une phrase pour les futurs adhérents.
+criteres:
+  formulaire:
+    libelle: Il y a un formulaire sur la table des adhérents
+    echec:
+      defaut: Je ne trouve aucune vue Formulaire sur la table des adhérents.
+      autre-table: "Votre formulaire remplit la table {table}. Les inscriptions doivent arriver dans **Adherents**."
+  champs:
+    libelle: Il demande le nom, le prénom, l'e-mail et le sport
+    echec:
+      defaut: "Il manque au formulaire : {manque}."
+      pas-de-formulaire: Il faut d'abord un formulaire sur les adhérents.
+  sans-tresorerie:
+    libelle: Il ne demande ni le paiement ni la date d'inscription
+    echec:
+      defaut: "Le formulaire contient encore : {champs}. Ce n'est pas au futur adhérent de le remplir : retirez ces champs."
+      pas-de-formulaire: Il faut d'abord un formulaire sur les adhérents.
+  obligatoires:
+    libelle: Le nom, le prénom et le sport sont obligatoires
+    echec:
+      defaut: "Ces champs ne sont pas obligatoires : {manque}. Cliquez sur chacun, onglet Champ › Champ obligatoire."
+      pas-de-formulaire: Il faut d'abord un formulaire sur les adhérents.
+  titre:
+    libelle: Le formulaire a son propre titre et une description
+    echec:
+      defaut: "Le titre est encore « Titre du formulaire ». Double-cliquez dessus et écrivez : Inscription au Relais Sportif."
+      description: "La description est encore celle de Grist. Écrivez une phrase pour les futurs adhérents."
+      pas-de-formulaire: Il faut d'abord un formulaire sur les adhérents.
+  soumission:
+    libelle: Une inscription envoyée arrive datée du jour, dans la page Impayés
+    echec:
+      defaut: "J'ai simulé l'envoi du formulaire par Zoé : sa ligne n'apparaît pas dans la page Impayés."
+      date: "J'ai simulé l'envoi du formulaire par Zoé : sa date d'inscription est vide. La colonne Inscrit le doit garder sa valeur par défaut, TODAY()."
+      reste: "J'ai simulé l'envoi du formulaire par Zoé : son reste à payer n'est pas le tarif du judo."
+      pas-de-formulaire: Il faut d'abord un formulaire qui demande au moins le prénom.
+      mutation: La simulation de l'envoi a échoué. Vérifiez que la table Adherents existe toujours.
+erreurs:
+  formulaire-sports: "Votre formulaire est sur la table Sports : il créerait des sports, pas des adhérents. Créez-le sur **Adherents**."
+  paye-dans-formulaire: "Le champ **Payé** est dans le formulaire : un futur adhérent pourrait cocher qu'il a payé ! Retirez-le."
+  sport-facultatif: "Le champ Sport n'est pas obligatoire : une inscription sans sport ne sert à rien. Onglet Champ › **Champ obligatoire**."
+  titre-par-defaut: "Le formulaire porte encore le titre « Titre du formulaire ». Double-cliquez dessus pour l'écrire."
+indices:
+  - "Un formulaire est une vue comme les autres : on l'ajoute avec **Ajouter une page**, sur la table qui recevra les réponses."
+  - "Ajouter › Ajouter une page › **Formulaire**, Adherents. Les réglages d'un champ sont dans le panneau de création, onglet **Champ**."
+  - "Formulaire sur Adherents ; croix sur Payé et Inscrit le ; Nom, Prénom et Sport : **Champ obligatoire** ; double-clic sur le titre et la description pour les écrire."
+repere: champ-obligatoire
+etapes:
+  nouvelle-page: "Ajouter › Ajouter une page › Formulaire, données Adherents."
+  renommer: "… › Renommer › Inscription."
+  champs: "On retire Payé et Inscrit le, on rend Nom, Prénom et Sport obligatoires, on écrit le titre et la description."
+reussite: |
+  Votre formulaire est prêt. Dans un vrai Grist, il ne reste qu'à cliquer sur **Publier** et à partager son lien : chaque inscription arrivera dans la table Adherents, datée du jour, et apparaîtra dans la page Impayés.
