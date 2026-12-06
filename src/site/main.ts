@@ -252,7 +252,6 @@ async function pageChapitre(id: string, ancre?: string) {
         ${prog.chapitres[id]?.lu ? html`<li><p class="fr-badge fr-badge--success fr-badge--sm">Lu</p></li>` : ''}
       </ul>
       ${(c.objectifs ?? []).length ? html`<div class="fg-objectifs"><p class="fr-text--bold">Dans ce chapitre, vous allez :</p><ul>${c.objectifs!.map((o) => html`<li>${o}</li>`)}</ul></div>` : ''}
-      ${(c.sections ?? []).length > 2 ? html`<nav class="fr-summary fg-sommaire" aria-labelledby="sommaire-titre"><p class="fr-summary__title" id="sommaire-titre">Sommaire</p><ol>${c.sections!.map((s) => html`<li><a class="fr-summary__link" href="#/chapitre/${id}#${s.id}">${s.titre}</a></li>`)}${c.quiz ? html`<li><a class="fr-summary__link" href="#/chapitre/${id}#quiz">Quiz</a></li>` : ''}</ol></nav>` : ''}
     </header>
     <div class="fg-cours-texte">${raw(c.html ?? '')}</div>
     ${c.faq?.length ? html`<section class="fg-faq"><h2 id="faq">Questions fréquentes</h2><div class="fr-accordions-group">${c.faq.map((f, i) => html`<section class="fr-accordion"><h3 class="fr-accordion__title"><button class="fr-accordion__btn" aria-expanded="false" aria-controls="faq-${i}">${f.question}</button></h3><div class="fr-collapse" id="faq-${i}">${raw(f.reponse)}</div></section>`)}</div></section>` : ''}

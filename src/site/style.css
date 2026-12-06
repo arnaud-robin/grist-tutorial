@@ -88,7 +88,6 @@ body.fg-plein-ecran .fg-atelier { display: flex; position: fixed; inset: 0; heig
 .fg-meta .fr-badge { margin: 0; }
 .fg-objectifs { background: var(--background-alt-blue-france); padding: 1rem 1.25rem .25rem; margin: 1rem 0; border-radius: 4px; }
 .fg-objectifs p { margin-bottom: .25rem; }
-.fg-sommaire { margin: 1rem 0 2rem; }
 .fg-cours-texte h2 { margin-top: 2.5rem; scroll-margin-top: 1rem; }
 .fg-cours-texte img { max-width: 100%; }
 .fg-cours-texte .fr-table { margin: 1.5rem 0; }
