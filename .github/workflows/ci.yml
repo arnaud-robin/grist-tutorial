@@ -2,6 +2,9 @@
 # selectors, pages, links, accessibility) and the screenshots, which fail
 # if Grist's interface changed. On main, the site is published to GitHub
 # Pages (beta hosting, PRD §10).
+#
+# The Grist exercises take most of the time: they run in parallel lots,
+# next to the other tests and the screenshots.
 name: CI
 
 on:
@@ -12,14 +15,29 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
-  verifier:
+  tests:
+    name: Tests (${{ matrix.nom }})
     # Pinned: Playwright 1.58 cannot install its browser on ubuntu-latest (26.04).
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: 'exercices 1/5', args: '--lot=1/5' }
+          - { nom: 'exercices 2/5', args: '--lot=2/5' }
+          - { nom: 'exercices 3/5', args: '--lot=3/5' }
+          - { nom: 'exercices 4/5', args: '--lot=4/5' }
+          - { nom: 'exercices 5/5', args: '--lot=5/5' }
+          - { nom: 'le reste', args: '--sans-exercices' }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -29,26 +47,41 @@ jobs:
       # The build generates src/generated/, which the type check needs.
       - run: npm run build -- --clean
       - run: npm run typecheck
-      - run: npm test
-      - name: Captures d'écran
-        run: npm run captures && npm run build
-      - uses: actions/upload-artifact@v4
+        if: matrix.args == '--sans-exercices'
+      - run: npm test -- ${{ matrix.args }}
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: echecs
+          name: echecs-${{ strategy.job-index }}
           path: tests/echecs/
-      - uses: actions/upload-artifact@v4
+
+  site:
+    name: Captures et site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build -- --clean
+      - name: Captures d'écran
+        run: npm run captures && npm run build
+      - uses: actions/upload-artifact@v7
         with:
           name: captures
           path: captures/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: out/site
 
   publier:
     if: github.ref == 'refs/heads/main'
-    needs: verifier
+    needs: [tests, site]
     runs-on: ubuntu-24.04
     permissions:
       pages: write
@@ -58,4 +91,4 @@ jobs:
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       - id: deploiement
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
