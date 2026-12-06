@@ -41,6 +41,16 @@ prototypes/              les prototypes J0 et leurs décisions
 
 Le contenu est compilé par `scripts/contenu.mjs` dans `src/generated/` (à ne pas modifier) ; la construction vérifie que chaque texte d'exercice a son code et inversement.
 
+## Publier sur GitHub Pages
+
+Le site est entièrement statique et n'utilise que des chemins relatifs : il fonctionne à la racine d'un domaine comme dans un sous-dossier (`https://<organisation>.github.io/<dépôt>/`).
+
+1. Poussez le dépôt sur GitHub.
+2. Dans **Settings › Pages**, choisissez **Source : GitHub Actions**.
+3. Chaque push sur `main` lance l'intégration continue (`.github/workflows/ci.yml`) : si les tests passent, les captures sont régénérées et le site est publié.
+
+Le service worker met en cache ce qui a été chargé une fois : le cours se relit hors ligne.
+
 ## Monter de version grist-static
 
 La version est épinglée dans `package.json`. Après une montée de version : `npm run build -- --clean && npm test && npm run captures`. Si un élément de l'interface a changé, seul `src/grist/selecteurs.ts` est à mettre à jour ; les tests disent quel nom ne trouve plus son élément.
