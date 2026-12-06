@@ -1,0 +1,49 @@
+titre: La date d'inscription automatique
+type: pas-a-pas
+duree: 8
+consigne: |
+  Le secrétariat oublie souvent de remplir la date d'inscription des nouveaux adhérents. Faites-la remplir par Grist : à la création d'une ligne, la colonne **Date d'inscription** doit recevoir la date du jour. Les dates déjà saisies ne doivent pas changer.
+
+  1. Cliquez sur une cellule de la colonne **Date d'inscription**.
+  2. Ouvrez le panneau de création, onglet **Colonne**.
+  3. Sous **Nature de colonne** (qui reste « Colonne de données »), cliquez sur **Définir une formule d'initialisation**.
+  4. Tapez `TODAY()`, puis `Entrée`.
+  5. Laissez cochée **Appliquer sur les nouvelles lignes uniquement**, et décochée **Réappliquer en cas de modification de la ligne**.
+criteres:
+  init:
+    libelle: La colonne Date d'inscription a une formule d'initialisation TODAY()
+    echec:
+      defaut: Je ne trouve pas, dans la table des adhérents, de colonne de données avec la formule d'initialisation TODAY().
+      formule: "La colonne {colonne} est devenue une colonne formule : toutes les dates affichent aujourd'hui, et changeront demain. Il faut une formule d'initialisation, sur une colonne de données."
+  dates-gardees:
+    libelle: Les dates d'inscription déjà saisies n'ont pas changé
+    echec:
+      defaut: "{n} date(s) d'inscription ont changé, par exemple celle de {ligne} ({valeur}). Annulez avec Ctrl + Z et utilisez une formule d'initialisation."
+      absente: Je ne trouve plus la colonne Date d'inscription.
+  nouvelle-ligne:
+    libelle: Un nouvel adhérent reçoit la date du jour
+    echec:
+      defaut: "J'ai ajouté une adhérente, Zoé Leroy : sa date d'inscription est {valeur}, au lieu de la date du jour."
+      formule: "La date du jour arrive bien, mais par la colonne formule {colonne} : demain, elle changera."
+      mutation: La vérification n'a pas pu ajouter un adhérent. Vérifiez que la table existe toujours.
+  modif-garde-date:
+    libelle: Modifier un adhérent ne change pas sa date d'inscription
+    echec:
+      defaut: "J'ai changé l'e-mail de Marie : sa date d'inscription est devenue {valeur}. Décochez « Réappliquer en cas de modification de la ligne »."
+      absente: Je ne trouve plus la colonne Date d'inscription.
+      mutation: La vérification n'a pas pu modifier l'e-mail de Marie.
+erreurs:
+  colonne-formule: "Vous avez écrit TODAY() comme formule de colonne : toutes les dates deviennent celle d'aujourd'hui, et changeront chaque jour. Annulez (Ctrl + Z), puis utilisez « Définir une formule d'initialisation » sur la colonne de données."
+  sans-parentheses: "La formule d'initialisation est TODAY sans parenthèses : une fonction s'appelle avec ses parenthèses, TODAY()."
+  reappliquer: "« Réappliquer en cas de modification de la ligne » est coché : la date d'inscription redeviendrait la date du jour à chaque modification de l'adhérent. Décochez-le."
+indices:
+  - Il faut une valeur donnée une seule fois, à la création de la ligne, puis laissée tranquille. Une colonne formule recalculerait la date tous les jours.
+  - "Panneau de création › onglet **Colonne** › **Définir une formule d'initialisation**, sur la colonne Date d'inscription."
+  - "Cliquez sur la colonne Date d'inscription, ouvrez le panneau de création, cliquez sur **Définir une formule d'initialisation**, tapez `TODAY()` et `Entrée`. Gardez « Appliquer sur les nouvelles lignes uniquement »."
+repere: ouvrir-panneau-creation
+etapes:
+  choisir-colonne: Cliquez sur une cellule de la colonne Date d'inscription.
+  ouvrir-panneau: Ouvrez le panneau de création, onglet Colonne.
+  formule-init: "Définir une formule d'initialisation : TODAY(), appliquée sur les nouvelles lignes uniquement."
+reussite: |
+  Chaque nouvel adhérent reçoit sa date d'inscription, et elle ne bouge plus ensuite. Les anciennes dates sont intactes : c'est toujours une colonne de données.

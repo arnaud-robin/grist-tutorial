@@ -1,0 +1,36 @@
+# Glossaire de la partie 3 « Calculer ». Dans un chapitre : [[terme]] ou [[texte affiché|terme]].
+- terme: colonne de formule
+  definition: "Une colonne dont toutes les valeurs sont calculées par une même formule. On ne tape pas dans ses cellules : on modifie la formule ou les données dont elle dépend."
+  variantes: [colonnes de formule, colonne formule]
+  chapitre: 3-1-premiere-formule
+- terme: colonne de données
+  definition: "Une colonne où l'on saisit les valeurs à la main (ou par import, par formulaire). Elle peut avoir une formule d'initialisation."
+  variantes: [colonnes de données]
+  chapitre: 3-1-premiere-formule
+- terme: condition
+  definition: "Une question dont la réponse est vrai ou faux (`$Regle`, `$Tarif > 100`). Avec `if … else`, une formule donne un résultat différent selon la réponse."
+  variantes: [conditions]
+  chapitre: 3-2-conditions
+- terme: booléen
+  definition: "Une valeur qui ne peut être que vraie ou fausse (True ou False en Python). Une case à cocher contient un booléen."
+  variantes: [booléens, True, False]
+  chapitre: 3-2-conditions
+- terme: None
+  definition: "La valeur d'une cellule vide en Python, par exemple une date jamais saisie. Dans une condition, None compte comme faux."
+  variantes: [cellule vide, valeur vide]
+  chapitre: 3-2-conditions
+- terme: fonction
+  definition: "Un calcul tout prêt, appelé par son nom suivi de parenthèses : `TODAY()`, `DATEADD($Inscription, years=1)`, `len(…)`. Les parenthèses contiennent ses paramètres."
+  variantes: [fonctions]
+  chapitre: 3-3-texte-dates
+- terme: horodatage
+  definition: "L'enregistrement automatique d'une date (et parfois d'une heure) au moment où une ligne est créée ou modifiée, grâce à une formule d'initialisation."
+  chapitre: 3-4-donnee-ou-formule
+- terme: lookupRecords
+  definition: "Une fonction qui cherche toutes les lignes d'une table qui remplissent une condition : `Adherents.lookupRecords(Sport=$id)` donne les adhérents de ce sport."
+  variantes: [lookupOne]
+  chapitre: 3-5-relations
+- terme: erreur de formule
+  definition: "Une valeur comme #TypeError ou #NameError, affichée quand Grist ne peut pas calculer une formule. Appuyez sur Entrée dans la cellule pour lire le message."
+  variantes: [erreurs de formule, "#TypeError", "#NameError", "#AttributeError"]
+  chapitre: 3-6-reparer

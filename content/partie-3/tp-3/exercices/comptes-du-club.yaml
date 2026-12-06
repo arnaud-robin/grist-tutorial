@@ -1,0 +1,74 @@
+titre: Les comptes du club
+type: a-vous
+duree: 40
+consigne: |
+  Tenez les comptes du Relais Sportif, sans rien recopier ni taper à la main. Les noms des colonnes sont libres.
+
+  **Dans la table Adherents**
+  1. **Tarif** : le tarif du sport de l'adhérent, divisé par deux s'il est étudiant.
+  2. **Reste à payer** : son tarif, moins le montant qu'il a déjà payé.
+
+  **Dans la table Sports**
+  3. **Places restantes** : les places du cours, moins le nombre d'adhérents inscrits.
+  4. **Alerte** : « Complet » quand il ne reste plus aucune place, et rien sinon.
+
+  Tout doit suivre : un tarif qui change, un adhérent qui paie, une nouvelle inscription.
+criteres:
+  tarif:
+    libelle: "Adherents : une colonne donne le tarif, moitié prix pour les étudiants"
+    echec:
+      defaut: Je ne trouve pas, dans la table des adhérents, de colonne qui donne le tarif du sport, divisé par deux pour les étudiants.
+      partiel: "La colonne {colonne} donne le bon tarif pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons tarifs, mais tapés à la main."
+  reste:
+    libelle: "Adherents : une colonne donne le reste à payer (tarif moins montant payé)"
+    echec:
+      defaut: Je ne trouve pas de colonne qui donne le tarif de l'adhérent moins ce qu'il a déjà payé.
+      partiel: "La colonne {colonne} donne le bon reste pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons montants, mais tapés à la main."
+  places:
+    libelle: "Sports : une colonne donne les places restantes"
+    echec:
+      defaut: Je ne trouve pas, dans la table Sports, de colonne qui donne les places du cours moins le nombre d'adhérents.
+      partiel: "La colonne {colonne} est juste pour {n} sport(s) sur {total}. Pour le {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons nombres, mais tapés à la main."
+  complet:
+    libelle: "Sports : une colonne affiche « Complet » pour les sports sans place restante, et seulement pour eux"
+    echec:
+      defaut: Je ne trouve pas de colonne qui affiche « Complet » pour le yoga (plus aucune place) et rien pour les autres sports.
+      partiel: "La colonne {colonne} est juste pour {n} sport(s) sur {total}. Pour le {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bonnes alertes, mais tapées à la main : à la prochaine inscription, elles seront fausses."
+  suit-tarifs:
+    libelle: Quand un tarif change, qu'un adhérent devient étudiant ou paie, les comptes suivent
+    echec:
+      defaut: "J'ai passé la séance de judo à 4,50 €, rendu Marie étudiante et fait payer 150 € à Paul : la colonne {colonne} affiche {valeur} pour {ligne}."
+      absente: Il faut d'abord les colonnes Tarif et Reste à payer justes.
+      mutation: La vérification n'a pas pu modifier les données.
+  suit-inscriptions:
+    libelle: Quand un adhérent s'inscrit ou change de sport, les places et l'alerte suivent
+    echec:
+      defaut: "J'ai inscrit Inès au tennis (sa dernière place) et passé Lucas du yoga à la natation : la colonne {colonne} affiche {valeur} pour {ligne}."
+      absente: Il faut d'abord les quatre colonnes justes.
+      mutation: La vérification n'a pas pu inscrire un adhérent.
+erreurs:
+  reduction-oubliee: "Votre colonne Tarif donne le tarif du sport, mais oublie la réduction des étudiants. Ajoutez une condition : … / 2 if $Etudiant else …"
+  reste-inverse: "Votre reste à payer est négatif : c'est le montant payé moins le tarif. Faites l'inverse : le tarif moins le montant payé."
+  places-sans-filtre: "Vos places restantes retirent le nombre total d'adhérents à chaque sport : lookupRecords() sans condition prend toute la table. Ajoutez Sport=$id."
+  complet-inverse: "Votre alerte est à l'envers : elle affiche « Complet » pour les sports qui ont encore des places. Le cours est complet quand les places restantes sont à 0 (ou moins)."
+  valeurs-tapees: "Une de vos colonnes contient les bonnes valeurs, mais tapées à la main. Tout doit être calculé par des formules."
+indices:
+  - "Reprenez les outils de la partie : une condition (chapitre 3.2) pour le tarif, une soustraction pour le reste, lookupRecords et len (chapitre 3.5) pour les places."
+  - "Le tarif du sport : `$Sport.Tarif`. Les adhérents d'un sport : `Adherents.lookupRecords(Sport=$id)`. Une colonne déjà calculée peut servir dans une autre formule."
+  - |
+    Les quatre formules :
+    1. `$Sport.Tarif / 2 if $Etudiant else $Sport.Tarif`
+    2. `$Tarif - $Paye`
+    3. `$Places - len(Adherents.lookupRecords(Sport=$id))`
+    4. `"Complet" if $Places_restantes <= 0 else ""`
+etapes:
+  tarif: "Adherents, Tarif : $Sport.Tarif / 2 if $Etudiant else $Sport.Tarif."
+  reste: "Adherents, Reste à payer : $Tarif - $Paye."
+  places: "Sports, Places restantes : $Places - len(Adherents.lookupRecords(Sport=$id))."
+  complet: "Sports, Alerte : \"Complet\" if $Places_restantes <= 0 else \"\"."
+reussite: |
+  Les comptes du club tiennent tout seuls : tarifs, impayés, places et alertes se mettent à jour à chaque inscription et à chaque paiement. Vous savez maintenant calculer avec Grist.

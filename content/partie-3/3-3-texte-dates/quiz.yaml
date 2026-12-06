@@ -1,0 +1,49 @@
+- question: "Que donne `\"Bonjour\" + $Prenom` pour Marie ?"
+  options:
+    - texte: "« BonjourMarie »"
+      correct: true
+      explication: "Le + colle les textes tels quels. Pour un espace, il faut l'écrire : `\"Bonjour \" + $Prenom`."
+    - texte: "« Bonjour Marie »"
+      explication: "Grist n'ajoute jamais d'espace tout seul : il faut le mettre entre les guillemets."
+    - texte: Une erreur
+      explication: "Deux textes s'assemblent sans problème avec +. L'erreur viendrait d'un nombre collé à un texte."
+
+- question: "Pourquoi `\"Tarif : \" + $Sport.Tarif` affiche-t-il #TypeError ?"
+  options:
+    - texte: On ne peut pas coller un nombre à un texte.
+      correct: true
+      explication: "Transformez le nombre en texte : `\"Tarif : \" + str($Sport.Tarif)`."
+    - texte: Le deux-points est interdit dans un texte.
+      explication: "Entre guillemets, on peut écrire tous les caractères."
+    - texte: La colonne Tarif n'existe pas.
+      explication: "Une colonne inexistante donnerait #AttributeError, pas #TypeError."
+
+- question: Pourquoi calculer l'âge avec TODAY() plutôt que de le taper ?
+  options:
+    - texte: Parce que l'âge se met à jour tout seul, chaque jour.
+      correct: true
+      explication: "TODAY() change chaque jour : la formule est recalculée et l'âge reste juste après chaque anniversaire."
+    - texte: Parce qu'une colonne Numérique n'accepte pas les âges tapés.
+      explication: "On peut taper un âge, mais il sera faux au prochain anniversaire."
+    - texte: Parce que TODAY() est plus rapide à écrire.
+      explication: "L'intérêt n'est pas la vitesse : c'est que la valeur ne se périme jamais."
+
+- question: Quelle formule donne la date de fin d'un abonnement d'un an ?
+  options:
+    - texte: "`DATEADD($Inscription, years=1)`"
+      correct: true
+      explication: "DATEADD ajoute une durée à une date ; l'unité est précisée par years=, months= ou days=."
+    - texte: "`$Inscription + 1`"
+      explication: "On ne peut pas ajouter un nombre à une date avec + : Grist affiche #TypeError."
+    - texte: "`DATEADD($Inscription, 1)`"
+      explication: "Sans unité, le nombre est compté en jours : vous obtiendriez le lendemain de l'inscription."
+
+- question: "Nathan n'a pas de date de naissance. Que donne `DATEDIF($Naissance, TODAY(), \"Y\") if $Naissance else None` pour lui ?"
+  options:
+    - texte: Une cellule vide
+      correct: true
+      explication: "Sa date vaut None, la condition est fausse : la formule donne None, une cellule vide."
+    - texte: "0"
+      explication: "La formule ne calcule rien pour lui : elle donne None."
+    - texte: Une erreur
+      explication: "C'est justement ce que la condition évite. Sans elle, DATEDIF échouerait sur la date vide."

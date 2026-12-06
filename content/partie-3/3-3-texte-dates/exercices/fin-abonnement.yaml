@@ -1,0 +1,34 @@
+titre: La date de fin d'abonnement
+type: a-vous
+duree: 6
+consigne: |
+  Un abonnement au Relais Sportif dure **un an** à partir de la date d'inscription. Dans la table **Adherents**, ajoutez une colonne **Fin d'abonnement** qui donne cette date pour chaque adhérent.
+
+  Exemple : inscrite le 2 septembre 2026, Marie est abonnée jusqu'au 2 septembre 2027.
+criteres:
+  fin:
+    libelle: Une colonne donne la date d'inscription plus un an, avec une formule
+    echec:
+      defaut: Je ne trouve pas de colonne qui donne, pour chaque adhérent, la date d'inscription plus un an.
+      partiel: "La colonne {colonne} donne la bonne date pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bonnes dates, mais tapées à la main. Si une date d'inscription change, elles ne suivront pas."
+  suit-inscription:
+    libelle: Si la date d'inscription change, la date de fin suit
+    echec:
+      defaut: "J'ai décalé toutes les inscriptions d'un mois : la colonne {colonne} affiche {valeur} pour {ligne}."
+      absente: Il faut d'abord une colonne qui donne la date de fin d'abonnement.
+      mutation: La vérification n'a pas pu modifier les dates d'inscription. Vérifiez que la colonne existe toujours.
+erreurs:
+  plus-365: "Votre formule affiche #TypeError : on ne peut pas ajouter un nombre à une date avec +. Utilisez DATEADD($Inscription, years=1)."
+  un-jour: "Votre date de fin tombe le lendemain de l'inscription : DATEADD($Inscription, 1) ajoute un jour. Précisez l'unité : years=1."
+  valeurs-tapees: "Votre colonne contient les bonnes dates, mais ce sont des valeurs tapées. Écrivez une formule avec DATEADD."
+indices:
+  - Il faut ajouter une durée à une date. Une fonction de Grist sait le faire, en jours, en mois ou en années.
+  - "`DATEADD(date, years=…)` ajoute des années à une date (ou `months=`, `days=`)."
+  - "Formule : `DATEADD($Inscription, years=1)`."
+repere: ajout-colonne
+etapes:
+  ajout-colonne: Ajoutez une colonne Fin d'abonnement avec le + à droite des en-têtes.
+  formule: "Formule : DATEADD($Inscription, years=1)."
+reussite: |
+  Chaque abonnement a sa date de fin, calculée et toujours à jour. Il suffirait d'une condition pour signaler ceux qui expirent bientôt.

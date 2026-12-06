@@ -1,0 +1,6 @@
+- question: Pourquoi mes formules sont-elles en anglais ?
+  reponse: "Les formules de Grist sont écrites en Python, un langage de programmation. Les noms de fonctions sont en anglais (`TODAY`, `SUM`…), mais les noms de vos colonnes restent en français : `$Prix_seance`."
+- question: Je ne peux pas taper dans une cellule de la colonne Tarif. Est-ce normal ?
+  reponse: "Oui. Une colonne de formule calcule ses valeurs : on ne les tape pas. Pour changer le résultat, modifiez la formule (Entrée sur une cellule) ou les données dont elle dépend."
+- question: Comment connaître l'identifiant d'une colonne, celui qu'on écrit après le $ ?
+  reponse: "Ouvrez le panneau de création, onglet **Colonne** : l'identifiant s'affiche sous le libellé, avec un $ devant. Dans l'éditeur de formule, tapez `$` : Grist propose la liste des colonnes."

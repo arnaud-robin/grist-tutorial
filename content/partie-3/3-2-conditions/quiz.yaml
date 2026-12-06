@@ -1,0 +1,49 @@
+- question: "Que donne la formule `0 if $Regle else $Tarif` pour un judoka (tarif 120 €) dont la case Réglé est décochée ?"
+  options:
+    - texte: "120"
+      correct: true
+      explication: "La case est décochée : la condition `$Regle` est fausse, Grist donne la valeur après else, le tarif."
+    - texte: "0"
+      explication: 0 est la valeur donnée quand la case est cochée.
+    - texte: "Une erreur"
+      explication: "La formule est complète (if et else) : elle fonctionne pour toutes les lignes."
+
+- question: "Pourquoi la formule `\"Payé\" if $Regle` affiche-t-elle #SyntaxError ?"
+  options:
+    - texte: Il manque le else.
+      correct: true
+      explication: "Écrite sur une ligne, une condition a toujours un else : `\"Payé\" if $Regle else \"À payer\"`."
+    - texte: Il faut écrire IF en majuscules.
+      explication: "Les mots de Python s'écrivent en minuscules : if, else, and, or, not."
+    - texte: Une case à cocher ne peut pas servir de condition.
+      explication: "Si : une case cochée vaut True, décochée False. `$Regle` est une condition parfaite."
+
+- question: Un dossier est complet si l'adhérent a réglé ET fourni son certificat. Quelle condition écrire ?
+  options:
+    - texte: "`$Regle and $Certificat is not None`"
+      correct: true
+      explication: "and exige que les deux conditions soient vraies."
+    - texte: "`$Regle or $Certificat is not None`"
+      explication: "or se contente d'une seule des deux : un adhérent qui a réglé sans certificat serait déclaré complet."
+    - texte: "`$Regle + $Certificat`"
+      explication: "Le + additionne des nombres ou assemble des textes ; il ne combine pas des conditions."
+
+- question: La date du certificat médical de Paul est vide. Que vaut `$Certificat` pour lui dans une formule ?
+  options:
+    - texte: None
+      correct: true
+      explication: "Une date jamais saisie vaut None en Python. On la teste avec `$Certificat is None`."
+    - texte: "0"
+      explication: Une date vide n'est pas un nombre ; c'est None.
+    - texte: La date du jour
+      explication: "Grist ne remplit jamais une date tout seul, sauf avec une formule d'initialisation (chapitre 3.4)."
+
+- question: "Comment tester si le sport d'un adhérent est le judo ?"
+  options:
+    - texte: "`$Sport.Nom == \"Judo\"`"
+      correct: true
+      explication: "Deux signes = pour comparer, et le texte entre guillemets."
+    - texte: "`$Sport.Nom = \"Judo\"`"
+      explication: "Un seul = ne compare pas : Grist affiche #SyntaxError."
+    - texte: "`$Sport.Nom == Judo`"
+      explication: "Sans guillemets, Python cherche un nom Judo qu'il ne connaît pas : #NameError."

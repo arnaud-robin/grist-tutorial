@@ -1,0 +1,57 @@
+titre: Les comptes de chaque sport
+type: a-vous
+duree: 15
+consigne: |
+  Le bureau veut suivre chaque sport d'un coup d'œil. Dans la table **Sports**, ajoutez trois colonnes :
+
+  1. **Nombre d'adhérents** : combien d'adhérents sont inscrits à ce sport ;
+  2. **Montant encaissé** : la somme des montants payés par ces adhérents (colonne Montant payé des adhérents) ;
+  3. **Places restantes** : le nombre de places du cours, moins le nombre d'adhérents.
+
+  Quand un adhérent s'inscrit ou paie, les trois colonnes doivent suivre toutes seules.
+criteres:
+  nb-adherents:
+    libelle: Une colonne de Sports compte les adhérents de chaque sport, avec une formule
+    echec:
+      defaut: Je ne trouve pas, dans la table Sports, de colonne qui donne le nombre d'adhérents de chaque sport (4 pour le judo).
+      partiel: "La colonne {colonne} donne le bon nombre pour {n} sport(s) sur {total}. Pour le {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons nombres, mais tapés à la main : au prochain inscrit, ils seront faux."
+  encaisse:
+    libelle: Une colonne de Sports additionne les montants payés par ses adhérents, avec une formule
+    echec:
+      defaut: Je ne trouve pas de colonne qui additionne les montants payés par les adhérents de chaque sport (420 € pour le judo).
+      partiel: "La colonne {colonne} donne le bon montant pour {n} sport(s) sur {total}. Pour le {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons montants, mais tapés à la main : au prochain paiement, ils seront faux."
+  places-restantes:
+    libelle: Une colonne de Sports donne les places restantes, avec une formule
+    echec:
+      defaut: Je ne trouve pas de colonne qui donne les places du cours moins le nombre d'adhérents (16 pour le judo).
+      partiel: "La colonne {colonne} donne le bon nombre pour {n} sport(s) sur {total}. Pour le {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons nombres, mais tapés à la main : au prochain inscrit, ils seront faux."
+  suit-inscriptions:
+    libelle: Quand un adhérent s'inscrit, change de sport ou paie, les comptes suivent
+    echec:
+      defaut: "J'ai inscrit Inès à la natation (45 € payés), fait payer 90 € à Hugo et passé Paul au judo : la colonne {colonne} affiche {valeur} pour le {ligne}."
+      absente: Il faut d'abord les trois colonnes justes.
+      mutation: La vérification n'a pas pu inscrire un adhérent. Vérifiez que les tables existent toujours.
+erreurs:
+  oubli-len: "Votre colonne affiche une liste d'adhérents (Adherents[[1,3,5,7]]) : lookupRecords trouve les lignes, mais ne les compte pas. Entourez-le de len(…)."
+  sans-filtre: "Votre colonne affiche le nombre total d'adhérents pour chaque sport : lookupRecords() sans condition prend toute la table. Ajoutez la condition Sport=$id."
+  filtre-nom: "Votre formule cherche Sport=$Nom : la colonne Sport des adhérents contient la ligne du sport, pas son nom. Comparez-la à l'identifiant de la ligne : Sport=$id."
+  valeurs-tapees: "Une de vos colonnes contient les bons nombres, mais tapés à la main. Écrivez une formule avec lookupRecords."
+indices:
+  - "Chaque sport doit retrouver ses adhérents : ce sont les lignes d'Adherents dont la colonne Sport pointe vers lui."
+  - "`Adherents.lookupRecords(Sport=$id)` donne les adhérents de ce sport. `len(…)` les compte, `SUM(….Paye)` additionne leurs paiements."
+  - |
+    Les trois formules :
+    1. `len(Adherents.lookupRecords(Sport=$id))`
+    2. `SUM(Adherents.lookupRecords(Sport=$id).Paye)`
+    3. `$Places - $Nb_adherents` (avec l'identifiant de votre première colonne)
+repere: ajout-colonne
+etapes:
+  ajout-colonne: Ajoutez trois colonnes dans la table Sports avec le + à droite des en-têtes.
+  nb-adherents: "Nombre d'adhérents : len(Adherents.lookupRecords(Sport=$id))."
+  encaisse: "Montant encaissé : SUM(Adherents.lookupRecords(Sport=$id).Paye)."
+  places-restantes: "Places restantes : $Places - $Nb_adherents."
+reussite: |
+  Chaque sport connaît ses adhérents, sans rien recopier : une inscription, un paiement, et les comptes sont à jour. C'est la force d'une base de données reliée.

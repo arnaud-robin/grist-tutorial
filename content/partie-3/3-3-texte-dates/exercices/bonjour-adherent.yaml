@@ -1,0 +1,35 @@
+titre: « Bonjour Marie MARTIN »
+type: a-vous
+duree: 6
+consigne: |
+  Le secrétariat prépare les courriels de rentrée. Dans la table **Adherents**, ajoutez une colonne **Message** qui affiche, pour chaque adhérent, « Bonjour » suivi de son prénom et de son nom **en majuscules** :
+
+  > Bonjour Marie MARTIN
+criteres:
+  bonjour:
+    libelle: "Une colonne affiche « Bonjour Prénom NOM » pour chaque adhérent, avec une formule"
+    echec:
+      defaut: Je ne trouve pas de colonne qui affiche « Bonjour », le prénom et le nom en majuscules.
+      partiel: "La colonne {colonne} est juste pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé « {valeur} »."
+      tapee: "La colonne {colonne} contient les bons messages, mais tapés à la main. Si un nom change, ils ne suivront pas."
+  suit-nom:
+    libelle: Si un adhérent change de nom, le message suit
+    echec:
+      defaut: "J'ai renommé Hugo Petit en Zoé Leroy : la colonne {colonne} affiche « {valeur} »."
+      absente: Il faut d'abord une colonne qui affiche le message de chaque adhérent.
+      mutation: La vérification n'a pas pu renommer Hugo. Vérifiez que les colonnes Nom et Prénom existent toujours.
+erreurs:
+  upper-sans-parentheses: "Votre formule écrit $Nom.upper sans parenthèses : Python montre la fonction au lieu de l'appeler. Écrivez $Nom.upper()."
+  majuscules: "Le message est presque juste, mais le nom n'est pas en majuscules. Ajoutez .upper() après $Nom."
+  espaces: "Les mots sont collés : le + assemble les textes tels quels, sans espace. Ajoutez les espaces entre guillemets : \"Bonjour \" + $Prenom + \" \" + …"
+  valeurs-tapees: "Votre colonne contient les bons messages, mais ce sont des valeurs tapées. Écrivez plutôt une formule qui assemble les textes."
+indices:
+  - Le message assemble trois morceaux de texte. Quel signe colle deux textes ensemble ?
+  - "Le + assemble les textes ; les espaces s'écrivent entre guillemets. `.upper()` met un texte en majuscules."
+  - "Formule : `\"Bonjour \" + $Prenom + \" \" + $Nom.upper()`."
+repere: ajout-colonne
+etapes:
+  ajout-colonne: Ajoutez une colonne Message avec le + à droite des en-têtes.
+  formule: "Formule : \"Bonjour \" + $Prenom + \" \" + $Nom.upper()."
+reussite: |
+  Vous savez assembler des textes. C'est la base des courriers types, des identifiants (« D-042 ») et des libellés clairs.

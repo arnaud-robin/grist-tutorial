@@ -1,0 +1,35 @@
+titre: L'âge de chaque adhérent
+type: a-vous
+duree: 8
+consigne: |
+  Pour l'assurance, le club doit connaître l'âge de chaque adhérent. Dans la table **Adherents**, ajoutez une colonne **Âge** qui donne l'âge en années entières, calculé à partir de la **date de naissance** et de la date du jour.
+
+  L'âge doit rester juste demain, et l'année prochaine, sans rien retaper. Nathan n'a pas encore donné sa date de naissance : sa cellule doit rester **vide**, sans erreur.
+criteres:
+  age:
+    libelle: Une colonne donne l'âge de chaque adhérent en années entières (vide si la date de naissance manque), avec une formule
+    echec:
+      defaut: Je ne trouve pas de colonne qui donne l'âge des adhérents en années entières.
+      partiel: "La colonne {colonne} donne le bon âge pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons âges, mais tapés à la main : à leur prochain anniversaire, ils seront faux."
+  suit-naissance:
+    libelle: Si une date de naissance change, l'âge suit
+    echec:
+      defaut: "J'ai reculé toutes les dates de naissance d'un an et donné celle de Nathan : la colonne {colonne} affiche {valeur} pour {ligne}."
+      absente: Il faut d'abord une colonne qui donne l'âge de chaque adhérent.
+      mutation: La vérification n'a pas pu modifier les dates de naissance. Vérifiez que la colonne existe toujours.
+erreurs:
+  today-sans-parentheses: "Votre formule écrit TODAY sans parenthèses. Une fonction s'appelle toujours avec ses parenthèses, même vides : TODAY()."
+  date-vide: "Votre âge est juste, sauf pour Nathan : sa date de naissance est vide (None), et le calcul échoue. Ajoutez une condition : … if $Naissance else None."
+  decimales: "Votre colonne donne un âge avec des décimales (34,27 ans). Pour des années entières, utilisez DATEDIF($Naissance, TODAY(), \"Y\")."
+  valeurs-tapees: "Votre colonne contient les bons âges, mais ce sont des valeurs tapées : ils seront faux au prochain anniversaire. Écrivez une formule avec TODAY()."
+indices:
+  - L'âge, c'est le nombre d'années entières entre la date de naissance et aujourd'hui. Une fonction donne la date du jour, une autre compte les années entre deux dates.
+  - "`TODAY()` donne la date du jour ; `DATEDIF(debut, fin, \"Y\")` compte les années entières. Pour Nathan, pensez au chapitre précédent : `… if $Naissance else None`."
+  - "Formule : `DATEDIF($Naissance, TODAY(), \"Y\") if $Naissance else None`."
+repere: ajout-colonne
+etapes:
+  ajout-colonne: Ajoutez une colonne Âge avec le + à droite des en-têtes.
+  formule: "Formule : DATEDIF($Naissance, TODAY(), \"Y\") if $Naissance else None. L'âge se recalcule chaque jour."
+reussite: |
+  L'âge est recalculé chaque jour : il ne sera jamais périmé. Et la cellule de Nathan reste vide, sans erreur, jusqu'à ce qu'il donne sa date.

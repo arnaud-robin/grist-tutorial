@@ -1,0 +1,73 @@
+titre: Cinq formules courtes
+type: a-vous
+duree: 15
+consigne: |
+  Voici les résultats attendus. À vous d'écrire les formules, chacune dans une nouvelle colonne de la table **Adherents** (le nom des colonnes est libre).
+
+  1. **Statut** : « Payé » si la case Réglé est cochée, sinon « À payer ».
+  2. **Tarif réduit** : la moitié du tarif pour les étudiants, le tarif normal pour les autres.
+  3. **Certificat fourni** : « Manquant » si la date du certificat médical est vide, sinon « Fourni ».
+  4. **Dossier complet** : True si l'adhérent a réglé **et** fourni son certificat, sinon False.
+  5. **À relancer** : True si l'adhérent n'a **pas** réglé **ou** n'a pas fourni son certificat, sinon False.
+criteres:
+  statut:
+    libelle: "1. Une colonne affiche « Payé » ou « À payer » selon la case Réglé"
+    echec:
+      defaut: Je ne trouve pas de colonne qui affiche « Payé » pour ceux qui ont réglé et « À payer » pour les autres.
+      partiel: "La colonne {colonne} est juste pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons textes, mais tapés à la main. Écrivez une formule."
+  tarif-reduit:
+    libelle: 2. Une colonne donne le tarif réduit de moitié pour les étudiants
+    echec:
+      defaut: Je ne trouve pas de colonne qui donne la moitié du tarif pour les étudiants et le tarif normal pour les autres.
+      partiel: "La colonne {colonne} est juste pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons montants, mais tapés à la main. Écrivez une formule."
+  certificat:
+    libelle: "3. Une colonne affiche « Manquant » quand la date du certificat est vide"
+    echec:
+      defaut: Je ne trouve pas de colonne qui affiche « Manquant » quand le certificat médical est vide, et « Fourni » sinon.
+      partiel: "La colonne {colonne} est juste pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons textes, mais tapés à la main. Écrivez une formule."
+  complet:
+    libelle: 4. Une colonne vaut True quand le dossier est complet (réglé et certificat fourni)
+    echec:
+      defaut: Je ne trouve pas de colonne qui vaut True seulement pour ceux qui ont réglé et fourni leur certificat.
+      partiel: "La colonne {colonne} est juste pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé {valeur}. Le résultat doit être True ou False : si vous voyez une date, ajoutez « is not None » après $Certificat."
+      tapee: "La colonne {colonne} contient les bonnes valeurs, mais tapées à la main. Écrivez une formule."
+  relance:
+    libelle: 5. Une colonne vaut True pour les adhérents à relancer (pas réglé ou pas de certificat)
+    echec:
+      defaut: Je ne trouve pas de colonne qui vaut True pour ceux qui n'ont pas réglé ou n'ont pas fourni leur certificat.
+      partiel: "La colonne {colonne} est juste pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bonnes valeurs, mais tapées à la main. Écrivez une formule."
+  suit-cases:
+    libelle: Quand on change les cases et les certificats, les cinq colonnes suivent
+    echec:
+      defaut: "J'ai inversé les cases Réglé et Étudiant et échangé les certificats : la colonne {colonne} affiche {valeur} pour {ligne}, ce n'est plus juste."
+      absente: Il faut d'abord les cinq colonnes justes.
+      mutation: La vérification n'a pas pu modifier les cases. Vérifiez que les colonnes Réglé, Étudiant et Certificat médical existent toujours.
+erreurs:
+  un-seul-egal: "Votre formule affiche #SyntaxError : un seul = sert à donner une valeur, pas à comparer. Pour tester une cellule vide, écrivez $Certificat is None (ou == pour comparer deux valeurs)."
+  syntaxe: "Une formule affiche #SyntaxError : Python ne comprend pas son écriture. Vérifiez les guillemets autour des textes (\"Payé\"), et que chaque if a son else."
+  statut-inverse: "Votre colonne Statut est à l'envers : la valeur écrite avant if est celle donnée quand la condition est vraie. Écrivez \"Payé\" if $Regle else \"À payer\"."
+  ou-au-lieu-de-et: "Votre colonne Dossier complet vaut True dès qu'une seule des deux conditions est remplie : c'est or. Pour exiger les deux, utilisez and."
+indices:
+  - "Chaque formule a la même forme : `valeur_si_vrai if condition else valeur_si_faux`. Pour les colonnes 4 et 5, la condition seule suffit : elle vaut déjà True ou False."
+  - "Une case cochée vaut True : `$Regle` est une condition. Une date vide vaut None : `$Certificat is None`. Pour combiner : `and`, `or`, `not`."
+  - |
+    Les cinq formules :
+    1. `"Payé" if $Regle else "À payer"`
+    2. `$Tarif / 2 if $Etudiant else $Tarif`
+    3. `"Manquant" if $Certificat is None else "Fourni"`
+    4. `$Regle and $Certificat is not None`
+    5. `not $Regle or $Certificat is None`
+repere: ajout-colonne
+etapes:
+  ajout-colonne: Chaque formule va dans une nouvelle colonne, ajoutée avec le + à droite des en-têtes.
+  statut: "Statut : \"Payé\" if $Regle else \"À payer\"."
+  tarif-reduit: "Tarif réduit : $Tarif / 2 if $Etudiant else $Tarif."
+  certificat: "Certificat fourni : \"Manquant\" if $Certificat is None else \"Fourni\"."
+  complet: "Dossier complet : $Regle and $Certificat is not None (les deux conditions)."
+  relance: "À relancer : not $Regle or $Certificat is None (l'une ou l'autre suffit)."
+reussite: |
+  Cinq décisions, cinq formules d'une ligne. Avec if, else, and, or, not et None, vous savez exprimer presque toutes les règles de gestion d'un service.

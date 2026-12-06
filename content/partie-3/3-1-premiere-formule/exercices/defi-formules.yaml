@@ -1,0 +1,10 @@
+titre: Le défi des premières formules
+type: chrono
+duree: 8
+consigne: "Quatre missions sur un inventaire de fournitures : écrire une formule dans une colonne vide, au clavier. Tapez `=` pour ouvrir l'éditeur de formule, puis `Entrée` pour valider."
+indices:
+  - Chaque mission indique la formule à écrire si vous hésitez quelques secondes.
+  - "Une formule commence par = et désigne les colonnes avec un $ : $Prix, $Quantite."
+  - "Vous pouvez passer une mission : elle sera comptée comme passée."
+niveaux: [formulas]
+reussite: Quatre formules en quelques secondes. Rejouez le défi pour battre votre temps.

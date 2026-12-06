@@ -1,0 +1,41 @@
+titre: Calculer le tarif de chaque sport
+type: pas-a-pas
+duree: 8
+consigne: |
+  Le bureau du Relais Sportif fixe le prix d'une séance et le nombre de séances dans l'année. Le **tarif annuel** d'un sport, c'est l'un multiplié par l'autre. Faites-le calculer par Grist, dans la table **Sports**.
+
+  1. Dans la page **Sports**, cliquez sur le **+** à droite des en-têtes de colonnes, puis sur **Ajouter une colonne**.
+  2. Tapez le nom **Tarif**, puis `Entrée`.
+  3. Cliquez sur la première cellule de la colonne Tarif et tapez `=` : l'éditeur de formule s'ouvre.
+  4. Tapez `$Prix_seance * $Seances`, puis `Entrée`.
+criteres:
+  tarif:
+    libelle: Une colonne de Sports calcule le tarif (prix d'une séance × séances par an) avec une formule
+    echec:
+      defaut: Je ne trouve pas, dans la table Sports, de colonne qui donne le prix d'une séance multiplié par le nombre de séances.
+      partiel: "La colonne {colonne} donne le bon tarif pour {n} sport(s) sur {total}. Pour le {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons tarifs, mais tapés à la main. Si un prix change, elle ne suivra pas : écrivez une formule qui commence par =."
+  suit-prix:
+    libelle: Si le prix d'une séance change, le tarif suit
+    echec:
+      defaut: "J'ai passé la séance de judo à 4,50 € et le yoga à 28 séances : la colonne {colonne} affiche {valeur} pour le {ligne}."
+      absente: Il faut d'abord une colonne qui calcule le tarif de chaque sport.
+      mutation: La vérification n'a pas pu modifier la table Sports. Vérifiez qu'elle existe toujours.
+erreurs:
+  sans-egal: "Une cellule contient le texte « $Prix_seance * $Seances » : sans le signe = au début, Grist l'a pris pour du texte. Effacez-la, tapez d'abord =, puis la formule."
+  sans-dollar: "Votre formule affiche #NameError : Grist ne connaît pas le nom que vous avez écrit. Devant chaque nom de colonne, il faut un $ : $Prix_seance * $Seances."
+  addition: "Votre formule additionne le prix et le nombre de séances (4 + 30 = 34). Pour multiplier, utilisez l'étoile * : $Prix_seance * $Seances."
+  valeurs-tapees: "Votre colonne contient les bons tarifs, mais ce sont des valeurs tapées. Effacez-les et écrivez une formule : = puis $Prix_seance * $Seances."
+indices:
+  - Le tarif, c'est le prix d'une séance multiplié par le nombre de séances. Une formule le calcule pour toutes les lignes à la fois.
+  - "Ajoutez une colonne avec le **+** à droite des en-têtes, puis tapez `=` dans une de ses cellules : l'éditeur de formule s'ouvre."
+  - "**+** › **Ajouter une colonne**, nommez-la Tarif. Dans une cellule, tapez `=` puis `$Prix_seance * $Seances` et validez avec `Entrée`. Toute la colonne se remplit."
+repere: ajout-colonne
+etapes:
+  ajout-colonne: Cliquez sur le + à droite des en-têtes de colonnes, puis Ajouter une colonne, et nommez-la Tarif.
+  formule: "Dans une cellule, tapez = puis $Prix_seance * $Seances, et Entrée : la formule remplit toute la colonne."
+reussite: |
+  Une seule formule a rempli toute la colonne. Changez le prix d'une séance : le tarif se recalcule tout seul. Plus de calculette, plus d'oubli.
+liens:
+  - titre: Écrire une formule
+    href: "#/chapitre/3-1-premiere-formule#ecrire-une-formule"

@@ -1,0 +1,49 @@
+- question: Par quoi commence une formule dans Grist ?
+  options:
+    - texte: Par le signe =
+      correct: true
+      explication: "Le signe = ouvre l'éditeur de formule. Sans lui, Grist enregistre ce que vous tapez comme du texte."
+    - texte: Par le signe $
+      explication: "Le $ désigne une colonne à l'intérieur de la formule (`$Tarif`), mais la formule elle-même commence par =."
+    - texte: Par le nom de la colonne
+      explication: "Le nom de la colonne vient dans la formule, précédé d'un $. Il faut d'abord taper = pour ouvrir l'éditeur."
+
+- question: "Vous écrivez `$Prix_seance * $Seances` dans la première cellule de la colonne Tarif. Que se passe-t-il pour les autres lignes ?"
+  options:
+    - texte: Toute la colonne est calculée, chaque ligne avec ses propres valeurs.
+      correct: true
+      explication: Une formule appartient à la colonne entière. Chaque ligne l'applique à son prix et à son nombre de séances.
+    - texte: Seule la première ligne est calculée ; il faut recopier la formule vers le bas.
+      explication: "C'est le fonctionnement d'un tableur, pas de Grist : ici, rien à recopier, aucune ligne ne peut être oubliée."
+    - texte: Toutes les lignes affichent 120, le résultat de la première ligne.
+      explication: Non, `$Prix_seance` désigne le prix de la ligne en cours. Le tennis affiche 150, la natation 90.
+
+- question: La séance de judo passe de 4 € à 4,50 €. Que faut-il faire pour mettre à jour le tarif du judo ?
+  options:
+    - texte: Modifier le prix de la séance ; le tarif se recalcule tout seul.
+      correct: true
+      explication: La formule dépend du prix. Dès qu'il change, Grist refait le calcul.
+    - texte: Taper le nouveau tarif, 135, dans la colonne Tarif.
+      explication: "On ne tape pas dans une colonne de formule : c'est la formule qui donne la valeur. On modifie la donnée dont elle dépend."
+    - texte: Réécrire la formule.
+      explication: La formule reste la même pour tous les sports. Seul le prix a changé.
+
+- question: "La colonne affiche #NameError avec la formule `Prix_seance * Seances`. Pourquoi ?"
+  options:
+    - texte: Il manque le $ devant les noms de colonnes.
+      correct: true
+      explication: "Sans $, Grist cherche un nom qu'il ne connaît pas, d'où l'erreur « nom inconnu ». La bonne formule : `$Prix_seance * $Seances`."
+    - texte: La multiplication s'écrit x et non *.
+      explication: "En Python, la multiplication s'écrit bien avec l'étoile `*`."
+    - texte: Les colonnes sont vides.
+      explication: Une colonne vide donnerait un résultat vide ou 0, pas une erreur de nom.
+
+- question: Comment écrire « quatre euros cinquante » dans une formule ?
+  options:
+    - texte: "`4.5`"
+      correct: true
+      explication: "Dans une formule, les décimales s'écrivent avec un point, comme en anglais."
+    - texte: "`4,5`"
+      explication: "La virgule a un autre sens en Python : elle sépare des valeurs. Écrivez `4.5`."
+    - texte: "`4 € 50`"
+      explication: "Une formule ne contient que des nombres, sans symbole monétaire. Le format d'affichage (€) se règle à part."

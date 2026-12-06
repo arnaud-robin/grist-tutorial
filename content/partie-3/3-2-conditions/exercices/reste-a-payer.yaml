@@ -1,0 +1,37 @@
+titre: Le reste à payer
+type: a-vous
+duree: 8
+consigne: |
+  Le trésorier veut savoir ce que chaque adhérent doit encore. Dans la table **Adherents**, ajoutez une colonne **Reste à payer** :
+
+  - si la case **Réglé** est cochée, l'adhérent ne doit plus rien : **0** ;
+  - sinon, il doit son **tarif**.
+
+  Quand le trésorier coche une case, le reste à payer doit passer à 0 tout seul.
+criteres:
+  reste:
+    libelle: Une colonne des adhérents donne le reste à payer (0 si réglé, sinon le tarif) avec une formule
+    echec:
+      defaut: Je ne trouve pas, dans la table des adhérents, de colonne qui donne 0 pour ceux qui ont réglé et leur tarif pour les autres.
+      partiel: "La colonne {colonne} donne le bon reste à payer pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé {valeur}."
+      tapee: "La colonne {colonne} contient les bons montants, mais tapés à la main : quand le trésorier cochera une case, ils ne bougeront pas."
+  suit-reglement:
+    libelle: Quand on coche ou décoche « Réglé », le reste à payer suit
+    echec:
+      defaut: "J'ai inversé toutes les cases Réglé : la colonne {colonne} affiche {valeur} pour {ligne}, ce n'est plus le bon reste à payer."
+      absente: Il faut d'abord une colonne qui donne le reste à payer de chaque adhérent.
+      mutation: La vérification n'a pas pu cocher les cases Réglé. Vérifiez que la colonne existe toujours.
+erreurs:
+  sans-else: "Votre formule affiche #SyntaxError : en Python, un if écrit sur une ligne a toujours son else. Écrivez : 0 if $Regle else $Tarif."
+  inverse: "Votre condition est à l'envers : ceux qui ont réglé doivent encore leur tarif, les autres 0. La valeur avant if est celle donnée quand la case est cochée."
+  valeurs-tapees: "Votre colonne contient les bons montants, mais ce sont des valeurs tapées. Effacez-les et écrivez une formule avec if et else."
+indices:
+  - Le résultat dépend d'une case à cocher. Quelle construction donne une valeur si une condition est vraie, et une autre sinon ?
+  - "La forme est : `valeur_si_vrai if condition else valeur_si_faux`. La condition, c'est simplement `$Regle`."
+  - "Ajoutez une colonne Reste à payer, tapez `=` dans une cellule, puis `0 if $Regle else $Tarif` et `Entrée`."
+repere: ajout-colonne
+etapes:
+  ajout-colonne: Ajoutez une colonne avec le + à droite des en-têtes, et nommez-la Reste à payer.
+  formule: "Dans une cellule, tapez = puis 0 if $Regle else $Tarif : 0 si la case est cochée, sinon le tarif."
+reussite: |
+  Le trésorier n'a plus qu'à cocher les cases : le reste à payer se met à jour tout seul. Une condition, c'est une décision écrite une fois pour toutes.

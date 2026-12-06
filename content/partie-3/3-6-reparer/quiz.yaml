@@ -1,0 +1,49 @@
+- question: Une colonne affiche #NameError avec le message « name 'Prenom' is not defined ». Que faut-il corriger ?
+  options:
+    - texte: Ajouter un $ devant Prenom.
+      correct: true
+      explication: "Sans $, Python cherche un nom Prenom qui n'existe pas. `$Prenom` désigne la colonne de la ligne."
+    - texte: Créer une colonne Prenom.
+      explication: "La colonne existe déjà : c'est la façon de la désigner dans la formule qui est fausse."
+    - texte: Mettre Prenom entre guillemets.
+      explication: "\"Prenom\" serait le mot Prenom lui-même, pas le prénom de l'adhérent."
+
+- question: "Que signifie « Table 'Sports' has no column 'Tarifs' » ?"
+  options:
+    - texte: "La formule demande une colonne Tarifs qui n'existe pas dans Sports."
+      correct: true
+      explication: "C'est une #AttributeError : vérifiez l'orthographe exacte, ici Tarif sans s."
+    - texte: La table Sports est vide.
+      explication: "Une table vide ne provoque pas d'erreur ; le message parle d'une colonne introuvable."
+    - texte: La référence Sport est mal réglée.
+      explication: "La référence fonctionne : Grist a bien trouvé la table Sports, c'est la colonne qui manque."
+
+- question: "La formule `\"Places : \" + $Places` affiche #TypeError. Pourquoi ?"
+  options:
+    - texte: On colle un nombre à un texte.
+      correct: true
+      explication: "Transformez le nombre en texte : `\"Places : \" + str($Places)`."
+    - texte: Le texte contient un deux-points.
+      explication: "Entre guillemets, tous les caractères sont permis."
+    - texte: Il manque le else.
+      explication: "Il n'y a pas de if ici. L'oubli du else donnerait #SyntaxError."
+
+- question: Comment lire le message complet d'une erreur ?
+  options:
+    - texte: Cliquer sur la cellule et appuyer sur Entrée.
+      correct: true
+      explication: "L'éditeur de formule s'ouvre, avec le message sous la formule. Échap le referme sans rien changer."
+    - texte: Ouvrir l'historique du document.
+      explication: "L'historique liste les actions, pas les messages d'erreur des formules."
+    - texte: Convertir la colonne en données.
+      explication: "Vous perdriez la formule ; l'erreur deviendrait une valeur figée."
+
+- question: Une colonne n'est en erreur que sur une ligne, celle de Nathan. Quelle est la piste la plus probable ?
+  options:
+    - texte: Une cellule vide ou inattendue sur sa ligne, par exemple sa date de naissance.
+      correct: true
+      explication: "La formule est la même pour toutes les lignes : si une seule échoue, c'est une de ses valeurs qui pose problème. Testez la cellule vide avec if."
+    - texte: Une faute de frappe dans la formule.
+      explication: "Une faute dans la formule toucherait toutes les lignes, pas une seule."
+    - texte: Nathan a été supprimé.
+      explication: "Une ligne supprimée n'apparaît plus du tout."

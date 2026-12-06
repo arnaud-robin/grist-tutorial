@@ -32,6 +32,10 @@
 | Mettre en majuscules | `$Nom.upper()` |
 | La date du jour | `TODAY()` |
 | Ajouter des mois à une date | `DATEADD($Debut, months=12)` |
+| Une date vide ? | `"Manquant" if $Certificat is None else "Fourni"` |
+| Un âge, en années entières | `DATEDIF($Naissance, TODAY(), "Y")` |
+| Le nombre de jours entre deux dates | `($Fin - $Debut).days` |
+| Remplir à la création de la ligne | Formule d'initialisation (colonne de données) : `TODAY()`, `"Nouveau"` |
 | Une colonne d'une table liée | `$Sport.Tarif` |
 | Les lignes qui pointent vers celle-ci | `Adherents.lookupRecords(Sport=$id)` |
 | Les compter | `len(Adherents.lookupRecords(Sport=$id))` |

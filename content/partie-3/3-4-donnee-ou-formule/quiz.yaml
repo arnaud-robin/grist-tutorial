@@ -1,0 +1,49 @@
+- question: Quelle colonne doit être une colonne de formule ?
+  options:
+    - texte: Le reste à payer d'un adhérent
+      correct: true
+      explication: "Il se déduit du tarif et de la case Réglé : une formule le tient à jour."
+    - texte: Le numéro de téléphone d'un adhérent
+      explication: "Il vient de l'adhérent, rien ne permet de le calculer : c'est une donnée."
+    - texte: La décision du bureau d'accepter un adhérent
+      explication: "Une décision humaine se saisit : c'est une donnée."
+
+- question: "Vous écrivez TODAY() comme formule de la colonne Date d'inscription. Que se passe-t-il ?"
+  options:
+    - texte: Toutes les dates d'inscription deviennent celle d'aujourd'hui, et changeront demain.
+      correct: true
+      explication: "Une formule de colonne est recalculée pour toutes les lignes, chaque jour. Il faut une formule d'initialisation."
+    - texte: Seuls les nouveaux adhérents reçoivent la date du jour.
+      explication: "C'est le rôle d'une formule d'initialisation, posée sur une colonne de données."
+    - texte: Grist refuse la formule.
+      explication: "La formule est valide ; c'est son effet qui ne convient pas."
+
+- question: Comment donner le statut « Nouveau » à chaque adhérent créé, tout en le laissant modifiable ?
+  options:
+    - texte: "Une formule d'initialisation \"Nouveau\" sur la colonne de données Statut"
+      correct: true
+      explication: "La valeur est donnée à la création ; la colonne reste une colonne de données, donc modifiable."
+    - texte: "Une formule de colonne \"Nouveau\""
+      explication: "Tout le monde serait « Nouveau », et personne ne pourrait changer un statut."
+    - texte: Taper « Nouveau » à chaque inscription
+      explication: "C'est ce qu'on veut éviter : un oubli est vite arrivé."
+
+- question: "La date d'inscription de Marie change dès qu'on modifie son e-mail. Quel réglage est en cause ?"
+  options:
+    - texte: « Réappliquer en cas de modification de la ligne » est coché.
+      correct: true
+      explication: "La formule repart à chaque modification de la ligne. Pour une date de création, gardez « nouvelles lignes uniquement »."
+    - texte: La colonne est de type Date.
+      explication: "Le type Date est le bon ; c'est le moment où la formule s'applique qui pose problème."
+    - texte: La formule TODAY() est mal écrite.
+      explication: "TODAY() donne bien la date du jour ; c'est le réglage d'application qui la relance."
+
+- question: À quoi sert « Convertir la colonne en données » ?
+  options:
+    - texte: À figer les résultats d'une formule, qui ne seront plus recalculés.
+      correct: true
+      explication: "Utile pour garder une trace (le tarif payé cette année). Les valeurs ne suivront plus les données."
+    - texte: À rendre une formule plus rapide.
+      explication: "Ce n'est pas une optimisation : la colonne perd sa formule."
+    - texte: À ajouter une formule d'initialisation.
+      explication: "Pour cela, on utilise « Définir une formule d'initialisation » sur une colonne de données."

@@ -1,0 +1,46 @@
+titre: Le statut « Nouveau » par défaut
+type: a-vous
+duree: 6
+consigne: |
+  La colonne **Statut** des adhérents vaut « Actif » ou « Ancien ». Le bureau voudrait que chaque adhérent créé arrive avec le statut **« Nouveau »**, que le secrétariat pourra ensuite changer à la main.
+
+  Les statuts déjà saisis ne doivent pas changer.
+criteres:
+  init:
+    libelle: La colonne Statut donne « Nouveau » aux nouvelles lignes (formule d'initialisation)
+    echec:
+      defaut: "La colonne {colonne} n'a pas de formule d'initialisation qui donne le texte \"Nouveau\"."
+      formule: "La colonne {colonne} est devenue une colonne formule : plus personne ne pourra changer un statut à la main."
+      absente: Je ne trouve plus la colonne Statut.
+  anciens-gardes:
+    libelle: Les statuts déjà saisis n'ont pas changé
+    echec:
+      defaut: "{n} statut(s) ont changé, par exemple celui de {ligne} ({valeur}). Annulez avec Ctrl + Z."
+      absente: Je ne trouve plus la colonne Statut.
+  nouvelle-ligne:
+    libelle: Un nouvel adhérent arrive avec le statut « Nouveau »
+    echec:
+      defaut: "J'ai ajouté une adhérente, Zoé Leroy : son statut est {valeur}, au lieu de « Nouveau »."
+      absente: Je ne trouve plus la colonne Statut.
+      mutation: La vérification n'a pas pu ajouter un adhérent.
+  reste-modifiable:
+    libelle: Modifier un adhérent ne remet pas son statut à « Nouveau »
+    echec:
+      defaut: "J'ai changé l'e-mail de Marie : son statut est devenu {valeur}. Décochez « Réappliquer en cas de modification de la ligne »."
+      absente: Je ne trouve plus la colonne Statut.
+      mutation: La vérification n'a pas pu modifier l'e-mail de Marie.
+erreurs:
+  statut-formule: "La colonne Statut est devenue une colonne formule : tout le monde est « Nouveau », et on ne peut plus rien changer. Annulez (Ctrl + Z), puis utilisez une formule d'initialisation."
+  guillemets: "Votre formule d'initialisation est Nouveau, sans guillemets : Python cherche un nom inconnu. Un texte s'écrit entre guillemets : \"Nouveau\"."
+  reappliquer: "« Réappliquer en cas de modification de la ligne » est coché : le statut redeviendrait « Nouveau » à chaque modification de l'adhérent. Décochez-le."
+indices:
+  - C'est le même geste que pour la date d'inscription, avec une valeur fixe au lieu de la date du jour.
+  - "Panneau de création › onglet **Colonne** de la colonne Statut › **Définir une formule d'initialisation**. La formule est un simple texte, entre guillemets."
+  - "Formule d'initialisation de la colonne Statut : `\"Nouveau\"`, appliquée sur les nouvelles lignes uniquement."
+repere: ouvrir-panneau-creation
+etapes:
+  choisir-colonne: Cliquez sur une cellule de la colonne Statut.
+  ouvrir-panneau: Ouvrez le panneau de création, onglet Colonne.
+  formule-init: "Définir une formule d'initialisation : \"Nouveau\", sur les nouvelles lignes uniquement."
+reussite: |
+  Une valeur par défaut, c'est une formule d'initialisation qui donne une valeur fixe. Le secrétariat garde la main : il peut toujours passer un adhérent en « Actif ».

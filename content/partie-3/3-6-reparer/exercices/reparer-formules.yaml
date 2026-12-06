@@ -1,0 +1,59 @@
+titre: Trois formules cassées
+type: debogage
+duree: 15
+consigne: |
+  Un bénévole a préparé trois colonnes dans la table **Adherents**, mais elles affichent toutes une erreur. Réparez-les :
+
+  1. **Fiche** devrait afficher « Marie : Judo, 120 € » ;
+  2. **Horaire du cours** devrait afficher l'horaire du sport de l'adhérent ;
+  3. **Nom complet** devrait afficher « Marie MARTIN ».
+
+  Pour chacune, cliquez sur une cellule et appuyez sur `Entrée` : le message d'erreur s'affiche sous la formule. Lisez-le, il dit presque toujours ce qui ne va pas.
+criteres:
+  fiche:
+    libelle: "La Fiche affiche le prénom, le sport et le tarif, sans erreur"
+    echec:
+      defaut: "Je ne trouve pas de colonne qui affiche le prénom, le sport et le tarif de chaque adhérent (« Marie : Judo, 120 € »)."
+      erreur: "La colonne {colonne} affiche encore #TypeError : « can only concatenate str (not \"int\") to str ». Python ne sait pas coller un nombre (le tarif) à un texte. Transformez le nombre en texte avec str($Sport.Tarif)."
+      partiel: "La colonne {colonne} est juste pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé « {valeur} »."
+      tapee: "La colonne {colonne} contient les bonnes fiches, mais tapées à la main. Réparez plutôt la formule."
+  horaire:
+    libelle: L'Horaire du cours affiche l'horaire du sport, sans erreur
+    echec:
+      defaut: Je ne trouve pas de colonne qui affiche l'horaire du sport de chaque adhérent.
+      erreur: "La colonne {colonne} affiche encore #AttributeError : « Table 'Sports' has no column 'Horaires' ». La table Sports n'a pas de colonne de ce nom : vérifiez l'orthographe exacte de la colonne, Horaire."
+      partiel: "La colonne {colonne} est juste pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé « {valeur} »."
+      tapee: "La colonne {colonne} contient les bons horaires, mais tapés à la main. Réparez plutôt la formule."
+  nom-complet:
+    libelle: Le Nom complet affiche le prénom et le nom, sans erreur
+    echec:
+      defaut: Je ne trouve pas de colonne qui affiche le prénom puis le nom de chaque adhérent.
+      erreur: "La colonne {colonne} affiche encore #NameError : « name 'Nom' is not defined ». Python ne connaît pas le nom Nom tout seul : pour une colonne de la ligne, il faut un $ devant."
+      partiel: "La colonne {colonne} est juste pour {n} adhérent(s) sur {total}. Pour {ligne}, j'ai trouvé « {valeur} »."
+      tapee: "La colonne {colonne} contient les bons noms, mais tapés à la main. Réparez plutôt la formule."
+  suit-donnees:
+    libelle: Les trois colonnes suivent les données (horaire, tarif, noms)
+    echec:
+      defaut: "J'ai déplacé le judo au jeudi 18h à 4,50 € la séance, renommé Léa en Léna et Marie Martin en Martin-Durand : la colonne {colonne} affiche « {valeur} » pour {ligne}."
+      absente: Il faut d'abord réparer les trois colonnes.
+      mutation: La vérification n'a pas pu modifier les données. Vérifiez que les tables existent toujours.
+erreurs:
+  syntaxe: "Une formule affiche maintenant #SyntaxError : Python ne comprend pas son écriture. Comptez les parenthèses (chaque ( a sa ) ) et les guillemets."
+  guillemets-autour: "Votre fiche affiche le texte « $Sport.Tarif » au lieu du tarif : entre guillemets, tout est du texte, même un $. Écrivez str($Sport.Tarif), sans guillemets."
+  en-dur: "Une colonne contient les bonnes valeurs, mais elle a été transformée en données : elle ne suivra plus. Annulez (Ctrl + Z) et réparez la formule."
+indices:
+  - "Ouvrez chaque cellule en erreur avec Entrée : la première ligne du message nomme l'erreur et sa cause."
+  - "#TypeError : on mélange un texte et un nombre, utilisez str(). #AttributeError : une colonne mal orthographiée après le point. #NameError : un nom inconnu, souvent un $ oublié."
+  - |
+    Les trois formules réparées :
+    1. `$Prenom + " : " + $Sport.Nom + ", " + str($Sport.Tarif) + " €"`
+    2. `$Sport.Horaire`
+    3. `$Prenom + " " + $Nom.upper()`
+repere: colonne:Fiche
+etapes:
+  lire-erreur: "Cliquez sur une cellule en erreur et appuyez sur Entrée : le message s'affiche sous la formule."
+  type-error: "Fiche (#TypeError) : le tarif est un nombre, transformez-le en texte avec str($Sport.Tarif)."
+  attribute-error: "Horaire du cours (#AttributeError) : la colonne s'appelle Horaire, sans s : $Sport.Horaire."
+  name-error: "Nom complet (#NameError) : il manque le $ devant Nom : $Nom.upper()."
+reussite: |
+  Trois erreurs, trois messages, trois corrections. Retenez le réflexe : Entrée sur la cellule, et lisez la première ligne du message.

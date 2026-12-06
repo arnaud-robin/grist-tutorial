@@ -1,0 +1,49 @@
+- question: "Dans la table Adherents, que donne `$Sport.Horaire` ?"
+  options:
+    - texte: L'horaire du sport de l'adhérent
+      correct: true
+      explication: "`$Sport` est la ligne du sport, `.Horaire` sa colonne Horaire."
+    - texte: Tous les horaires de la table Sports
+      explication: "La référence ne pointe que vers une ligne : celle du sport de l'adhérent."
+    - texte: Une erreur, car Horaire n'est pas dans Adherents
+      explication: "C'est tout l'intérêt du point : il va lire la colonne dans la table liée."
+
+- question: Dans la table Sports, quelle formule donne la liste des adhérents de chaque sport ?
+  options:
+    - texte: "`Adherents.lookupRecords(Sport=$id)`"
+      correct: true
+      explication: "On cherche les adhérents dont la colonne Sport pointe vers la ligne en cours, identifiée par $id."
+    - texte: "`$Adherents`"
+      explication: "Il n'y a pas de colonne Adherents dans Sports : c'est l'adhérent qui pointe vers son sport, pas l'inverse."
+    - texte: "`Adherents.lookupRecords(Sport=$Nom)`"
+      explication: "La colonne Sport contient la ligne du sport (son identifiant), pas son nom : aucune ligne ne serait trouvée."
+
+- question: "Que donne `len(Adherents.lookupRecords(Sport=$id))` pour le judo ?"
+  options:
+    - texte: "4, le nombre de judokas"
+      correct: true
+      explication: "lookupRecords trouve les quatre judokas, len les compte."
+    - texte: "La liste des quatre judokas"
+      explication: "Sans len, on obtiendrait la liste. len la transforme en nombre."
+    - texte: "8, le nombre total d'adhérents"
+      explication: "Ce serait le cas sans la condition Sport=$id."
+
+- question: Comment additionner les montants payés par les adhérents d'un sport ?
+  options:
+    - texte: "`SUM(Adherents.lookupRecords(Sport=$id).Paye)`"
+      correct: true
+      explication: "`.Paye` donne la liste des montants payés, SUM les additionne."
+    - texte: "`len(Adherents.lookupRecords(Sport=$id).Paye)`"
+      explication: "len compterait les montants, sans les additionner."
+    - texte: "`SUM($Paye)`"
+      explication: "Il n'y a pas de colonne Paye dans Sports : il faut d'abord retrouver les adhérents."
+
+- question: "À quoi correspond `$id` dans une formule ?"
+  options:
+    - texte: Au numéro unique de la ligne en cours, géré par Grist
+      correct: true
+      explication: "Chaque ligne a un identifiant. Une colonne Référence contient justement l'identifiant de la ligne pointée."
+    - texte: Au numéro affiché à gauche de la ligne
+      explication: "Ce numéro d'affichage change quand on trie ; l'identifiant, lui, ne change jamais."
+    - texte: À la première colonne de la table
+      explication: "La première colonne est une donnée comme les autres ; $id est l'identifiant interne."

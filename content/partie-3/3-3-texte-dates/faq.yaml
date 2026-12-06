@@ -1,0 +1,6 @@
+- question: Ma formule donne une date, mais elle s'affiche comme un grand nombre. Pourquoi ?
+  reponse: "La colonne n'a pas le type **Date**. Ouvrez le panneau de création, onglet **Colonne**, et choisissez **Date** dans *Type de colonne* : la date s'affiche, au format de votre choix."
+- question: TODAY() donne-t-il la date de mon ordinateur ?
+  reponse: "TODAY() donne la date du jour selon le fuseau horaire du document, réglé dans les paramètres du document. Pour l'heure en plus de la date, utilisez NOW()."
+- question: Comment afficher une date en toutes lettres dans un texte ?
+  reponse: "Avec `.strftime()` : `\"Inscrit le \" + $Inscription.strftime(\"%d/%m/%Y\")` donne « Inscrit le 02/09/2026 »."

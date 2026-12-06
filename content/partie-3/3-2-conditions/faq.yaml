@@ -1,0 +1,4 @@
+- question: Grist affiche true et false en minuscules, mais j'écris True et False. Est-ce grave ?
+  reponse: "Non. Dans une formule, Python écrit True et False avec une majuscule ; l'affichage de la cellule les montre en minuscules. Pour voir une case à cocher, choisissez le type de colonne **Booléen**."
+- question: Peut-on enchaîner plusieurs conditions (moins de 18 ans, étudiant, autre) ?
+  reponse: "Oui : `60 if $Etudiant else 80 if $Age < 18 else 120`. Au-delà de deux ou trois cas, écrivez la formule sur plusieurs lignes avec `if`, `elif`, `else` et `return` : l'éditeur accepte plusieurs lignes avec Maj + Entrée."
