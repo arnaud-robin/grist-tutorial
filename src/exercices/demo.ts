@@ -8,7 +8,7 @@ import { InspectionDoc } from '../grist/inspection';
 import { Reperes } from '../grist/reperes';
 import type { Exercice } from './registre';
 import type { ConfigAcces } from './acces';
-import { resoudreActions } from './etat';
+import { resoudreActions, envoyerEnMontrant } from './etat';
 
 export interface EtatDemo { index: number; total: number; legende: string; enPause: boolean; fini: boolean }
 
@@ -55,7 +55,7 @@ export class Demo {
       await this.attendre(2200);
       if (this.arret) break;
       const a = resoudreActions(e.actions, doc);
-      if (a.length) await this.p.envoyer(a);
+      if (a.length) await envoyerEnMontrant(this.p, a);
       if (e.acces) { acces = e.acces(structuredClone(acces)); setAcces(acces); }
       await this.attendre(900);
     }

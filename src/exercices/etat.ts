@@ -29,12 +29,35 @@ export function departDe(exoId: string): EtatDepart {
   return etatDef(code.depart);
 }
 
+/**
+ * Sends actions, then shows the columns they created on the page's table
+ * and card widgets. A column added through Grist's interface appears on the
+ * page; one added by an action does not, which would leave the learner (or
+ * a demonstration) with a column nobody can see.
+ */
+export async function envoyerEnMontrant(p: PanneauGrist, actions: Action[]): Promise<any> {
+  const refs = () => new Set<number>(p.docData.getTable('_grist_Tables_column').getRecords().map((c: any) => c.id));
+  const avant = refs();
+  const res = await p.envoyer(actions);
+  const champs = p.docData.getTable('_grist_Views_section_field').getRecords();
+  const sections = p.docData.getTable('_grist_Views_section').getRecords().filter((s: any) => s.parentId && ['record', 'detail'].includes(s.parentKey));
+  const nouvelles = p.docData.getTable('_grist_Tables_column').getRecords()
+    .filter((c: any) => !avant.has(c.id) && c.colId !== 'manualSort' && !String(c.colId).startsWith('gristHelper_'));
+  const ajouts: Action[] = [];
+  for (const c of nouvelles) for (const s of sections) {
+    if (s.tableRef !== c.parentId || champs.some((f: any) => f.parentId === s.id && f.colRef === c.id)) continue;
+    ajouts.push(['AddRecord', '_grist_Views_section_field', null, { parentId: s.id, colRef: c.id, parentPos: 10000 + c.parentPos }]);
+  }
+  if (ajouts.length) await p.envoyer(ajouts);
+  return res;
+}
+
 /** Plays a solution's actions on the live document (no animation). */
 export async function jouerSolution(p: PanneauGrist, etapes: Etape[], acces: ConfigAcces): Promise<ConfigAcces> {
   const doc = new InspectionDoc(p);
   for (const e of etapes) {
     const a = resoudreActions(e.actions, doc);
-    if (a.length) await p.envoyer(a);
+    if (a.length) await envoyerEnMontrant(p, a);
     if (e.acces) acces = e.acces(structuredClone(acces));
   }
   return acces;
@@ -106,7 +129,7 @@ export async function creerTables(p: PanneauGrist, tables: TableDef[]) {
     if (c.ref) refs.push(['AddColumn', t.id, c.id, { type: `Ref:${c.ref}`, isFormula: false }]);
     if (c.refListe) refs.push(['AddColumn', t.id, c.id, { type: `RefList:${c.refListe}`, isFormula: false }]);
   }
-  if (refs.length) await p.envoyer(refs);
+  if (refs.length) await envoyerEnMontrant(p, refs);
   // 3. Rows. A reference value is the target's first-column value; row ids are 1..n in order.
   const rowActions: Action[] = [];
   for (const t of tables) {
@@ -133,7 +156,7 @@ export async function creerTables(p: PanneauGrist, tables: TableDef[]) {
   for (const t of tables) for (const c of t.cols) {
     if (c.formule) after.push(['AddColumn', t.id, c.id, { type: c.type ?? 'Any', isFormula: true, formula: c.formule }]);
   }
-  if (after.length) await p.envoyer(after);
+  if (after.length) await envoyerEnMontrant(p, after);
   const cols = meta('_grist_Tables_column');
   const tabs = meta('_grist_Tables');
   const colRef = (table: string, colId: string) => {
