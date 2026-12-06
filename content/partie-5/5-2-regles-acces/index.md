@@ -102,7 +102,7 @@ Les règles d'accès sont un réglage technique, que seuls les propriétaires vo
 
 ## Une règle pour des colonnes
 
-Une règle peut aussi porter sur **une ou plusieurs colonnes** d'une table. Dans **Ajouter des règles**, choisissez la table, puis les colonnes concernées (dans le simulateur, Ctrl ou Cmd + clic pour en choisir plusieurs).
+Une règle peut aussi porter sur **une ou plusieurs colonnes** d'une table. Dans **Ajouter des règles**, choisissez la table, puis les colonnes concernées (dans le simulateur, Ctrl + clic pour en choisir plusieurs).
 
 Une règle de colonne passe **avant** les règles de sa table. Elle sert à protéger quelques informations sans gêner le reste du travail : un salaire, un numéro de téléphone, ou ici le règlement de la cotisation.
 

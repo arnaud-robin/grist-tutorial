@@ -1,6 +1,6 @@
 - question: Vous venez d'effacer une colonne par erreur. Que faites-vous ?
   options:
-    - texte: Ctrl + Z (⌘ + Z sur Mac).
+    - texte: Ctrl + Z.
       correct: true
       explication: L'annulation défait la dernière action, même une suppression de colonne.
     - texte: Je recrée la colonne et je ressaisis les données.
@@ -20,7 +20,7 @@
 
 - question: Quel raccourci va directement à la dernière ligne ?
   options:
-    - texte: Ctrl + ↓ (⌘ + ↓ sur Mac).
+    - texte: Ctrl + ↓.
       correct: true
       explication: Ctrl + flèche va au bout de la colonne.
     - texte: Fin.

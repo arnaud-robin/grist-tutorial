@@ -22,7 +22,7 @@ Bonne nouvelle : dans Grist, presque tout se rattrape. Ce chapitre présente qua
 
 ## Annuler et rétablir
 
-En haut du document, à côté du nom de la page, deux flèches : **Annuler** et **Rétablir**. Le raccourci clavier d'Annuler est Ctrl + Z (Cmd + Z sur Mac).
+En haut du document, à côté du nom de la page, deux flèches : **Annuler** et **Rétablir**. Le raccourci clavier d'Annuler est Ctrl + Z.
 
 ::repere{cible="annuler" texte="Annuler la dernière action"}
 

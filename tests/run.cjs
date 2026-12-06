@@ -211,6 +211,23 @@ async function testerExercice(page, id) {
     }
   }
 
+  // ---------- Keyboard shortcuts follow the reader's system ----------
+  console.log('[raccourcis] sur Mac, Ctrl devient ⌘');
+  {
+    const ctxMac = await browser.newContext({ locale: 'fr-FR', viewport: { width: 1440, height: 900 } });
+    await ctxMac.addInitScript(() => Object.defineProperty(navigator, 'platform', { get: () => 'MacIntel' }));
+    const mac = await ctxMac.newPage();
+    await mac.goto(`${base}#/chapitre/2-2-clavier`);
+    await mac.waitForSelector('.fg-cours-texte');
+    await mac.waitForTimeout(300);
+    const t = await mac.evaluate(() => document.querySelector('.fg-cours-texte').innerText);
+    (t.includes('⌘ + ↓') && !/\bCtrl\b|\bSuppr\b/.test(t) ? ok : ko)('2.2 affiche ⌘ et ⌫ sur Mac, sans Ctrl ni Suppr');
+    await mac.goto(`${base}#/aide-memoire`);
+    await mac.waitForTimeout(300);
+    ((await mac.evaluate(() => document.querySelector('.fg-aide-memoire').innerText.includes('Ctrl + ↓'))) ? ok : ko)('l’aide-mémoire garde sa colonne Windows');
+    await ctxMac.close();
+  }
+
   // ---------- Selectors ----------
   console.log('[sélecteurs] chaque nom trouve son élément dans Grist');
   await page.goto(base + '#/atelier?etat=bac-2-5');

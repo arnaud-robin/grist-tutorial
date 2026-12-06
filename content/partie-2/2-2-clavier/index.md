@@ -22,7 +22,7 @@ Grist se manie comme un tableur. La souris suffit pour commencer, mais quelques 
 | aller tout en haut ou tout en bas | `Ctrl` + `↑` / `Ctrl` + `↓` |
 | sélectionner plusieurs cellules | `Maj` + flèches |
 
-Sur Mac, `Ctrl` devient `⌘`.
+Les raccourcis de ce cours s'affichent pour votre système : sur Mac, `⌘` remplace la touche Contrôle de Windows.
 
 :::essayez aller-en-bas
 Cliquez sur une cellule de la table Adherents, puis allez sur la dernière ligne avec `Ctrl` + `↓`.
@@ -34,7 +34,7 @@ Tapez directement sur une cellule pour remplacer sa valeur, puis `Entrée` pour 
 
 ## Lignes et annulation
 
-`Ctrl` + `Entrée` insère une ligne, `Ctrl` + `Maj` + `Suppr` supprime la ligne courante. Et surtout : `Ctrl` + `Z` annule la dernière action, `Ctrl` + `Maj` + `Z` la rétablit. Rien n'est perdu, essayez sans crainte.
+`Ctrl` + `Entrée` insère une ligne, `Ctrl` + `Suppr` supprime la ligne courante. Et surtout : `Ctrl` + `Z` annule la dernière action, `Ctrl` + `Maj` + `Z` la rétablit. Rien n'est perdu, essayez sans crainte.
 
 :::retenir Les 4 raccourcis à connaître
 `Entrée` pour modifier une cellule, `Échap` pour abandonner, `Ctrl` + `Z` pour annuler, `Ctrl` + `↓` pour aller en bas.

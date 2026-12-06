@@ -24,6 +24,7 @@ import { pageExamen } from './examen';
 import * as actions from '../exercices/actions';
 import { testsAcces } from './tests-navigateur';
 import { estIntegre, lancerIntegre } from './exercice-integre';
+import { adapterTexte, surveillerRaccourcis } from './raccourcis';
 
 declare const __VERSION__: string;
 declare const __GRIST_STATIC__: string;
@@ -320,7 +321,7 @@ export function hydrater(c: Item) {
     const fait = P.progression().essayez[id];
     etat.innerHTML = fait ? '<span class="fr-icon-checkbox-circle-fill fg-ok" aria-hidden="true"></span> Déjà fait. Vous pouvez recommencer.' : '<span class="fg-note">À faire dans Grist, à droite.</span>';
     const outils = el('div', { class: 'fg-essayez-outils' });
-    if (def?.repere) outils.append(el('button', { type: 'button', class: 'fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-icon-eye-line fr-btn--icon-left', onclick: () => atelier.montrerRepere(def.repere!, def.repereTexte) }, 'Montrer où'));
+    if (def?.repere) outils.append(el('button', { type: 'button', class: 'fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-icon-eye-line fr-btn--icon-left', onclick: () => atelier.montrerRepere(def.repere!, def.repereTexte && adapterTexte(def.repereTexte)) }, 'Montrer où'));
     if (def?.etat) outils.append(el('button', { type: 'button', class: 'fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-icon-refresh-line fr-btn--icon-left', onclick: () => atelier.bacASable(def.etat, c.titre, true) }, 'Préparer Grist pour cet essai'));
     b.append(outils);
   }
@@ -603,6 +604,7 @@ async function demarrer() {
   separateur();
   hauteurAtelier();
   comportements();
+  surveillerRaccourcis(document.body);
   window.addEventListener('hashchange', router);
   await router();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -4,7 +4,7 @@ duree: 15
 consigne: Six séries de missions, à faire au clavier. Chaque clic dans Grist coûte 5 secondes quand le chronomètre tourne.
 indices:
   - Chaque mission indique les touches à utiliser si vous hésitez quelques secondes.
-  - Sur Mac, Ctrl devient ⌘.
+  - Les touches affichées sont celles de votre système (⌘ sur Mac, Contrôle sur Windows).
   - "Vous pouvez passer une mission : elle sera comptée comme passée."
 niveaux: [move, select, edit, rows, history, cols]
 reussite: Vous maîtrisez l'essentiel du clavier de Grist. Rejouez le défi pour battre votre temps.

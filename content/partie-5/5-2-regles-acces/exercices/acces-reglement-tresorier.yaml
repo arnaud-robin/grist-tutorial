@@ -37,13 +37,13 @@ criteres:
 erreurs:
   formule: "Une condition contient une faute : en Grist, on écrit user.Email, avec une majuscule."
   regle-sur-table: "Votre règle porte sur toute la table Adherents : les profs ne peuvent plus rien modifier. Ajoutez des règles pour la table Adherents en choisissant seulement les colonnes Règlement et Montant."
-  montant-oublie: "Le règlement est protégé, mais pas le montant : les profs peuvent encore le modifier. Sélectionnez les deux colonnes dans la même règle (Ctrl ou Cmd + clic dans la liste)."
+  montant-oublie: "Le règlement est protégé, mais pas le montant : les profs peuvent encore le modifier. Sélectionnez les deux colonnes dans la même règle (Ctrl + clic dans la liste)."
   colonnes-cachees: "Vous avez aussi refusé **Lire** : les profs ne voient plus ces colonnes. Ici, seule la modification est interdite."
   condition-inversee: "Votre condition est à l'envers : elle interdit la modification au trésorier et la laisse aux autres. Écrivez user.Email != « l'e-mail du trésorier »."
   tresorier-bloque: "Personne ne peut plus modifier ces colonnes, trésorier compris. La condition doit désigner « toute personne qui n'est pas le trésorier »."
 indices:
   - "Cette fois, la règle ne porte pas sur une table entière, mais sur deux colonnes seulement."
-  - "Ajoutez la colonne avec le **+** à droite des en-têtes. Puis **Ajouter des règles** › table **Adherents** › colonnes **Règlement** et **Montant** (Ctrl ou Cmd + clic) › **Ajouter**."
+  - "Ajoutez la colonne avec le **+** à droite des en-têtes. Puis **Ajouter des règles** › table **Adherents** › colonnes **Règlement** et **Montant** (Ctrl + clic) › **Ajouter**."
   - "Colonne Montant, type Numérique. Règle sur Règlement et Montant : condition `user.Email != \"marc.lefevre@exemple.fr\"`, permission Modifier ✕, le reste vide."
 repere: ajout-colonne
 etapes:
