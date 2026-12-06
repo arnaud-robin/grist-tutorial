@@ -307,8 +307,14 @@ export function compiler() {
     const m = f.match(/^(.+)\.(webp|png|webm|gif)$/);
     if (m) (captures[m[1]] ??= []).push(m[2]);
   }
+  // Screenshots are taken at 2× density: shown at half their pixel size, with their own ratio.
+  const taillesCaptures = {};
+  for (const id of Object.keys(captures)) if (captures[id].includes('png')) {
+    const h = readFileSync(join(ROOT, 'captures', `${id}.png`)).subarray(16, 24);
+    taillesCaptures[id] = [Math.round(h.readUInt32BE(0) / 2), Math.round(h.readUInt32BE(4) / 2)];
+  }
   return {
-    contenu: { titre: prog.titre, parties, exercices, captures, glossaire: glossaire.map(({ cle, terme, definitionHtml, chapitre }) => ({ cle, terme, definition: definitionHtml, chapitre })), aideMemoire, pages, recherche },
+    contenu: { titre: prog.titre, parties, exercices, captures, taillesCaptures, glossaire: glossaire.map(({ cle, terme, definitionHtml, chapitre }) => ({ cle, terme, definition: definitionHtml, chapitre })), aideMemoire, pages, recherche },
     exercicesTs: Object.values(exercices).filter((e) => e.fichierTs).map((e) => e.fichierTs),
     essayezTs,
     capturesTs,

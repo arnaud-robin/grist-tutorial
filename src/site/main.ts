@@ -421,7 +421,8 @@ function rendreCapture(f: HTMLElement) {
   } else if (dispo?.length) {
     const pic = el('picture');
     if (dispo.includes('webp')) pic.append(el('source', { srcset: `captures/${id}.webp`, type: 'image/webp' }));
-    pic.append(el('img', { src: `captures/${id}.${dispo.includes('png') ? 'png' : dispo[0]}`, alt, class: 'fr-responsive-img', loading: 'lazy' }));
+    const [w, h] = (CONTENU as any).taillesCaptures?.[id] ?? [];
+    pic.append(el('img', { src: `captures/${id}.${dispo.includes('png') ? 'png' : dispo[0]}`, alt, loading: 'lazy', ...(w ? { width: String(w), height: String(h) } : {}) }));
     media = pic;
   } else {
     media = el('div', { class: 'fg-capture-absente', role: 'img', 'aria-label': alt }, el('span', { class: 'fr-icon-image-line', 'aria-hidden': 'true' }), ` ${alt}`);

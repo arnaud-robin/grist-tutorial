@@ -122,6 +122,9 @@ body.fg-plein-ecran .fg-atelier { display: flex; position: fixed; inset: 0; heig
 .fg-schema-note { font-size: .8rem; color: var(--text-mention-grey); margin: 0; padding: 0 .6rem .4rem; }
 .fg-schema figcaption { font-size: .875rem; color: var(--text-mention-grey); margin-top: .5rem; }
 .fg-capture img, .fg-capture video { border: 1px solid var(--border-default-grey); border-radius: 4px; }
+/* A screenshot keeps its own ratio and size (never stretched, shrunk to fit narrow columns). */
+.fg-capture img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.fg-capture .fr-responsive-vid { aspect-ratio: 16 / 10; }
 .fg-capture-absente { border: 1px dashed var(--border-default-grey); padding: 2rem 1rem; text-align: center; color: var(--text-mention-grey); font-size: .9rem; }
 .fg-faq { margin-top: 3rem; }
 .fg-nav-chapitres { margin-top: 3rem; }
