@@ -179,21 +179,33 @@ body.fg-plein-ecran .fg-atelier { display: flex; position: fixed; inset: 0; heig
 .fg-tableur button.fg-cellule.fausse[aria-pressed="true"] { background: var(--background-contrast-error); box-shadow: inset 0 0 0 2px var(--border-plain-error); }
 .fg-tableur button.fg-cellule.fausse[aria-pressed="true"]:hover { background: var(--background-contrast-error-hover); }
 .fg-choix-tableau { border: 1px solid var(--border-default-grey); border-radius: 4px; padding: .75rem; margin-bottom: 1rem !important; }
-.fg-modele-pool { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-.fg-puce { display: flex; align-items: center; gap: .25rem; border: 1px solid var(--border-plain-blue-france); border-radius: 1rem; padding: .15rem .25rem .15rem .75rem; background: var(--background-default-grey); cursor: grab; font-size: .875rem; }
-.fg-puce.rangee { border-style: dashed; color: var(--text-mention-grey); }
-.fg-ranger { border: 0; background: var(--background-alt-grey); border-radius: 1rem; font-size: .75rem; padding: .1rem .25rem; }
+.fg-modele-aide { margin-bottom: .5rem; }
+.fg-modele-pool { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.fg-modele-pool li { padding: 0; }
+/* A label looks grabbable: grip icon, raised card, grab cursor, a lift on hover. */
+.fg-puce { display: flex; align-items: center; gap: .35rem; border: 1px solid var(--border-plain-blue-france); border-radius: 1rem; padding: .25rem .75rem .25rem .5rem; background: var(--background-default-grey); color: var(--text-title-blue-france); cursor: grab; font-size: .875rem; box-shadow: 0 2px 4px rgba(0, 0, 18, .16); transition: transform .1s, box-shadow .1s; }
+.fg-puce::before { --icon-size: 1rem; flex: none; }
+.fg-modele-pool .fg-puce:hover { background: var(--background-alt-blue-france); transform: translateY(-1px); box-shadow: 0 4px 8px rgba(0, 0, 18, .2); }
+.fg-puce:active { cursor: grabbing; }
+.fg-modele-pool .fg-puce[aria-pressed="true"] { background: var(--background-action-high-blue-france); color: var(--text-inverted-blue-france); }
+.fg-puce.rangee { border-style: dashed; color: var(--text-mention-grey); box-shadow: none; }
 .fg-modele-entete { display: flex; justify-content: space-between; align-items: center; }
 .fg-modele-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
-.fg-modele-table { border: 2px solid var(--border-plain-blue-france); border-radius: 6px; padding: .5rem; min-height: 9rem; }
+.fg-modele-table { border: 2px solid var(--border-plain-blue-france); border-radius: 6px; padding: .5rem; min-height: 9rem; display: flex; flex-direction: column; gap: .5rem; }
 .fg-modele-table.survol { background: var(--background-alt-blue-france); }
-.fg-modele-table ul { list-style: none; padding: 0; margin: .5rem 0; }
+/* While a label is dragged, every table shows it is a drop target. */
+.fg-glisse .fg-modele-table { border-style: dashed; }
+.fg-modele-table ul { list-style: none; padding: 0; margin: 0; }
 .fg-modele-table li { display: flex; justify-content: space-between; padding: .1rem .25rem; font-size: .875rem; border-bottom: 1px solid var(--border-default-grey); }
 .fg-modele-table li.fg-lien { color: var(--text-title-blue-france); font-weight: 700; }
+.fg-depot-vide { margin: 0; padding: .75rem .5rem; border: 2px dashed var(--border-default-grey); border-radius: 4px; text-align: center; color: var(--text-mention-grey); }
+.fg-deposer { align-self: stretch; justify-content: center; }
 .fg-retirer { border: 0; background: none; cursor: pointer; color: var(--text-mention-grey); }
 .fg-modele-nom { font-weight: 700; }
-.fg-modele-actions { display: flex; gap: .25rem; flex-wrap: wrap; align-items: center; }
-.fg-relier { padding-top: .2rem; padding-bottom: .2rem; font-size: .8rem; width: auto; }
+.fg-modele-relier { margin-top: auto; }
+.fg-modele-relier .fr-label { font-size: .8rem; margin-bottom: .25rem; }
+.fg-relier { padding-top: .2rem; padding-bottom: .2rem; font-size: .8rem; margin-top: 0; }
+.fg-supprimer-table { align-self: flex-start; }
 .fg-chrono-barre { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
 .fg-chrono-barre p { margin: 0; }
 .fg-chrono-progres { display: flex; gap: 3px; flex: 1; }

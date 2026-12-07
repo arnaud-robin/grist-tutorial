@@ -164,7 +164,7 @@ async function testerExercice(page, id) {
         await verifier();
         ((await reussi()) ? ok : ko)('chaque problème trouvé, c’est réussi');
       } else if (e.type === 'modelisation') {
-        const ranger = async (col, n) => box.locator('.fg-puce', { hasText: col }).first().locator('select').selectOption({ index: n });
+        const ranger = async (col, n) => { await box.locator('.fg-puce', { hasText: col }).first().click(); await box.locator('.fg-modele-table').nth(n - 1).locator('.fg-deposer').click(); };
         const g = e.donnees.attendu.groupes;
         const nTables = () => box.locator('.fg-modele-table').count();
         // Everything in one table: refused, with a message about mixing subjects.

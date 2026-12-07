@@ -17,7 +17,7 @@ Les exercices se font dans Grist lui-même. Grist est un tableur riche : certain
 - le glisser-déposer (pour réorganiser des colonnes ou des vues) ;
 - les graphiques, qui n'ont pas d'alternative textuelle.
 
-Pour chaque exercice, le site donne une consigne textuelle, une liste de critères lisible au lecteur d'écran et des indices détaillés. Les exercices de modélisation, faits hors de Grist, ont une alternative au glisser-déposer (le menu « Ranger dans… »).
+Pour chaque exercice, le site donne une consigne textuelle, une liste de critères lisible au lecteur d'écran et des indices détaillés. Les exercices de modélisation, faits hors de Grist, ont une alternative au glisser-déposer : on choisit une étiquette, puis le bouton « Déposer ici » de la table.
 
 ## Nous signaler un problème
 

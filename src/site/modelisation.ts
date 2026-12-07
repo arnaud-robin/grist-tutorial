@@ -1,6 +1,6 @@
 // "Modélisation" exercises (PRD §5): compose a structure outside Grist, by
-// dragging columns into tables (or with the "Ranger dans" list, at the
-// keyboard), and linking tables. The check reads properties, not names:
+// dragging columns into tables (or, at the keyboard and on touch screens,
+// pressing a label then the table's "Déposer ici"), and linking tables. The check reads properties, not names:
 // nothing repeated, columns that belong together are together, the links
 // that must exist exist. Table names are free.
 import type { ExerciceTexte } from '../exercices/types';
@@ -31,43 +31,64 @@ export function lancerModelisation(root: HTMLElement, t: ExerciceTexte, fin: (ok
   root.innerHTML = '';
   root.append(zone);
 
+  /** The label picked by a click or a key press, waiting for its table. */
+  let choisie: string | null = null;
   const deposer = (col: string, tid: number) => {
     const tb = tables.find((x) => x.id === tid);
     if (tb && !tb.colonnes.includes(col)) tb.colonnes.push(col);
-    rendre();
+    choisie = null;
+    // Keep the keyboard on the next label still to place, if any.
+    const suivante = d.colonnes.find((c) => !tables.some((x) => x.colonnes.includes(c)));
+    rendre(suivante ? `puce:${suivante}` : `table:${tid}`);
   };
 
-  function rendre() {
+  function rendre(focus?: string) {
     zone.innerHTML = '';
-    const pool = el('div', { class: 'fg-modele-pool', role: 'list', 'aria-label': 'Informations à ranger' });
+    const pool = el('ul', { class: 'fg-modele-pool', 'aria-label': 'Informations à ranger' });
     for (const c of d.colonnes) {
       const n = tables.filter((tb) => tb.colonnes.includes(c)).length;
-      const chip = el('div', { class: `fg-puce${n ? ' rangee' : ''}`, role: 'listitem', draggable: 'true', ondragstart: (e: DragEvent) => e.dataTransfer?.setData('text/plain', c) },
-        el('span', {}, c),
-        el('select', { class: 'fg-ranger', 'aria-label': `Ranger « ${c} » dans`, onchange: (e: Event) => { const v = Number((e.target as HTMLSelectElement).value); if (v) deposer(c, v); } },
-          el('option', { value: '' }, 'Ranger dans…'), ...tables.map((tb) => el('option', { value: String(tb.id) }, tb.nom))));
-      pool.append(chip);
+      const choisir = () => {
+        choisie = choisie === c ? null : c;
+        rendre(`puce:${c}`);
+        if (choisie) annoncer(`« ${c} » choisie : choisissez maintenant la table où la déposer.`);
+      };
+      // A div, not a <button>: Firefox does not start a drag from a button.
+      const chip = el('div', {
+        role: 'button', tabindex: '0', class: `fg-puce fr-icon-drag-move-2-line${n ? ' rangee' : ''}`, draggable: 'true', 'aria-pressed': String(choisie === c), 'data-focus': `puce:${c}`,
+        title: 'Glissez-moi dans une table',
+        ondragstart: (e: DragEvent) => { e.dataTransfer?.setData('text/plain', c); zone.classList.add('fg-glisse'); },
+        ondragend: () => zone.classList.remove('fg-glisse'),
+        onclick: choisir,
+        onkeydown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisir(); } },
+      }, c, n ? el('span', { class: 'fr-sr-only' }, ' (déjà rangée)') : null);
+      pool.append(el('li', {}, chip));
     }
     const cartes = el('div', { class: 'fg-modele-tables' });
     for (const tb of tables) {
+      const autres = tables.filter((x) => x.id !== tb.id && !tb.liens.includes(x.id));
       const carte = el('div', {
         class: 'fg-modele-table', ondragover: (e: DragEvent) => { e.preventDefault(); carte.classList.add('survol'); },
         ondragleave: () => carte.classList.remove('survol'),
-        ondrop: (e: DragEvent) => { e.preventDefault(); const c = e.dataTransfer?.getData('text/plain'); if (c) deposer(c, tb.id); },
+        ondrop: (e: DragEvent) => { e.preventDefault(); zone.classList.remove('fg-glisse'); const c = e.dataTransfer?.getData('text/plain'); if (c) deposer(c, tb.id); },
       },
-        el('input', { class: 'fr-input fg-modele-nom', value: tb.nom, 'aria-label': 'Nom de la table', onchange: (e: Event) => { tb.nom = (e.target as HTMLInputElement).value; rendre(); } }),
-        el('ul', {}, ...tb.colonnes.map((c) => el('li', {}, c, el('button', { type: 'button', class: 'fg-retirer', 'aria-label': `Retirer ${c} de ${tb.nom}`, onclick: () => { tb.colonnes = tb.colonnes.filter((x) => x !== c); rendre(); } }, '×'))),
-          ...tb.liens.map((l) => el('li', { class: 'fg-lien' }, `→ ${tables.find((x) => x.id === l)?.nom ?? '?'}`, el('button', { type: 'button', class: 'fg-retirer', 'aria-label': 'Retirer ce lien', onclick: () => { tb.liens = tb.liens.filter((x) => x !== l); rendre(); } }, '×')))),
-        tb.colonnes.length ? null : el('p', { class: 'fg-note' }, 'Glissez des informations ici'),
-        el('div', { class: 'fg-modele-actions' },
-          el('select', { class: 'fr-select fg-relier', 'aria-label': `Relier ${tb.nom} à une autre table`, onchange: (e: Event) => { const v = Number((e.target as HTMLSelectElement).value); if (v && !tb.liens.includes(v)) tb.liens.push(v); rendre(); } },
-            el('option', { value: '' }, 'Relier à…'), ...tables.filter((x) => x.id !== tb.id).map((x) => el('option', { value: String(x.id) }, x.nom))),
-          el('button', { type: 'button', class: 'fr-btn fr-btn--tertiary-no-outline fr-btn--sm', onclick: () => { tables = tables.filter((x) => x !== tb); tables.forEach((x) => { x.liens = x.liens.filter((l) => l !== tb.id); }); rendre(); } }, 'Supprimer la table')),
+        el('input', { class: 'fr-input fg-modele-nom', value: tb.nom, 'aria-label': 'Nom de la table', 'data-focus': `table:${tb.id}`, onchange: (e: Event) => { tb.nom = (e.target as HTMLInputElement).value; rendre(); } }),
+        el('ul', { class: 'fg-modele-colonnes' }, ...tb.colonnes.map((c) => el('li', {}, c, el('button', { type: 'button', class: 'fg-retirer', 'aria-label': `Retirer ${c} de ${tb.nom}`, onclick: () => { tb.colonnes = tb.colonnes.filter((x) => x !== c); rendre(); } }, '×'))),
+          ...tb.liens.map((l) => { const cible = tables.find((x) => x.id === l)?.nom ?? '?'; return el('li', { class: 'fg-lien' }, el('span', {}, el('span', { class: 'fg-lien-fleche', 'aria-hidden': 'true' }, '→ '), `renvoie à « ${cible} »`), el('button', { type: 'button', class: 'fg-retirer', 'aria-label': `Retirer le lien vers ${cible}`, onclick: () => { tb.liens = tb.liens.filter((x) => x !== l); rendre(); } }, '×')); })),
+        choisie
+          ? el('button', { type: 'button', class: 'fr-btn fr-btn--sm fg-deposer', onclick: () => deposer(choisie!, tb.id) }, `Déposer « ${choisie} » ici`)
+          : tb.colonnes.length ? null : el('p', { class: 'fg-note fg-depot-vide' }, 'Glissez des informations ici'),
+        autres.length ? el('div', { class: 'fg-modele-relier' },
+          el('label', { class: 'fr-label', for: `fg-relier-${tb.id}` }, `Chaque ligne de « ${tb.nom} » renvoie à une ligne de :`),
+          el('select', { class: 'fr-select fg-relier', id: `fg-relier-${tb.id}`, onchange: (e: Event) => { const v = Number((e.target as HTMLSelectElement).value); if (v && !tb.liens.includes(v)) tb.liens.push(v); rendre(`table:${tb.id}`); } },
+            el('option', { value: '' }, '(aucune table)'), ...autres.map((x) => el('option', { value: String(x.id) }, x.nom)))) : null,
+        el('button', { type: 'button', class: 'fr-btn fr-btn--tertiary-no-outline fr-btn--sm fg-supprimer-table', onclick: () => { tables = tables.filter((x) => x !== tb); tables.forEach((x) => { x.liens = x.liens.filter((l) => l !== tb.id); }); rendre(); } }, 'Supprimer la table'),
       );
       cartes.append(carte);
     }
     zone.append(
-      el('h3', { class: 'fr-h6' }, 'Informations à ranger'), pool,
+      el('h3', { class: 'fr-h6' }, 'Informations à ranger'),
+      el('p', { class: 'fr-text--sm fg-modele-aide' }, el('strong', {}, 'Glissez chaque étiquette dans une table.'), ' Au clavier ou sur un écran tactile : touchez l’étiquette, puis « Déposer ici ».'),
+      pool,
       el('div', { class: 'fg-modele-entete' }, el('h3', { class: 'fr-h6' }, 'Vos tables'),
         el('button', { type: 'button', class: 'fr-btn fr-btn--secondary fr-btn--sm fr-icon-add-line fr-btn--icon-left', onclick: () => { tables.push({ id: ++seq, nom: `Table ${seq}`, colonnes: [], liens: [] }); rendre(); } }, 'Ajouter une table')),
       cartes,
@@ -77,6 +98,7 @@ export function lancerModelisation(root: HTMLElement, t: ExerciceTexte, fin: (ok
         d.correction ? el('button', { type: 'button', class: 'fr-btn fr-btn--tertiary fr-btn--sm', onclick: corriger }, 'Voir une correction') : null),
       retour, indices,
     );
+    if (focus) zone.querySelector<HTMLElement>(`[data-focus="${CSS.escape(focus)}"]`)?.focus();
   }
 
   function rendreIndices() {
