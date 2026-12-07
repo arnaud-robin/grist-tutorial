@@ -56,23 +56,32 @@ function ouvrir(): Promise<IDBDatabase> {
   });
 }
 async function lireDb(): Promise<Progression | undefined> {
-  const db = await ouvrir();
+  const d = await base();
   return new Promise((res, rej) => {
-    const r = db.transaction(STORE).objectStore(STORE).get(CLE);
+    const r = d.transaction(STORE).objectStore(STORE).get(CLE);
     r.onsuccess = () => res(r.result);
     r.onerror = () => rej(r.error);
   });
+}
+// One connection, kept open: a write started while the tab closes must not
+// wait for the database to open, or it never happens.
+let db: IDBDatabase | null = null;
+const base = async () => (db ??= await ouvrir());
+function ecrire(d: IDBDatabase) {
+  try { d.transaction(STORE, 'readwrite').objectStore(STORE).put(etat, CLE); } catch (e) { console.warn('Progression non enregistrée', e); }
 }
 let ecriture: any = null;
 function enregistrer() {
   listeners.forEach((f) => f());
   clearTimeout(ecriture);
-  ecriture = setTimeout(async () => {
-    try {
-      const db = await ouvrir();
-      db.transaction(STORE, 'readwrite').objectStore(STORE).put(etat, CLE);
-    } catch (e) { console.warn('Progression non enregistrée', e); }
-  }, 200);
+  ecriture = setTimeout(() => { ecriture = null; base().then(ecrire, (e) => console.warn('Progression non enregistrée', e)); }, 200);
+}
+/** Writes a pending change now: the tab is being hidden or closed. */
+export function enregistrerMaintenant() {
+  if (!ecriture) return;
+  clearTimeout(ecriture);
+  ecriture = null;
+  if (db) ecrire(db); else base().then(ecrire, () => {});
 }
 
 export async function charger() {

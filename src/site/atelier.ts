@@ -12,7 +12,7 @@ import { Demo } from '../exercices/demo';
 import { jouerScenarios, ResultatScenario } from '../exercices/scenarios';
 import type { ConfigAcces } from '../exercices/acces';
 import { el, esc, html, raw, $, annoncer } from './dom';
-import { maj, progression } from './progression';
+import { maj, progression, enregistrerMaintenant } from './progression';
 import { CONTENU, item } from './contenu';
 import { AccesUI } from './acces-ui';
 import { lancerChrono } from './chrono';
@@ -51,6 +51,8 @@ export class Atelier {
   private aideProposee = false;
   private minuteurAide: any = null;
   private sauvegarde: any = null;
+  /** What the last save contained, so that an unchanged document is not saved again. */
+  private dernierSauve = '';
   private accesUI: AccesUI | null = null;
   private onglet: 'grist' | 'acces' = 'grist';
   private resultatsScenarios: ResultatScenario[] | null = null;
@@ -77,6 +79,14 @@ export class Atelier {
     this.panneau = new PanneauGrist(this.gristBox);
     this.reperes = new Reperes(this.panneau);
     this.panneau.onActivite(() => this.planifierSauvegarde());
+    // Closing or leaving the tab must not lose the last edits. Grist drops
+    // its document as soon as the page starts unloading: save on the first
+    // signal (beforeunload, then Grist's own frame), then write at once.
+    const partir = () => { this.sauverTravail(); enregistrerMaintenant(); };
+    addEventListener('beforeunload', partir);
+    this.panneau.onDepart(partir);
+    addEventListener('pagehide', enregistrerMaintenant);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') enregistrerMaintenant(); });
   }
 
   private voiler(texte: string | null) {
@@ -215,6 +225,9 @@ export class Atelier {
   get exerciceOuvert(): string | null { return this.mode === 'exercice' ? this.exo?.id ?? null : null; }
 
   private fermerSession() {
+    clearTimeout(this.sauvegarde);
+    this.sauvegarde = null;
+    this.dernierSauve = '';
     this.demo?.arreter();
     this.demo = null;
     this.session?.fermer();
@@ -227,16 +240,41 @@ export class Atelier {
     this.autreBox.innerHTML = '';
   }
 
+  /** The document's state, cheaply: changes when the learner edits it. */
+  private signature() {
+    const h = this.panneau.historique();
+    return `${h.taille}|${h.position}|${JSON.stringify(this.session?.acces ?? null)}`;
+  }
+
+  // Called after every action, and every 600 ms by the panel's polling: a
+  // save is only planned when the document changed, and a planned one is not
+  // pushed back, or it would never happen.
   private planifierSauvegarde() {
-    if (this.mode !== 'exercice' || !this.session || this.demo) return;
+    if (this.mode !== 'exercice' || !this.session || this.demo || this.sauvegarde) return;
+    if (this.signature() === this.dernierSauve) return;
+    this.sauvegarde = setTimeout(() => this.sauverTravail(), 2000);
+  }
+
+  /** Keeps the learner's document, for « Reprendre ». */
+  private sauverTravail() {
     clearTimeout(this.sauvegarde);
-    this.sauvegarde = setTimeout(() => {
-      if (!this.session || this.panneau.historique().taille === 0) return;
-      try {
-        const snapshot = this.panneau.instantane();
-        maj((p) => { p.travail = { exercice: this.session!.exo.id, snapshot, acces: this.session!.acces, date: new Date().toISOString() }; });
-      } catch (e) { console.warn(e); }
-    }, 4000);
+    this.sauvegarde = null;
+    if (this.mode !== 'exercice' || !this.session || this.demo || this.session.reussi) return;
+    if (this.panneau.historique().taille === 0) return;
+    const sig = this.signature();
+    if (sig === this.dernierSauve) return;
+    try {
+      const snapshot = this.panneau.instantane();
+      maj((p) => { p.travail = { exercice: this.session!.exo.id, snapshot, acces: this.session!.acces, date: new Date().toISOString() }; });
+      this.dernierSauve = sig;
+    } catch (e) { console.warn(e); }
+  }
+
+  /** The learner went to another chapter: close the exercise, keeping their work to resume it. */
+  laisserExercice() {
+    if (this.mode !== 'exercice') return;
+    this.sauverTravail();
+    this.fermerExercice();
   }
 
   private compterIndice() {
@@ -263,7 +301,7 @@ export class Atelier {
     ), el('div', { class: 'fg-consigne fr-text--sm', html: exo.texte.consigne }));
   }
 
-  quitter = () => { this.fermerExercice(); this.onQuitter(); };
+  quitter = () => { this.sauverTravail(); this.fermerExercice(); this.onQuitter(); };
   /** Done: close the exercise and go back to the course, just after it. */
   continuer = () => { const id = this.exo?.id; this.quitter(); if (id) this.onContinuer(id); };
   onQuitter: () => void = () => {};

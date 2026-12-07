@@ -36,6 +36,7 @@ export class PanneauGrist {
   win: any = null;
   iframe: HTMLIFrameElement | null = null;
   private listeners = new Set<() => void>();
+  private departs = new Set<() => void>();
   private generation = 0;
   /** Number of loads since the page opened (a load replaces the document). */
   get chargement() { return this.generation; }
@@ -90,6 +91,21 @@ export class PanneauGrist {
     this.docData.sendActionsDoneEmitter?.addListener?.(() => setTimeout(fire, 30));
     // The cursor, panels and pages also change without actions.
     const poll = setInterval(() => (gen === this.generation ? fire() : clearInterval(poll)), 600);
+    // When the tab closes, the browser unloads this frame before the course's
+    // page: its own events are the last moment the document can be read.
+    // instantane() dispatches an untrusted pagehide: ignore it.
+    const depart = (e: Event) => {
+      if (!e.isTrusted || gen !== this.generation) return;
+      this.departs.forEach((f) => { try { f(); } catch (err) { console.error(err); } });
+    };
+    win.addEventListener('pagehide', depart);
+    win.document.addEventListener('visibilitychange', (e: Event) => { if (win.document.visibilityState === 'hidden') depart(e); });
+  }
+
+  /** Called when the tab is hidden or closed, while Grist can still be read. */
+  onDepart(cb: () => void): () => void {
+    this.departs.add(cb);
+    return () => this.departs.delete(cb);
   }
 
   /** Called after every learner action (and regularly). */

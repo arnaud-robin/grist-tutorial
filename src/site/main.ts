@@ -228,6 +228,8 @@ async function pageChapitre(id: string, ancre?: string) {
   const c = item(id);
   if (!c) return introuvable();
   if (c.kind === 'examen') { location.hash = '#/examen'; return; }
+  // An exercise of another chapter does not follow the learner here.
+  if (atelier.exerciceOuvert && !c.exercices.includes(atelier.exerciceOuvert)) atelier.laisserExercice();
   titre(`${numero(c)} ${c.titre}`);
   const p = partie(c.partie)!;
   const { avant, apres } = voisins(id);
