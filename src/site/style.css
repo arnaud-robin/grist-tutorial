@@ -169,9 +169,15 @@ body.fg-plein-ecran .fg-atelier { display: flex; position: fixed; inset: 0; heig
 .fg-tableur td { border: 1px solid var(--border-default-grey); padding: 0; }
 .fg-tableur td:not(:has(button)) { padding: .2rem .5rem; }
 .fg-cellule { display: block; width: 100%; min-height: 1.75rem; border: 0; background: var(--background-default-grey); color: var(--text-default-grey); text-align: left; padding: .2rem .5rem; cursor: pointer; font: inherit; white-space: nowrap; }
-.fg-cellule:hover { background: var(--background-alt-blue-france); }
-.fg-cellule[aria-pressed="true"] { background: var(--background-contrast-yellow-tournesol); outline: 2px solid var(--border-plain-yellow-tournesol); outline-offset: -2px; }
-.fg-cellule.fausse[aria-pressed="true"] { background: var(--background-contrast-error); outline-color: var(--border-plain-error); }
+/* "button.fg-cellule" inside .fg-tableur outranks the DSFR's button:not(:disabled):hover,
+   which otherwise hid the selection while the pointer stayed on the clicked cell. The
+   selected border is an inset box-shadow, not an outline: the DSFR removes the outline
+   of a button focused by a click (:focus:not(:focus-visible)). */
+.fg-tableur button.fg-cellule:hover { background: var(--background-alt-blue-france); }
+.fg-tableur button.fg-cellule[aria-pressed="true"] { background: var(--background-contrast-yellow-tournesol); box-shadow: inset 0 0 0 2px var(--border-plain-yellow-tournesol); }
+.fg-tableur button.fg-cellule[aria-pressed="true"]:hover { background: var(--background-contrast-yellow-tournesol-hover); }
+.fg-tableur button.fg-cellule.fausse[aria-pressed="true"] { background: var(--background-contrast-error); box-shadow: inset 0 0 0 2px var(--border-plain-error); }
+.fg-tableur button.fg-cellule.fausse[aria-pressed="true"]:hover { background: var(--background-contrast-error-hover); }
 .fg-choix-tableau { border: 1px solid var(--border-default-grey); border-radius: 4px; padding: .75rem; margin-bottom: 1rem !important; }
 .fg-modele-pool { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
 .fg-puce { display: flex; align-items: center; gap: .25rem; border: 1px solid var(--border-plain-blue-france); border-radius: 1rem; padding: .15rem .25rem .15rem .75rem; background: var(--background-default-grey); cursor: grab; font-size: .875rem; }
