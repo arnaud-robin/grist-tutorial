@@ -5,7 +5,7 @@ objectifs:
   - comprendre qu'une seule formule calcule toute la colonne
   - faire des opérations (+, -, *, /) sur les valeurs d'une ligne
 duree: 30
-prerequis: [2-5-references]
+prerequis: [2-4-references]
 bacASable: p3-tarif
 ---
 

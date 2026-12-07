@@ -29,7 +29,7 @@ export const ADHERENTS = [
 export const SPORT_DE: Record<string, string> = Object.fromEntries(ADHERENTS.map((a) => [a[1], a[3]]));
 export const sportInfo = (nom: string) => SPORTS.find((s) => s[0] === nom)!;
 
-/** Two tables, the members' sport typed as text (before chapter 2.5). */
+/** Two tables, the members' sport typed as text (before chapter 2.4). */
 export const RELAIS_SPORT_TEXTE: EtatDepart = {
   id: 'relais-sport-texte',
   tables: [
@@ -84,5 +84,5 @@ export function membres(doc: InspectionDoc) {
   return doc.lignes(a.id).map((r) => ({ r, prenom: String(r[p.id] ?? '') }));
 }
 
-/** Sandbox of chapter 2.5: members linked to their sport, with the tariff shown. */
+/** Sandbox of chapter 2.4: members linked to their sport, with the tariff shown. */
 export const BAC_2_5: EtatDepart = { id: 'bac-2-5', base: { apres: 'afficher-tarif' }, page: 'Adherents' };

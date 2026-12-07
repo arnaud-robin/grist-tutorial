@@ -11,7 +11,7 @@ bacASable: p3-relations
 
 ## Remonter une référence : $Sport.Tarif
 
-Au chapitre 2.5, vous avez relié chaque adhérent à son sport par une [[référence]]. Une formule peut suivre ce lien : `$Sport` désigne la ligne du sport de l'adhérent, et un point suivi d'un nom de colonne va lire cette colonne.
+Au chapitre 2.4, vous avez relié chaque adhérent à son sport par une [[référence]]. Une formule peut suivre ce lien : `$Sport` désigne la ligne du sport de l'adhérent, et un point suivi d'un nom de colonne va lire cette colonne.
 
 ```formule
 $Sport.Tarif
@@ -70,7 +70,7 @@ Pour retrouver **une** ligne précise, utilisez `lookupOne` : `Sports.lookupOne(
 
 ## Les listes de références
 
-Une colonne de type **Référence multiple** (chapitre 2.6) contient déjà une liste de lignes. Les mêmes outils s'y appliquent : si la colonne Sports d'un adhérent liste ses sports, `len($Sports)` les compte et `SUM($Sports.Tarif)` additionne leurs tarifs.
+Une colonne de type **Référence multiple** (chapitre 2.5) contient déjà une liste de lignes. Les mêmes outils s'y appliquent : si la colonne Sports d'un adhérent liste ses sports, `len($Sports)` les compte et `SUM($Sports.Tarif)` additionne leurs tarifs.
 
 :::plus-loin Les tables récapitulatives
 Pour compter ou additionner par groupe sans écrire de formule, Grist propose les tables récapitulatives. Vous les verrez dans la partie 4. Savoir écrire `lookupRecords` reste utile pour tout ce qu'elles ne font pas.

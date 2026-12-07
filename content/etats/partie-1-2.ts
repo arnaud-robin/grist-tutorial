@@ -1,6 +1,6 @@
-// Starting states and tolerant finders of parts 1 and 2 (chapters 2.3, 2.4,
-// 2.6 and TP 2), on the running example Le Relais Sportif. Chapter 2.5 and
-// its states live in relais-sportif.ts; 2.6 continues from them.
+// Starting states and tolerant finders of parts 1 and 2 (chapters 2.2, 2.3,
+// 2.5 and TP 2), on the running example Le Relais Sportif. Chapter 2.4 and
+// its states live in relais-sportif.ts; 2.5 continues from them.
 import type { EtatDepart } from '@fg/exercices/types';
 import type { InspectionDoc, Table, Colonne } from '@fg/grist/inspection';
 import type { Action } from '@fg/grist/panneau';
@@ -9,7 +9,7 @@ import { SPORTS, ADHERENTS, adherents, sports, colRefSport, membres } from '@eta
 
 // ---------- Data ----------
 
-/** Birth dates of the members (chapter 2.4), as typed in the spreadsheet they came from, and as ISO dates. */
+/** Birth dates of the members (chapter 2.3), as typed in the spreadsheet they came from, and as ISO dates. */
 export const NAISSANCES: Record<string, [string, string]> = {
   Marie: ['14/03/2012', '2012-03-14'],
   Paul: ['02/11/2010', '2010-11-02'],
@@ -20,13 +20,13 @@ export const NAISSANCES: Record<string, [string, string]> = {
   Chloé: ['05/12/2014', '2014-12-05'],
   Nathan: ['21/07/1979', '1979-07-21'],
 };
-/** The members who have paid their membership fee (chapter 2.4). */
+/** The members who have paid their membership fee (chapter 2.3). */
 export const ONT_REGLE = ['Marie', 'Paul', 'Hugo', 'Lucas', 'Chloé'];
 
-/** The tariffs of the sports, as a volunteer typed them (chapter 2.4, Débogage). */
+/** The tariffs of the sports, as a volunteer typed them (chapter 2.3, Débogage). */
 export const TARIFS_TEXTE: Record<string, string> = { Judo: '120 €', Tennis: '150,00', Natation: '90', Yoga: '100 euros' };
 
-/** Trial sessions asked for (chapter 2.4, Refonte): first name, last name, sport as typed. */
+/** Trial sessions asked for (chapter 2.3, Refonte): first name, last name, sport as typed. */
 export const ESSAIS = [
   ['Inès', 'Garnier', 'Judo'],
   ['Karim', 'Haddad', 'judo'],
@@ -39,7 +39,7 @@ export const ESSAIS = [
 /** The clean sport of each trial session, by first name. */
 export const SPORT_ESSAI: Record<string, string> = Object.fromEntries(ESSAIS.map((e) => [e[0], texte(e[2]) === 'judo' ? 'Judo' : 'Tennis']));
 
-/** Second sports (chapter 2.6): Marie also does yoga, Paul swimming. */
+/** Second sports (chapter 2.5): Marie also does yoga, Paul swimming. */
 export const SPORT_2: Record<string, string> = { Marie: 'Yoga', Paul: 'Natation' };
 /** Every (member, sport) pair once the second sports are added: 10 registrations. */
 export const INSCRIPTIONS_ATTENDUES: [string, string][] = [
@@ -49,7 +49,7 @@ export const INSCRIPTIONS_ATTENDUES: [string, string][] = [
 
 // ---------- Starting states ----------
 
-/** A new Grist document: one empty table, Table1, with columns A, B and C (chapter 2.3, TP 2). */
+/** A new Grist document: one empty table, Table1, with columns A, B and C (chapter 2.2, TP 2). */
 export const NOUVEAU_DOCUMENT: EtatDepart = {
   id: 'p12-nouveau-document',
   actions: [['AddEmptyTable', null]],
@@ -62,7 +62,7 @@ const SPORTS_TYPES = {
   lignes: SPORTS.map((s) => [...s]),
 };
 
-/** Chapter 2.4: the members pasted from a spreadsheet, the birth date still as text. */
+/** Chapter 2.3: the members pasted from a spreadsheet, the birth date still as text. */
 export const ADHERENTS_TEXTE: EtatDepart = {
   id: 'p12-adherents-texte',
   tables: [
@@ -76,7 +76,7 @@ export const ADHERENTS_TEXTE: EtatDepart = {
   page: 'Adherents',
 };
 
-/** Chapter 2.4, Débogage: the tariffs typed as text ("120 €", "150,00"…). */
+/** Chapter 2.3, Débogage: the tariffs typed as text ("120 €", "150,00"…). */
 export const TARIF_TEXTE: EtatDepart = {
   id: 'p12-tarif-texte',
   base: { apres: 'table-adherents-types' },
@@ -90,7 +90,7 @@ export const TARIF_TEXTE: EtatDepart = {
   page: 'Sports',
 };
 
-/** Chapter 2.4, Refonte: the trial sessions, sport typed in every possible way. */
+/** Chapter 2.3, Refonte: the trial sessions, sport typed in every possible way. */
 export const ESSAIS_DEPART: EtatDepart = {
   id: 'p12-essais',
   base: { apres: 'tarif-en-texte' },
@@ -126,16 +126,16 @@ export function montrerColonnes(doc: InspectionDoc, table: string): Action[] {
   return a;
 }
 
-/** Chapter 2.6: members linked to their sport, with the tariff and the timetable shown (end of 2.5). */
+/** Chapter 2.5: members linked to their sport, with the tariff and the timetable shown (end of 2.4). */
 export const DEPART_DEUXIEME_SPORT: EtatDepart = {
   id: 'p12-depart-deuxieme-sport',
   base: { apres: 'afficher-horaire' },
   actions: (doc) => montrerColonnes(doc, 'Adherents'),
   page: 'Adherents',
 };
-/** Chapter 2.6, Refonte: Sport and Sport 2 columns. */
+/** Chapter 2.5, Refonte: Sport and Sport 2 columns. */
 export const DEPART_INSCRIPTIONS: EtatDepart = { id: 'p12-depart-inscriptions', base: { apres: 'deuxieme-sport' }, page: 'Adherents' };
-/** Chapter 2.6: the Inscriptions table built (for a screenshot). */
+/** Chapter 2.5: the Inscriptions table built (for a screenshot). */
 export const INSCRIPTIONS_FAITES: EtatDepart = { id: 'p12-inscriptions', base: { apres: 'table-inscriptions' }, page: 'Inscriptions' };
 
 // ---------- Helpers for solutions ----------
@@ -165,7 +165,7 @@ export function colonneParNom(t: Table | undefined, mots: string[], sauf: Colonn
 /** A default column name of Grist (A, B, C…), never renamed. */
 export const nomParDefaut = (c: Colonne) => /^[A-Z]$/.test(c.id) && (!c.label || /^[A-Z]$/.test(c.label));
 
-/** The sports table of chapter 2.3 and TP 2: the smallest table holding Judo and Tennis. */
+/** The sports table of chapter 2.2 and TP 2: the smallest table holding Judo and Tennis. */
 export const tableSports = (doc: InspectionDoc) => tableContenant(doc, ['Judo', 'Tennis']);
 
 /** Synonyms of the four columns of the sports table. */
@@ -196,7 +196,7 @@ export function colonneAvec(doc: InspectionDoc, t: Table | undefined, valeurs: a
   return t.colonnes.filter((c) => !sauf.includes(c)).find((c) => valeurs.every((v) => rows.some((r) => egal(doc.affiche(t.id, r.id, c.id), v))));
 }
 
-/** The members' birth date column (chapter 2.4): holds the dates, as dates or as text. */
+/** The members' birth date column (chapter 2.3): holds the dates, as dates or as text. */
 export function colNaissance(doc: InspectionDoc): Colonne | undefined {
   const a = adherents(doc);
   if (!a) return undefined;
@@ -212,13 +212,13 @@ export function colRegle(doc: InspectionDoc): Colonne | undefined {
   return a.colonnes.find((c) => c.typeBase === 'Bool') ?? colonneParNom(a, ['regle', 'reglee', 'paye', 'payee', 'cotisationreglee', 'paiement', 'regl']);
 }
 
-/** The tariff column of the sports table (chapter 2.4). */
+/** The tariff column of the sports table (chapter 2.3). */
 export function colTarif(doc: InspectionDoc): Colonne | undefined {
   const s = sports(doc);
   return colonneParNom(s, ['tarif', 'prix', 'cotisation', 'montant']) ?? colonneAvec(doc, s, ['120 €']) ?? colonneAvec(doc, s, [120]);
 }
 
-/** The trial sessions table (chapter 2.4, Refonte). */
+/** The trial sessions table (chapter 2.3, Refonte). */
 export const essais = (doc: InspectionDoc) => tableContenant(doc, ['Inès', 'Karim', 'Yasmine']);
 
 /** Values of a cell as a list (a ChoiceList holds several). */
@@ -240,7 +240,7 @@ export function refsSport(doc: InspectionDoc): Colonne[] {
   return colonnesRefVers(doc, a.id, s.id);
 }
 
-/** The members' second sport column (chapter 2.6): a reference to Sports other than the main one. */
+/** The members' second sport column (chapter 2.5): a reference to Sports other than the main one. */
 export function colSport2(doc: InspectionDoc): Colonne | undefined {
   const premier = colRefSport(doc);
   return refsSport(doc).find((c) => c.id !== premier?.id);
@@ -249,7 +249,7 @@ export function colSport2(doc: InspectionDoc): Colonne | undefined {
 /** A member's row, by first name. */
 export const membre = (doc: InspectionDoc, prenom: string) => membres(doc).find((m) => egal(m.prenom, prenom))?.r;
 
-/** The registrations table (chapter 2.6, TP 2): a table, not the members nor the sports, with a reference to each. */
+/** The registrations table (chapter 2.5, TP 2): a table, not the members nor the sports, with a reference to each. */
 export function inscriptions(doc: InspectionDoc, tAdh = adherents(doc), tSports = sports(doc)): { t: Table; adh: Colonne; sport: Colonne } | undefined {
   if (!tAdh || !tSports) return undefined;
   for (const t of doc.tables()) {

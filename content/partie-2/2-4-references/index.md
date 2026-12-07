@@ -5,7 +5,7 @@ objectifs:
   - choisir ce que la référence affiche
   - afficher le tarif ou l'horaire d'un sport sans rien recopier
 duree: 40
-prerequis: [2-4-types]
+prerequis: [2-3-types]
 bacASable: bac-2-5
 ---
 

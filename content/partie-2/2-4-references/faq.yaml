@@ -3,4 +3,4 @@
 - question: Que se passe-t-il si je supprime le sport Yoga de la table Sports ?
   reponse: Les adhérents qui faisaient du yoga gardent une référence vers une ligne qui n'existe plus. Grist l'affiche en rouge. Avant de supprimer une ligne, vérifiez qui y fait référence.
 - question: Une référence peut-elle pointer vers plusieurs lignes ?
-  reponse: Oui, avec le type **Référence multiple**. C'est le sujet du chapitre suivant, [Plusieurs-à-plusieurs](#/chapitre/2-6-plusieurs-a-plusieurs).
+  reponse: Oui, avec le type **Référence multiple**. C'est le sujet du chapitre suivant, [Plusieurs-à-plusieurs](#/chapitre/2-5-plusieurs-a-plusieurs).

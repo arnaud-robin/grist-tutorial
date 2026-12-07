@@ -5,7 +5,7 @@ objectifs:
   - ajouter, renommer et masquer des colonnes
   - construire la table des sports du Relais Sportif
 duree: 30
-prerequis: [2-2-clavier]
+prerequis: [2-1-interface]
 bacASable: p12-nouveau-document
 ---
 
@@ -56,6 +56,19 @@ Pour **ajouter** une colonne, cliquez sur le **+** à droite des en-têtes, puis
 
 ::repere{cible="ajout-colonne" texte="Le + ajoute une colonne à la table" bouton="Montrer le +"}
 
+Au clavier, `Alt` + `=` insère une colonne à droite de celle du curseur (`Alt` + `Maj` + `=` à gauche) et place directement le curseur sur son nom. `Contrôle` + `M` renomme la colonne du curseur ; sur Mac aussi, c'est bien la touche Contrôle, pas `⌘`.
+
+## Ajouter et supprimer des lignes
+
+Pour ajouter une ligne, tapez simplement dans la dernière ligne, vide, de la table : Grist en ajoute une nouvelle dessous. Pour insérer une ligne ailleurs, faites un clic droit sur son numéro, ou utilisez le clavier :
+
+| Pour… | Tapez |
+|---|---|
+| insérer une ligne sous le curseur | `Ctrl` + `Entrée` |
+| insérer une ligne au-dessus | `Ctrl` + `Maj` + `Entrée` |
+| dupliquer la ligne | `Ctrl` + `Maj` + `D` |
+| supprimer la ligne | `Ctrl` + `Suppr`, puis `Entrée` pour confirmer |
+
 Dès que vous tapez des valeurs, Grist devine le [[type de colonne]] : des nombres pour le tarif, du texte pour l'horaire. Vous apprendrez à choisir ce type vous-même au chapitre suivant.
 
 À vous de construire la table des sports, étape par étape.
@@ -68,6 +81,8 @@ Une colonne utile aux comptes n'intéresse pas forcément l'accueil. Plutôt que
 
 ::capture{tables-masquer-colonne alt="Le menu d'une colonne ouvert, avec les choix Renommer la colonne, Masquer la colonne et Supprimer la colonne."}
 
+Au clavier : `Alt` + `Maj` + `-` masque la colonne du curseur.
+
 Masquer ne retire la colonne que de **cette vue**. La colonne et ses valeurs restent dans la table : on les retrouve dans les [[données source]], et on peut les réafficher depuis le [[panneau de création]] : onglet **Table**, puis **Vue**, rubrique **Colonnes cachées**.
 
 :::essayez tables-masquer
@@ -75,7 +90,7 @@ Cliquez d'abord sur **Préparer Grist pour cet essai**. Dans la table Adherents,
 :::
 
 :::attention Masquer ou supprimer
-**Supprimer la colonne** efface la colonne et toutes ses valeurs, pour toutes les vues. Si vous voulez seulement alléger l'affichage, masquez. En cas d'erreur, `Ctrl` + `Z` annule.
+**Supprimer la colonne** efface la colonne et toutes ses valeurs, pour toutes les vues. Si vous voulez seulement alléger l'affichage, masquez. Au clavier, `Alt` + `-` supprime la colonne du curseur. En cas d'erreur, `Ctrl` + `Z` annule.
 :::
 
 ## À retenir

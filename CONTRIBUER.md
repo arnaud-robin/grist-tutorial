@@ -1,6 +1,6 @@
 # Contribuer au cours
 
-Ce guide s'adresse aux formateurs qui écrivent les chapitres et aux développeurs qui écrivent les vérifications. Le chapitre pilote [2.5 Les références](content/partie-2/2-5-references/) sert de modèle : partez de lui.
+Ce guide s'adresse aux formateurs qui écrivent les chapitres et aux développeurs qui écrivent les vérifications. Le chapitre pilote [2.4 Les références](content/partie-2/2-4-references/) sert de modèle : partez de lui.
 
 ## Le ton
 
@@ -17,7 +17,7 @@ titre: Les références
 objectifs:
   - relier deux tables avec une colonne de type Référence
 duree: 40
-prerequis: [2-4-types]
+prerequis: [2-3-types]
 bacASable: bac-2-5        # le document du Grist en direct (un état de content/etats/)
 ---
 

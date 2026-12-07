@@ -21,8 +21,8 @@
 - terme: conversion de type
   definition: "Le changement du type d'une colonne (de Texte à Date, par exemple). Grist convertit les valeurs existantes ; celles qu'il ne comprend pas s'affichent en rouge."
   variantes: [conversion, convertir]
-  chapitre: 2-4-types
+  chapitre: 2-3-types
 - terme: relation plusieurs-à-plusieurs
   definition: "Un lien où chaque ligne d'une table peut être liée à plusieurs lignes de l'autre, et inversement : un adhérent pratique plusieurs sports, un sport a plusieurs adhérents."
   variantes: [plusieurs-à-plusieurs]
-  chapitre: 2-6-plusieurs-a-plusieurs
+  chapitre: 2-5-plusieurs-a-plusieurs

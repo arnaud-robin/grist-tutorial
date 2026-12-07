@@ -63,7 +63,7 @@ tables:
     colonnes: [Désignation, Prix unitaire]
 ```
 
-Les deux structures sont justes, chacune pour son besoin. Ce qui serait faux, c'est de recopier la désignation et le prix de l'article sur chaque commande, ou de créer des colonnes Article 1, Article 2, Article 3. Vous retrouverez cette idée au chapitre 2.6, avec les adhérents qui pratiquent plusieurs sports.
+Les deux structures sont justes, chacune pour son besoin. Ce qui serait faux, c'est de recopier la désignation et le prix de l'article sur chaque commande, ou de créer des colonnes Article 1, Article 2, Article 3. Vous retrouverez cette idée au chapitre 2.5, avec les adhérents qui pratiquent plusieurs sports.
 
 ::exercice{modeliser-commandes}
 

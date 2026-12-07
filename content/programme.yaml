@@ -21,32 +21,32 @@ parties:
         exercicesPrevus: "Modélisation : le Relais Sportif. Modélisation : les commandes à plusieurs articles (4 tables)"
   - id: 2
     titre: Construire ses premières tables
-    resume: L'interface, le clavier, les tables, les types de colonnes et les références entre tables, sur le fil rouge du Relais Sportif.
+    resume: L'interface, les tables, les types de colonnes, les références entre tables et le clavier, sur le fil rouge du Relais Sportif.
     items:
       - id: 2-1-interface
         titre: L'interface
         notions: Accueil, document, pages, vues, panneau de création, données source
         exercicesPrevus: "Visite guidée avec repères, puis 4 micro-manipulations"
-      - id: 2-2-clavier
-        titre: Le clavier
-        notions: Se déplacer, sélectionner, saisir, lignes, annuler, colonnes
-        exercicesPrevus: "Défi chrono : niveaux 1 à 6 du speedrun"
-      - id: 2-3-tables-colonnes
+      - id: 2-2-tables-colonnes
         titre: Tables et colonnes
         notions: Créer une table, la renommer, ajouter, renommer, masquer des colonnes
         exercicesPrevus: "Pas à pas : la table Sport"
-      - id: 2-4-types
+      - id: 2-3-types
         titre: Les types de colonnes
         notions: Texte, Numérique, Entier, Date, Booléen (case à cocher), Choix, Choix multiple, Pièce jointe
         exercicesPrevus: "À vous : la table Adhérents. Débogage : un Tarif en Texte. Refonte : « Judo / judo / JUDO » en Choix propre"
-      - id: 2-5-references
+      - id: 2-4-references
         titre: Les références
         notions: Type Référence, colonne d'affichage, champs rapportés
         exercicesPrevus: "Pas à pas : relier chaque adhérent à son sport. Pas à pas : afficher le tarif. À vous : afficher l'horaire"
-      - id: 2-6-plusieurs-a-plusieurs
+      - id: 2-5-plusieurs-a-plusieurs
         titre: Plusieurs-à-plusieurs
         notions: Liste de références, table de liaison, quand choisir l'une ou l'autre
         exercicesPrevus: "À vous : un 2e sport. Refonte : passer à une table Inscriptions"
+      - id: 2-6-clavier
+        titre: Le clavier
+        notions: "Récapitulatif des raccourcis : se déplacer, sélectionner, saisir, lignes, annuler, colonnes"
+        exercicesPrevus: "Défi chrono : six séries de missions au clavier"
       - id: tp-2
         kind: tp
         titre: "TP 2 · Le Relais Sportif"

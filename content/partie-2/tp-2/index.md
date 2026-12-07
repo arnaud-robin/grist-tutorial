@@ -4,7 +4,7 @@ objectifs:
   - construire seul une base complète à partir d'un énoncé
   - choisir les tables, les types et les références
 duree: 45
-prerequis: [2-6-plusieurs-a-plusieurs]
+prerequis: [2-5-plusieurs-a-plusieurs]
 ---
 
 ## L'énoncé
@@ -34,7 +34,7 @@ Les quatre adhérents, avec leur nom, leur prénom, leur e-mail, leur date de na
 Une table qui relie les adhérents et les sports, une ligne par inscription, avec sa date. Chaque inscription affiche le tarif de son sport, sans le recopier : si le tarif du judo change, il doit changer sur toutes les inscriptions au judo.
 
 :::pourquoi Pourquoi une table des inscriptions ?
-Marie pratique deux sports, et chaque inscription a sa propre date. Une colonne Sport chez les adhérents ne suffirait pas : c'est la situation du chapitre 2.6.
+Marie pratique deux sports, et chaque inscription a sa propre date. Une colonne Sport chez les adhérents ne suffirait pas : c'est la situation du chapitre 2.5.
 :::
 
 ::exercice{tp2-relais-sportif}

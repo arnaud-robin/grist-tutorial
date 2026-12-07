@@ -5,7 +5,7 @@ objectifs:
   - convertir une colonne sans perdre de valeurs
   - remplacer des saisies libres par une liste de choix
 duree: 40
-prerequis: [2-3-tables-colonnes]
+prerequis: [2-2-tables-colonnes]
 bacASable: p12-adherents-texte
 ---
 
@@ -53,11 +53,13 @@ Le format d'affichage (le symbole €, le nombre de décimales) se règle dans l
 
 Une colonne **Date** contient de vraies dates : Grist sait les trier, les filtrer par mois, calculer un âge ou un délai (chapitre 3.3). Une date tapée dans une colonne Texte n'est qu'une suite de caractères : « 02/11/2010 » viendrait avant « 14/03/2012 » dans un tri, mais aussi avant « 03/01/1990 »…
 
+Pour saisir la date du jour, `Ctrl` + `;` la tape pour vous.
+
 **Date et heure** ajoute l'heure. Ne l'utilisez que si l'heure compte vraiment : pour une date de naissance ou une date d'inscription, **Date** suffit.
 
 ## Booléen : la case à cocher
 
-Le type **Booléen** n'a que deux valeurs, vrai ou faux. Grist l'affiche comme une case à cocher : on la coche ou la décoche d'un clic. C'est le type idéal pour « Réglé », « Certificat fourni », « Présent ».
+Le type **Booléen** n'a que deux valeurs, vrai ou faux. Grist l'affiche comme une case à cocher : on la coche ou la décoche d'un clic, ou avec `Entrée` au clavier. C'est le type idéal pour « Réglé », « Certificat fourni », « Présent ».
 
 :::pourquoi Plutôt qu'une colonne « oui / non »
 Avec du texte, on trouve vite « oui », « Oui », « OK », « x » et « payé ». Une case à cocher n'a que deux états : impossible de se tromper, et Grist compte les cases cochées sans hésiter.

@@ -57,10 +57,10 @@ criteres:
       absente: Il faut d'abord une colonne qui affiche le tarif.
       mutation: "La vérification n'a pas pu changer le tarif du judo."
 erreurs:
-  sport-dans-adherents: "Marie est inscrite au judo et au yoga : une colonne Sport dans la table des adhérents ne suffit pas. Créez une table des inscriptions (chapitre 2.6)."
-  tarif-texte: "Le tarif des sports est en Texte. Changez son type en Numérique (chapitre 2.4)."
-  date-texte: "La date de naissance est en Texte. Changez son type en Date (chapitre 2.4)."
-  tarif-tape: "Le tarif des inscriptions est tapé à la main : s'il change dans les sports, il ne suivra pas. Utilisez un champ rapporté (chapitre 2.5)."
+  sport-dans-adherents: "Marie est inscrite au judo et au yoga : une colonne Sport dans la table des adhérents ne suffit pas. Créez une table des inscriptions (chapitre 2.5)."
+  tarif-texte: "Le tarif des sports est en Texte. Changez son type en Numérique (chapitre 2.3)."
+  date-texte: "La date de naissance est en Texte. Changez son type en Date (chapitre 2.3)."
+  tarif-tape: "Le tarif des inscriptions est tapé à la main : s'il change dans les sports, il ne suivra pas. Utilisez un champ rapporté (chapitre 2.4)."
 indices:
   - "Commencez par le schéma : combien de sujets dans l'énoncé ? Lequel relie les deux autres ?"
   - "Trois tables : Sports, Adherents, Inscriptions. Inscriptions a deux colonnes de type Référence et une Date. Le tarif s'y affiche avec **+** › **Champ rapporté**."

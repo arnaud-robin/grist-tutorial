@@ -5,7 +5,7 @@ objectifs:
   - ajouter une vue à une page
   - comprendre qu'une vue montre les données sans les recopier
 duree: 30
-prerequis: [2-5-references]
+prerequis: [2-4-references]
 bacASable: p4-club
 ---
 

@@ -42,4 +42,4 @@ reussite: |
   La colonne Sport ne contient plus du texte, mais un lien vers la ligne de chaque sport. Une faute de frappe n'est plus possible : on choisit le sport dans une liste.
 liens:
   - titre: Le type Référence
-    href: "#/chapitre/2-5-references#le-type-reference"
+    href: "#/chapitre/2-4-references#le-type-reference"

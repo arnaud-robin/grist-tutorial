@@ -4,7 +4,7 @@ objectifs:
   - relier deux vues d'une même page avec « Sélectionné par »
   - construire une page maître-détail
 duree: 25
-prerequis: [4-1-vues, 2-5-references]
+prerequis: [4-1-vues, 2-4-references]
 bacASable: p4-club
 ---
 
@@ -27,7 +27,7 @@ Le réglage qui relie deux vues s'appelle [[Sélectionné par|sélectionné par]
 
 ::capture{selectionne-par alt="Une page avec la table des sports et la table des adhérents. Tennis est sélectionné : la table des adhérents ne montre que Paul et Nathan. Dans le panneau de création, onglet Données source, Sélectionner par vaut SPORTS."}
 
-Grist sait relier les adhérents aux sports parce que la colonne **Sport** des adhérents est une [[référence]] vers la table Sports (chapitre 2.5). Sans référence, pas de liaison possible : c'est une raison de plus de bien relier ses tables.
+Grist sait relier les adhérents aux sports parce que la colonne **Sport** des adhérents est une [[référence]] vers la table Sports (chapitre 2.4). Sans référence, pas de liaison possible : c'est une raison de plus de bien relier ses tables.
 
 Le panneau affiche aussi, en anglais dans cette version, « Link applies filter : Sport = Tennis ». C'est exactement ce que fait la liaison : un filtre automatique, qui change à chaque clic.
 

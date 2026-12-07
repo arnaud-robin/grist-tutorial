@@ -24,4 +24,4 @@ donnees:
     - nom: Sports
       colonnes: [Nom du sport, Tarif, Horaire, Places]
 reussite: |
-  Deux sujets, deux tables, reliées. Le tarif du judo n'est plus écrit qu'une fois. C'est la structure que vous construirez dans Grist au chapitre 2.5.
+  Deux sujets, deux tables, reliées. Le tarif du judo n'est plus écrit qu'une fois. C'est la structure que vous construirez dans Grist au chapitre 2.4.

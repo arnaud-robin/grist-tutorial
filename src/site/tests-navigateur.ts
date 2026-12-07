@@ -1,5 +1,5 @@
 // Checks of the access rules evaluator, run by tests/run.cjs on the live
-// document of chapter 2.5 (members linked to their sport).
+// document of chapter 2.4 (members linked to their sport).
 import type { PanneauGrist } from '../grist/panneau';
 import { InspectionDoc } from '../grist/inspection';
 import { ConfigAcces, UtilisateurFictif, lignesLisibles, decider, compiler } from '../exercices/acces';

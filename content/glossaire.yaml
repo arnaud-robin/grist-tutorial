@@ -17,29 +17,29 @@
 - terme: colonne
   definition: Une information décrite pour chaque ligne d'une table (le nom, le tarif). Chaque colonne a un type.
   variantes: [colonnes]
-  chapitre: 2-3-tables-colonnes
+  chapitre: 2-2-tables-colonnes
 - terme: type de colonne
   definition: "La nature des valeurs d'une colonne : Texte, Numérique, Date, Booléen (case à cocher), Choix, Référence… Il décide de ce qu'on peut saisir et calculer."
   variantes: [type, types]
-  chapitre: 2-4-types
+  chapitre: 2-3-types
 - terme: référence
   definition: Une colonne dont chaque cellule pointe vers une ligne d'une autre table. Elle évite de recopier des informations.
   variantes: [références]
-  chapitre: 2-5-references
+  chapitre: 2-4-references
 - terme: colonne d'affichage
   definition: "Pour une colonne Référence, la colonne de la table liée que la cellule montre (« Montrer la colonne »). Elle ne change pas la ligne pointée."
-  chapitre: 2-5-references
+  chapitre: 2-4-references
 - terme: champ rapporté
   definition: "Une colonne qui affiche une information d'une table liée, grâce à une référence. C'est une formule comme `$Sport.Tarif`."
   variantes: [champs rapportés]
-  chapitre: 2-5-references
+  chapitre: 2-4-references
 - terme: référence multiple
   definition: Une colonne dont chaque cellule peut pointer vers plusieurs lignes d'une autre table.
   variantes: [liste de références]
-  chapitre: 2-6-plusieurs-a-plusieurs
+  chapitre: 2-5-plusieurs-a-plusieurs
 - terme: table de liaison
   definition: "Une table qui relie deux autres tables, une ligne par lien (par exemple Inscriptions : un adhérent, un sport, une date)."
-  chapitre: 2-6-plusieurs-a-plusieurs
+  chapitre: 2-5-plusieurs-a-plusieurs
 - terme: formule
   definition: "Un calcul écrit une seule fois pour toute une colonne, qui commence par = (par exemple `$Tarif * 2`). Grist le refait tout seul quand les données changent."
   variantes: [formules]

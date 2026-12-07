@@ -16,7 +16,7 @@
     - texte: Dans la table des sports, une colonne avec la liste de ses adhérents.
       explication: "Il faudrait mettre à jour la ligne du sport à chaque inscription, avec plusieurs noms dans une cellule."
     - texte: Dans une troisième table, obligatoirement.
-      explication: "Pour un seul sport par adhérent, une référence suffit. La troisième table sert quand un adhérent a plusieurs sports (chapitre 2.6)."
+      explication: "Pour un seul sport par adhérent, une référence suffit. La troisième table sert quand un adhérent a plusieurs sports (chapitre 2.5)."
 
 - question: "Un même professeur encadre le judo et le yoga. Où ranger son téléphone ?"
   options:

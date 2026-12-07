@@ -48,7 +48,7 @@ Les cellules fusionnées d'un tableur n'existent pas dans une base de données. 
 
 Quand on part d'un grand tableau, on range chaque colonne dans la table de son sujet. Puis on relie les tables.
 
-Relier deux tables, c'est dire que chaque ligne de l'une **renvoie à** une ligne de l'autre. Marie Martin pratique le judo : sa ligne dans la table des adhérents renvoie à la ligne « Judo » de la table des sports, où sont écrits le tarif et l'horaire. Ce lien s'appelle une [[référence]] ; vous la créerez dans Grist au chapitre 2.5.
+Relier deux tables, c'est dire que chaque ligne de l'une **renvoie à** une ligne de l'autre. Marie Martin pratique le judo : sa ligne dans la table des adhérents renvoie à la ligne « Judo » de la table des sports, où sont écrits le tarif et l'horaire. Ce lien s'appelle une [[référence]] ; vous la créerez dans Grist au chapitre 2.4.
 
 :::pourquoi Dans quel sens relier ?
 Un adhérent pratique **un** sport, un sport a **plusieurs** adhérents. Le lien part du côté « plusieurs » : c'est la ligne de l'adhérent qui dit quel est son sport. Dans l'exercice, c'est donc sous la table des adhérents que vous choisirez vers quelle table elle renvoie.

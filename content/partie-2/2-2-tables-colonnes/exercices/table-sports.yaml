@@ -60,4 +60,4 @@ reussite: |
   Votre première table est construite : un sujet (les sports), des colonnes bien nommées, une ligne par sport. Grist a même deviné que Tarif et Places contiennent des nombres.
 liens:
   - titre: Renommer une table
-    href: "#/chapitre/2-3-tables-colonnes#renommer-une-table"
+    href: "#/chapitre/2-2-tables-colonnes#renommer-une-table"

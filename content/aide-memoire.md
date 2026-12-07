@@ -7,18 +7,23 @@
 | Chercher | Ctrl + F | ⌘ + F |
 | Ouvrir la fiche de la ligne | Espace | Espace |
 | Sélectionner jusqu'en bas | Ctrl + Maj + ↓ | ⌘ + ⇧ + ↓ |
+| Sélectionner jusqu'au bout de la ligne | Ctrl + Maj + → | ⌘ + ⇧ + → |
 | Tout sélectionner | Ctrl + A | ⌘ + A |
 | Modifier une cellule sans l'effacer | Entrée ou F2 | Entrée |
 | Date du jour | Ctrl + ; | ⌘ + ; |
+| Cocher ou décocher une case | Entrée | Entrée |
 | Vider les cellules sélectionnées | Suppr | ⌫ |
 | Insérer une ligne en dessous | Ctrl + Entrée | ⌘ + Entrée |
+| Insérer une ligne au-dessus | Ctrl + Maj + Entrée | ⌘ + ⇧ + Entrée |
 | Dupliquer la ligne | Ctrl + Maj + D | ⌘ + ⇧ + D |
 | Supprimer la ligne | Ctrl + Suppr | ⌘ + ⌫ |
 | Recopier vers le bas | Ctrl + D | ⌘ + D |
-| Annuler, rétablir | Ctrl + Z, Ctrl + Maj + Z | ⌘ + Z, ⌘ + ⇧ + Z |
-| Insérer une colonne à droite | Alt + = | ⌥ + = |
-| Renommer la colonne | Ctrl + M | ⌘ + M |
-| Page suivante | Alt + ↓ | ⌥ + ↓ |
+| Annuler, rétablir | Ctrl + Z, Ctrl + Y | ⌘ + Z, ⌘ + ⇧ + Z |
+| Insérer une colonne à droite, à gauche | Alt + =, Alt + Maj + = | ⌥ + =, ⌥ + ⇧ + = |
+| Renommer la colonne | Ctrl + M | Ctrl + M (pas ⌘) |
+| Supprimer la colonne | Alt + - | ⌥ + - |
+| Masquer la colonne | Alt + Maj + - | ⌥ + ⇧ + - |
+| Page suivante, précédente | Alt + ↓, Alt + ↑ | ⌥ + ↓, ⌥ + ↑ |
 
 ## Formules
 

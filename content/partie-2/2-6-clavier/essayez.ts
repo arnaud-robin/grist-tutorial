@@ -10,7 +10,8 @@ export default {
       if (!a) return false;
       const c = doc.curseur();
       const ids = doc.lignes(a.id).map((r) => r.id);
-      return c.table === a.id && c.rowId === ids[ids.length - 1];
+      // Ctrl + ↓ lands on the empty "new" row, under the last record.
+      return c.table === a.id && (c.rowId === 'new' || c.rowId === ids[ids.length - 1]);
     },
   },
 } satisfies Record<string, Essayez>;

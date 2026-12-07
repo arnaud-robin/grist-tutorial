@@ -5,7 +5,7 @@ objectifs:
   - choisir entre une référence multiple et une table de liaison
   - construire une table de liaison sans perdre de données
 duree: 40
-prerequis: [2-5-references]
+prerequis: [2-4-references]
 ---
 
 ## Un adhérent, plusieurs sports

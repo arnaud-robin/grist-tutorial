@@ -79,9 +79,13 @@ C'est l'endroit où vérifier qu'une table existe bien, même si aucune page ne 
 Dans la rubrique **Outils**, à gauche, cliquez sur **Données source**. Regardez combien de lignes compte chaque table, puis revenez à une page.
 :::
 
+## Saisir dans une cellule
+
+Grist se manie comme un tableur. Les flèches du clavier déplacent le curseur d'une cellule à l'autre. Tapez directement sur une cellule pour remplacer sa valeur, puis `Entrée` pour valider. Pour corriger une valeur sans tout retaper, appuyez d'abord sur `Entrée` : le curseur se place dans la cellule. `Échap` abandonne la saisie.
+
 ## Annuler et retrouver
 
-En haut, les flèches **Annuler** et **Rétablir** défont et refont vos dernières actions, comme `Ctrl` + `Z`. La loupe cherche un mot dans tout le document. Et l'**historique du document**, dans les outils, garde la trace de chaque modification.
+En haut, les flèches **Annuler** et **Rétablir** défont et refont vos dernières actions. Au clavier, `Ctrl` + `Z` annule : rien n'est perdu, essayez sans crainte. La loupe (`Ctrl` + `F`) cherche un mot dans tout le document. Et l'**historique du document**, dans les outils, garde la trace de chaque modification.
 
 ::repere{cible="annuler" texte="Annuler la dernière action" bouton="Montrer Annuler"}
 
@@ -92,6 +96,7 @@ En haut, les flèches **Annuler** et **Rétablir** défont et refont vos derniè
 - Une page contient une ou plusieurs **vues** ; la **fiche** affiche un seul enregistrement (touche `Espace`).
 - Le **panneau de création**, à droite, règle les colonnes (onglet Colonne) et les vues (onglet Table).
 - Les **données source** listent toutes les tables, avec toutes leurs lignes.
+- Quatre touches suffisent pour commencer : `Entrée` pour modifier une cellule, `Échap` pour abandonner, `Ctrl` + `Z` pour annuler, les flèches pour se déplacer.
 :::
 
 ::quiz

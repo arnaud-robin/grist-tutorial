@@ -5,7 +5,7 @@ objectifs:
   - régler la correspondance des colonnes
   - mettre à jour des lignes existantes par import, sans doublon
 duree: 30
-prerequis: [2-5-references]
+prerequis: [2-4-references]
 bacASable: p4-club
 ---
 

@@ -223,11 +223,11 @@ async function testerExercice(page, id) {
     const ctxMac = await browser.newContext({ locale: 'fr-FR', viewport: { width: 1440, height: 900 } });
     await ctxMac.addInitScript(() => Object.defineProperty(navigator, 'platform', { get: () => 'MacIntel' }));
     const mac = await ctxMac.newPage();
-    await mac.goto(`${base}#/chapitre/2-2-clavier`);
+    await mac.goto(`${base}#/chapitre/2-6-clavier`);
     await mac.waitForSelector('.fg-cours-texte');
     await mac.waitForTimeout(300);
     const t = await mac.evaluate(() => document.querySelector('.fg-cours-texte').innerText);
-    (t.includes('⌘ + ↓') && !/\bCtrl\b|\bSuppr\b/.test(t) ? ok : ko)('2.2 affiche ⌘ et ⌫ sur Mac, sans Ctrl ni Suppr');
+    (t.includes('⌘ + ↓') && !/\bCtrl\b|\bSuppr\b/.test(t) ? ok : ko)('2.6 affiche ⌘ et ⌫ sur Mac, sans Ctrl ni Suppr');
     await mac.goto(`${base}#/aide-memoire`);
     await mac.waitForTimeout(300);
     ((await mac.evaluate(() => document.querySelector('.fg-aide-memoire').innerText.includes('Ctrl + ↓'))) ? ok : ko)('l’aide-mémoire garde sa colonne Windows');
