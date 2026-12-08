@@ -162,11 +162,17 @@ function compilerMd(md, ctx, chap) {
   return marked.parse(out.join('\n'));
 }
 
+/** HTML text to plain text: entities decoded, &amp; last so "&amp;lt;" stays "&lt;". */
+const decoder = (t) => t
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+
 /** h2 get ids; returns the sections for the table of contents and the search. */
 function sectionner(html, chapId) {
   const sections = [];
   html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => {
-    const titre = t.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    const titre = decoder(t.replace(/<[^>]+>/g, ''));
     const id = slug(titre);
     sections.push({ id, titre });
     return `<h2 id="${id}" tabindex="-1">${t}</h2>`;
@@ -175,7 +181,8 @@ function sectionner(html, chapId) {
   const parts = html.split(/<h2 /);
   const recherche = parts.map((p, i) => {
     const s = i === 0 ? { id: '', titre: '' } : sections[i - 1];
-    const txt = p.replace(/^[^>]*>/, (x) => (i === 0 ? x : '')).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+    const brut = p.replace(/^[^>]*>/, (x) => (i === 0 ? x : '')).replace(/<[^>]+>/g, ' ');
+    const txt = decoder(brut).replace(/\s+/g, ' ').trim();
     return { chapitre: chapId, section: s.id, titre: s.titre, texte: txt };
   }).filter((r) => r.texte.length > 20);
   return { html, sections, recherche };
@@ -248,7 +255,7 @@ export function compiler() {
       const { html, sections, recherche: rech } = sectionner(compilerMd(body, ctx, chap), it.id);
       chap.html = html;
       chap.sections = sections;
-      recherche.push(...rech.map((r) => ({ ...r, chapitreTitre: chap.kind === 'tp' ? `TP ${p.id} · ${chap.titre}` : chap.titre })));
+      recherche.push(...rech.map((r) => ({ ...r, chapitreTitre: chap.kind === 'tp' ? `TP ${p.id} · ${chap.titre}` : chap.kind === 'examen' ? chap.titre : `${it.id.split('-').slice(0, 2).join('.')} ${chap.titre}` })));
       chap.aRetenir = chap.aRetenir;
       chap.quiz = compilerQuiz(lireYaml(join(dir, 'quiz.yaml')), relative(ROOT, join(dir, 'quiz.yaml')));
       if (chap.quiz && !body.includes('::quiz') && chap.kind !== 'examen') err(`${ctx} : quiz.yaml existe mais le chapitre n'a pas de bloc ::quiz`);

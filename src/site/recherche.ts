@@ -3,23 +3,28 @@
 import { CONTENU } from './contenu';
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const index = CONTENU.recherche.map((r) => ({ ...r, n: norm(`${r.titre} ${r.texte}`), nt: norm(`${r.chapitreTitre} ${r.titre}`) }));
-const gloss = CONTENU.glossaire.map((g) => ({ ...g, n: norm(`${g.terme} ${g.definition.replace(/<[^>]+>/g, '')}`) }));
+const index = CONTENU.recherche.map((r) => ({ ...r, n: norm(`${r.chapitreTitre} ${r.titre} ${r.texte}`), nt: norm(`${r.chapitreTitre} ${r.titre}`) }));
+// Definitions are HTML: the browser turns them into plain text, entities included.
+const texte = (h: string) => new DOMParser().parseFromString(h, 'text/html').body.textContent ?? '';
+const gloss = CONTENU.glossaire.map((g) => ({ ...g, texte: texte(g.definition) })).map((g) => ({ ...g, n: norm(`${g.terme} ${g.texte}`) }));
 
 export interface Resultat { href: string; titre: string; sousTitre: string; extrait: string }
 
 export function chercher(q: string): Resultat[] {
-  const mots = norm(q).split(/[^a-z0-9$]+/).filter((m) => m.length > 1);
+  // Single digits count: "TP 2" or "2 3" must not lose their number.
+  const mots = norm(q).split(/[^a-z0-9$]+/).filter((m) => m.length > 1 || /\d/.test(m));
   if (!mots.length) return [];
+  const phrase = norm(q).trim();
   const res: (Resultat & { score: number })[] = [];
   for (const g of gloss) {
     if (mots.every((m) => g.n.includes(m))) {
-      res.push({ href: `#/glossaire#${g.cle}`, titre: g.terme, sousTitre: 'Glossaire', extrait: g.definition.replace(/<[^>]+>/g, ''), score: 100 });
+      res.push({ href: `#/glossaire#${g.cle}`, titre: g.terme, sousTitre: 'Glossaire', extrait: g.texte, score: 100 });
     }
   }
   for (const r of index) {
     if (!mots.every((m) => r.n.includes(m))) continue;
-    const score = mots.reduce((s, m) => s + (r.nt.includes(m) ? 10 : 0) + r.n.split(m).length - 1, 0);
+    // The whole query found in a title ("tp 2", "2.3") beats scattered words.
+    const score = (r.nt.includes(phrase) ? 1000 : 0) + mots.reduce((s, m) => s + (r.nt.includes(m) ? 10 : 0) + r.n.split(m).length - 1, 0);
     const i = r.n.indexOf(mots[0]);
     const debut = Math.max(0, i - 80);
     const extrait = (debut ? '…' : '') + r.texte.slice(debut, debut + 220) + (r.texte.length > debut + 220 ? '…' : '');
