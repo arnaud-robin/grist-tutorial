@@ -1,5 +1,5 @@
 ---
-titre: "TP 5 · Ouvrir le club aux profs"
+titre: "Ouvrir le club aux profs"
 duree: 30
 prerequis: [5-2-regles-acces]
 ---

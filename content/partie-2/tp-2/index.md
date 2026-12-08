@@ -1,5 +1,5 @@
 ---
-titre: "TP 2 · Le Relais Sportif"
+titre: "Le Relais Sportif"
 objectifs:
   - construire seul une base complète à partir d'un énoncé
   - choisir les tables, les types et les références

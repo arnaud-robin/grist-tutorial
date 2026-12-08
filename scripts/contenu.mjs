@@ -248,7 +248,7 @@ export function compiler() {
       const { html, sections, recherche: rech } = sectionner(compilerMd(body, ctx, chap), it.id);
       chap.html = html;
       chap.sections = sections;
-      recherche.push(...rech.map((r) => ({ ...r, chapitreTitre: chap.titre })));
+      recherche.push(...rech.map((r) => ({ ...r, chapitreTitre: chap.kind === 'tp' ? `TP ${p.id} · ${chap.titre}` : chap.titre })));
       chap.aRetenir = chap.aRetenir;
       chap.quiz = compilerQuiz(lireYaml(join(dir, 'quiz.yaml')), relative(ROOT, join(dir, 'quiz.yaml')));
       if (chap.quiz && !body.includes('::quiz') && chap.kind !== 'examen') err(`${ctx} : quiz.yaml existe mais le chapitre n'a pas de bloc ::quiz`);

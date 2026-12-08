@@ -49,7 +49,7 @@ parties:
         exercicesPrevus: "Défi chrono : six séries de missions au clavier"
       - id: tp-2
         kind: tp
-        titre: "TP 2 · Le Relais Sportif"
+        titre: "Le Relais Sportif"
         notions: Toute la partie 2
         exercicesPrevus: Construire la structure complète à partir d'un énoncé, sans pas à pas
   - id: 3
@@ -82,7 +82,7 @@ parties:
         exercicesPrevus: "Débogage : 3 formules cassées à réparer"
       - id: tp-3
         kind: tp
-        titre: "TP 3 · Les comptes du club"
+        titre: "Les comptes du club"
         notions: Toute la partie 3
         exercicesPrevus: Tarifs, reste à payer, places restantes, alerte « complet »
   - id: 4
@@ -115,7 +115,7 @@ parties:
         exercicesPrevus: "À vous : importer la liste des nouveaux adhérents, puis une mise à jour des e-mails"
       - id: tp-4
         kind: tp
-        titre: "TP 4 · Le tableau de bord du club"
+        titre: "Le tableau de bord du club"
         notions: Toute la partie 4
         exercicesPrevus: Pages, filtres, tableau de bord, formulaire d'inscription
   - id: 5
@@ -140,7 +140,7 @@ parties:
         exercicesPrevus: Cours et captures, sans exercice
       - id: tp-5
         kind: tp
-        titre: "TP 5 · Ouvrir le club aux profs"
+        titre: "Ouvrir le club aux profs"
         notions: 5.1 à 5.3
         exercicesPrevus: Règles d'accès du Relais Sportif
   - id: 6

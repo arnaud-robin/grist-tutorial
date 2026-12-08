@@ -15,7 +15,7 @@ import { chargerEtat, departDe, jouerSolution, resoudreActions } from '../exerci
 import { InspectionDoc } from '../grist/inspection';
 import { SELECTEURS, trouver } from '../grist/selecteurs';
 import { Atelier, libelleType } from './atelier';
-import { CONTENU, item, items, partie, publies, lienItem, numero, voisins, Item } from './contenu';
+import { CONTENU, item, items, partie, publies, lienItem, numero, intitule, voisins, Item } from './contenu';
 import { el, html, raw, esc, $, $$, annoncer, duree, telecharger, dateFr } from './dom';
 import * as P from './progression';
 import { rendreQuiz } from './quiz';
@@ -163,7 +163,7 @@ function accueil() {
       <li><span class="fr-icon-checkbox-circle-line" aria-hidden="true"></span> Chaque exercice est vérifié, avec de l'aide quand on bloque</li>
       <li><span class="fr-icon-lock-line" aria-hidden="true"></span> Sans compte : rien ne quitte votre navigateur</li>
     </ul>
-    ${suivant ? html`<a class="fr-btn fr-btn--lg fr-icon-arrow-right-line fr-btn--icon-right" href="${lienItem(suivant)}">${commence ? `Reprendre : ${numero(suivant)} ${suivant.titre}` : 'Commencer le cours'}</a>` : ''}
+    ${suivant ? html`<a class="fr-btn fr-btn--lg fr-icon-arrow-right-line fr-btn--icon-right" href="${lienItem(suivant)}">${commence ? `Reprendre : ${intitule(suivant)}` : 'Commencer le cours'}</a>` : ''}
     ${P.apercu() ? html`<p class="fr-badge fr-badge--warning fr-mt-2w">Mode aperçu formateur : toutes les parties sont ouvertes</p>` : ''}
   </div></div>
   <div class="fr-container fr-my-6w">
@@ -230,13 +230,13 @@ async function pageChapitre(id: string, ancre?: string) {
   if (c.kind === 'examen') { location.hash = '#/examen'; return; }
   // An exercise of another chapter does not follow the learner here.
   if (atelier.exerciceOuvert && !c.exercices.includes(atelier.exerciceOuvert)) atelier.laisserExercice();
-  titre(`${numero(c)} ${c.titre}`);
+  titre(intitule(c));
   const p = partie(c.partie)!;
   const { avant, apres } = voisins(id);
   if (c.statut === 'prevu') {
     avecAtelier(false);
     vue.innerHTML = html`<div class="fr-container fr-my-4w">${fil([['Accueil', '#/'], [`Partie ${p.id}`, `#/partie/${p.id}`], [c.titre, '']])}
-      <h1>${numero(c)} ${c.titre}</h1>
+      <h1>${intitule(c)}</h1>
       <div class="fr-alert fr-alert--info"><h2 class="fr-alert__title">Chapitre en cours d'écriture</h2><p>Voici ce qu'il couvrira.</p></div>
       <dl class="fg-prevu"><dt>Notions</dt><dd>${c.notions ?? ''}</dd><dt>Exercices prévus</dt><dd>${c.exercicesPrevus ?? ''}</dd></dl>
       ${navChapitres(avant, apres)}</div>`.s;
@@ -249,10 +249,10 @@ async function pageChapitre(id: string, ancre?: string) {
     ${fil([['Accueil', '#/'], [`Partie ${p.id}`, `#/partie/${p.id}`], [c.titre, '']])}
     <header class="fg-chapitre-tete">
       <p class="fg-surtitre">Partie ${p.id} · ${p.titre}</p>
-      <h1>${c.kind === 'tp' ? '' : `${numero(c)} `}${c.titre}</h1>
+      <h1>${intitule(c)}</h1>
       <ul class="fg-meta">
         <li><span class="fr-icon-time-line" aria-hidden="true"></span> ${duree(c.duree ?? 20)}</li>
-        ${(c.prerequis ?? []).length ? html`<li><span class="fr-icon-arrow-go-back-line" aria-hidden="true"></span> Avant : ${c.prerequis!.map((x, i) => html`${i ? ', ' : ''}<a href="#/chapitre/${x}">${numero(item(x)!)} ${item(x)?.titre}</a>`)}</li>` : ''}
+        ${(c.prerequis ?? []).length ? html`<li><span class="fr-icon-arrow-go-back-line" aria-hidden="true"></span> Avant : ${c.prerequis!.map((x, i) => html`${i ? ', ' : ''}<a href="#/chapitre/${x}">${intitule(item(x)!)}</a>`)}</li>` : ''}
         ${prog.chapitres[id]?.lu ? html`<li><p class="fr-badge fr-badge--success fr-badge--sm">Lu</p></li>` : ''}
       </ul>
       ${(c.objectifs ?? []).length ? html`<div class="fg-objectifs"><p class="fr-text--bold">Dans ce chapitre, vous allez :</p><ul>${c.objectifs!.map((o) => html`<li>${o}</li>`)}</ul></div>` : ''}
@@ -293,8 +293,8 @@ async function pageChapitre(id: string, ancre?: string) {
 
 function navChapitres(avant?: Item, apres?: Item) {
   return html`<nav class="fr-pagination fg-nav-chapitres" aria-label="Chapitre précédent et suivant"><ul class="fr-pagination__list">
-    ${avant ? html`<li><a class="fr-pagination__link fr-pagination__link--prev fr-pagination__link--lg-label" href="${lienItem(avant)}">${numero(avant)} ${avant.titre}</a></li>` : ''}
-    ${apres ? html`<li><a class="fr-pagination__link fr-pagination__link--next fr-pagination__link--lg-label" href="${lienItem(apres)}">${numero(apres)} ${apres.titre}</a></li>` : ''}
+    ${avant ? html`<li><a class="fr-pagination__link fr-pagination__link--prev fr-pagination__link--lg-label" href="${lienItem(avant)}">${intitule(avant)}</a></li>` : ''}
+    ${apres ? html`<li><a class="fr-pagination__link fr-pagination__link--next fr-pagination__link--lg-label" href="${lienItem(apres)}">${intitule(apres)}</a></li>` : ''}
   </ul></nav>`;
 }
 
@@ -454,7 +454,7 @@ function pageAideMemoire() {
     <div class="fg-imprimer"><h1>Aide-mémoire</h1><button type="button" class="fr-btn fr-btn--secondary fr-icon-printer-line fr-btn--icon-left" onclick="window.print()">Imprimer</button></div>
     ${raw(CONTENU.aideMemoire)}
     <h2>À retenir, chapitre par chapitre</h2>
-    ${retenir.map((i) => html`<section class="fg-retenir-chap"><h3><a href="#/chapitre/${i.id}">${numero(i)} ${i.titre}</a></h3>${raw(i.aRetenir.join(''))}</section>`)}
+    ${retenir.map((i) => html`<section class="fg-retenir-chap"><h3><a href="#/chapitre/${i.id}">${intitule(i)}</a></h3>${raw(i.aRetenir.join(''))}</section>`)}
   </div>`.s;
 }
 

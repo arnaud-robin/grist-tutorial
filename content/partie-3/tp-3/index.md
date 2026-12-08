@@ -1,5 +1,5 @@
 ---
-titre: "TP 3 · Les comptes du club"
+titre: "Les comptes du club"
 objectifs:
   - mettre en place les calculs d'un vrai document, sans pas à pas
   - combiner conditions, références et lookupRecords

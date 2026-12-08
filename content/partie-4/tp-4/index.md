@@ -1,5 +1,5 @@
 ---
-titre: "TP 4 · Le tableau de bord du club"
+titre: "Le tableau de bord du club"
 objectifs:
   - organiser un document en pages utiles à chacun
   - construire un tableau de bord qui se calcule tout seul

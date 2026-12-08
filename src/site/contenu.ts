@@ -45,6 +45,8 @@ export const partie = (n: number) => CONTENU.parties.find((p) => p.id === n);
 export const publies = (p?: Partie) => (p ? p.items : items()).filter((i) => i.statut === 'publie');
 export const lienItem = (i: Item) => (i.kind === 'examen' ? '#/examen' : `#/chapitre/${i.id}`);
 export const numero = (i: Item) => (i.kind === 'tp' ? `TP ${i.partie}` : i.kind === 'examen' ? 'Examen' : i.id.split('-').slice(0, 2).join('.'));
+/** Number and title, as shown in links and headings: "2.3 Les types", "TP 2 · Le Relais Sportif". */
+export const intitule = (i: Item) => (i.kind === 'examen' ? i.titre : `${numero(i)}${i.kind === 'tp' ? ' · ' : ' '}${i.titre}`);
 
 /** The item before and after, in the recommended order (published ones only). */
 export function voisins(id: string) {
