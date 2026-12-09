@@ -3,3 +3,4 @@ out/
 src/generated/
 tests/echecs/
 test-results/
+captures/*.echec.png

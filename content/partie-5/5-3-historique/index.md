@@ -76,7 +76,7 @@ Remettre un document dans un état ancien défait aussi le travail des autres de
 
 Vous voulez réorganiser les tables, essayer une nouvelle formule, sans déranger les collègues qui travaillent dans le document ? Faites-le sur une [[copie de travail]].
 
-Dans le menu **Partager**, en haut à droite, **Travailler sur une copie** ouvre une copie du document. Vos changements n'y touchent pas l'original. Ensuite :
+Dans le menu du bouton de partage (l'icône en haut à droite, vue au chapitre 5.1), **Travailler sur une copie** ouvre une copie du document. Vos changements n'y touchent pas l'original. Ensuite :
 
 - si le résultat vous plaît, vous pouvez **remplacer l'original** par votre copie (si vous en avez le droit), ou refaire les changements dans l'original ;
 - sinon, quittez la copie : l'original n'a pas bougé.
@@ -85,7 +85,7 @@ Le même menu propose aussi **Dupliquer le document**, pour une copie durable, p
 
 ## Garder une sauvegarde chez soi
 
-Enfin, le menu **Partager** permet de **télécharger** le document. Le fichier `.grist` contient tout : les tables, les formules, les pages, les règles d'accès. On peut l'importer plus tard pour retrouver le document. On peut aussi exporter une table en CSV ou en Excel, pour la transmettre.
+Enfin, le même menu permet de **télécharger** le document. Le fichier `.grist` contient tout : les tables, les formules, les pages, les règles d'accès. On peut l'importer plus tard pour retrouver le document. On peut aussi exporter une table en CSV ou en Excel, pour la transmettre.
 
 Avant une grosse réorganisation, ou à la fin d'une campagne d'inscriptions, un téléchargement ne coûte rien.
 

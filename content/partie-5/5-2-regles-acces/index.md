@@ -24,23 +24,27 @@ Pour cela, Grist a les [[règles d'accès|règle d'accès]]. Une règle d'accès
 Dans Grist, à droite, le document du club a une nouvelle table, **Profs**, avec le nom, l'e-mail et le sport de chaque prof. Elle va servir.
 
 :::attention Dans ce cours, un simulateur
-Le Grist de ce cours tourne dans votre navigateur, sans comptes : il ne peut pas enregistrer de vraies règles d'accès. Pendant les exercices, vous réglez donc vos règles dans l'onglet **Règles d'accès (simulateur)**, qui reproduit l'écran de Grist. Le correcteur les essaie sur des personnes fictives. Dans votre Grist, les gestes et les formules sont les mêmes.
+Le Grist de ce cours tourne dans votre navigateur, sans comptes : il ne peut pas enregistrer de vraies règles d'accès. Pendant les exercices, vous réglez donc vos règles dans l'onglet **Règles d'accès (simulateur)**, qui reproduit l'écran de Grist. Le correcteur les essaie sur des personnes fictives. Dans votre Grist, les formules sont les mêmes ; les captures de ce chapitre montrent le vrai écran, pris dans un Grist installé sur un serveur.
 :::
 
 ## L'écran des règles d'accès
 
-Dans votre Grist, les règles se trouvent dans le menu de gauche, rubrique **Outils** : **Permissions avancées**. La page qui s'ouvre s'intitule **Règles d'accès**. Seuls les propriétaires du document peuvent les modifier.
+Dans votre Grist, les règles se trouvent dans le menu de gauche, rubrique **Outils** : **Permissions avancées**. Seuls les propriétaires du document peuvent les modifier.
 
 L'écran a trois parties :
 
-1. **Les attributs utilisateur**, en haut : ils servent à reconnaître la personne connectée (on y revient plus bas).
-2. **Les règles des tables et des colonnes** : une section par table, ou par groupe de colonnes.
+1. **Les attributs utilisateur**, en haut : ils servent à reconnaître la personne connectée (on y revient plus bas). Grist les appelle **Propriétés de l'utilisateur**.
+2. **Les règles des tables et des colonnes** : une section par table. Le bouton **Ajouter des règles pour la table**, en haut, en crée une.
 3. **Les règles par défaut**, en bas : elles s'appliquent à **toutes** les tables.
+
+::capture{regles-ecran alt="L'écran des permissions avancées du Relais Sportif. En haut, les boutons Enregistrer, Ajouter des règles pour la table, Ajouter des propriétés d'utilisateur et Voir en tant que. Puis trois parties numérotées : 1, les propriétés de l'utilisateur (Prof, cherché dans la table Profs) ; 2, les règles des tables Adherents et Profs ; 3, les règles par défaut, selon le rôle."}
+
+Après chaque changement, cliquez sur **Enregistrer**, en haut à gauche : tant que ce n'est pas fait, aucune règle ne s'applique.
 
 Chaque règle a deux parties :
 
 - une **condition**, écrite comme une [[formule]] : « la personne n'est pas propriétaire », « la ligne n'est pas de son sport ». Une condition vide veut dire « tout le monde » ;
-- quatre **permissions** : **Lire**, **Modifier**, **Créer**, **Supprimer**. Chacune peut être autorisée, refusée, ou laissée vide.
+- quatre **permissions** : **Lire**, **Modifier**, **Créer**, **Supprimer**. Chacune peut être autorisée, refusée, ou laissée vide. Grist les montre par leurs initiales anglaises : **R** (lire), **U** (modifier), **C** (créer), **D** (supprimer). Une lettre verte est autorisée, une lettre rouge et barrée est refusée.
 
 :::retenir La première règle qui répond gagne
 Grist lit les règles de haut en bas. Pour une permission donnée, la **première règle dont la condition est vraie** et qui dit quelque chose de cette permission décide. Si aucune règle ne répond, c'est le rôle qui décide : un éditeur peut tout faire, un lecteur ne fait que lire.
@@ -61,6 +65,8 @@ user.Access != OWNER
 
 Avec **Modifier**, **Créer** et **Supprimer** refusés, et **Lire** laissé vide, tout le monde consulte la table, mais seule Claire la change. La même règle protégerait la table Sports et ses tarifs.
 
+::capture{regle-table-profs alt="La section Règles pour la table Profs. Une règle : la condition user.Access != OWNER, et les droits U, C et D en rouge barrés ; R est vide."}
+
 ::exercice{acces-table-profs}
 
 :::attention Les règles par défaut s'appliquent partout
@@ -80,6 +86,10 @@ Cela marche, mais il faudrait une règle par prof, et la retoucher à chaque arr
 Un [[attribut utilisateur]] va chercher, dans une table du document, **la ligne qui correspond à la personne connectée**, en comparant son e-mail à une colonne.
 
 Ici : un attribut nommé **Prof**, qui cherche dans la table **Profs** la ligne dont la colonne **E-mail** est l'e-mail de la personne. Quand Karim est connecté, `user.Prof` est sa ligne, et `user.Prof.Sport` est le judo. Pour quelqu'un qui n'est pas dans la table Profs, `user.Prof` est vide.
+
+Dans Grist, le bouton **Ajouter des propriétés d'utilisateur** crée la ligne : un nom (Prof), ce qui identifie la personne (`user.Email`), la table où chercher (Profs) et la colonne à comparer (Email, l'identifiant de la colonne E-mail).
+
+::capture{attribut-prof alt="La partie Propriétés de l'utilisateur : une ligne nommée Prof, avec user.Email comme propriété d'appairage, la table Profs et la colonne cible Email. Bulle : user.Prof, la ligne de Profs dont l'Email est celui de la personne."}
 
 Une seule règle suffit alors pour tous les profs, sur la table Adherents :
 
@@ -102,7 +112,7 @@ Les règles d'accès sont un réglage technique, que seuls les propriétaires vo
 
 ## Une règle pour des colonnes
 
-Une règle peut aussi porter sur **une ou plusieurs colonnes** d'une table. Dans **Ajouter des règles**, choisissez la table, puis les colonnes concernées (dans le simulateur, Ctrl + clic pour en choisir plusieurs).
+Une règle peut aussi porter sur **une ou plusieurs colonnes** d'une table. Dans Grist, ouvrez le menu « … » de la section de la table, puis **Ajouter une règle de colonne**, et choisissez les colonnes (dans le simulateur, Ctrl + clic pour en choisir plusieurs).
 
 Une règle de colonne passe **avant** les règles de sa table. Elle sert à protéger quelques informations sans gêner le reste du travail : un salaire, un numéro de téléphone, ou ici le règlement de la cotisation.
 
@@ -117,7 +127,15 @@ user.Email != "marc.lefevre@exemple.fr"
 
 avec **Modifier** refusé. Si l'on refusait aussi **Lire**, la colonne disparaîtrait pour les autres.
 
+::capture{regles-adherents alt="La section Règles pour la table Adherents. En premier, la règle de la colonne Reglement : user.Email != marc.lefevre@exemple.fr, U refusé. Dessous, la règle de toutes les colonnes : user.Prof and rec.Sport != user.Prof.Sport, R, U et D refusés."}
+
 ::exercice{acces-reglement-tresorier}
+
+:::attention Une case à décocher : « modifier la structure »
+Tout en bas de l'écran, dans les **Règles spéciales**, la case **Autoriser les Éditeurs à modifier la structure** est cochée dans un nouveau document. Grist prévient, en rouge : un éditeur qui peut changer la structure (les colonnes, les formules) peut **contourner les règles** et lire toutes les données. Les profs sont éditeurs : décochez cette case, puis enregistrez.
+:::
+
+::capture{structure-editeurs alt="La règle spéciale Autoriser les Éditeurs à modifier la structure, cochée et encadrée. Dessous, l'avertissement de Grist en rouge : cette option doit rester désactivée, sauf si vous faites autant confiance aux Éditeurs qu'aux Propriétaires."}
 
 :::plus-loin Des rôles dans une table
 Si le bureau change souvent, l'e-mail du trésorier écrit dans la règle devient une contrainte. Comme pour les profs, une petite table Bureau (e-mail, fonction) et un attribut utilisateur permettent d'écrire `user.Bureau.Fonction == "Trésorier"`.
@@ -125,7 +143,15 @@ Si le bureau change souvent, l'e-mail du trésorier écrit dans la règle devien
 
 ## Voir en tant que
 
-Une règle d'accès se vérifie toujours. Dans votre Grist, l'écran des permissions avancées propose **[[Voir en tant que|voir en tant que]]** : vous choisissez une personne, et Grist vous montre le document comme elle le verrait. C'est le seul moyen d'être sûr de vos règles.
+Une règle d'accès se vérifie toujours. Dans votre Grist, l'écran des permissions avancées propose **[[Voir en tant que|voir en tant que]]**, en haut à droite : vous choisissez une personne, et Grist vous montre le document comme elle le verrait. C'est le seul moyen d'être sûr de vos règles.
+
+La liste propose les personnes qui ont accès au document, celles des tables utilisées par vos attributs (Sophie, qui est dans la table Profs), et des utilisateurs de test, un par rôle.
+
+::capture{voir-en-tant-que alt="Le menu Voir en tant que, ouvert. Sous Utilisateurs partagés, karim.haddad@exemple.fr (éditeur), encadré, et marc.lefevre@exemple.fr (éditeur). Sous Autres utilisateurs de la table, sophie.lemoine."}
+
+Un bandeau jaune rappelle alors en tant que qui vous regardez. Karim ne voit que les judokas. **Voir en tant que vous-même** vous ramène à votre vue.
+
+::capture{vue-karim alt="Le document vu en tant que karim.haddad@exemple.fr : un bandeau jaune Vous voyez ce document en tant que, avec le bouton Voir en tant que vous-même. La table Adherents ne montre que quatre adhérents, tous au judo."}
 
 Dans le simulateur de ce cours, **Voir en tant que** est en bas de l'onglet des règles. Choisissez une personne fictive : vous voyez, table par table, les lignes et les colonnes qu'elle voit. Les cellules grisées sont en lecture seule pour elle.
 
@@ -142,6 +168,7 @@ Une règle d'accès ne s'applique qu'aux personnes qui ont déjà accès au docu
 - `user` est la personne connectée (`user.Email`, `user.Access`), `rec` est la ligne : une règle avec `rec` cloisonne les lignes.
 - Un **attribut utilisateur** retrouve la ligne de la personne dans une table (Profs) : une seule règle sert alors pour tout le monde.
 - Une règle de **colonne** passe avant celle de sa table. Les **règles par défaut** valent pour toutes les tables.
+- Dans un vrai document, on décoche **Autoriser les Éditeurs à modifier la structure**, sinon les éditeurs peuvent contourner les règles.
 - On vérifie toujours avec **Voir en tant que**.
 :::
 

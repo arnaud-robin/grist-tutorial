@@ -3,4 +3,4 @@
 - question: Puis-je partager un document avec quelqu'un d'extérieur à l'administration ?
   reponse: Cela dépend des règles de votre instance Grist et de votre service. Avant de partager des données hors de l'administration, renseignez-vous auprès de votre responsable et de votre délégué à la protection des données.
 - question: Comment retirer l'accès à quelqu'un qui a quitté le service ?
-  reponse: "Ouvrez **Partager › Gérer les utilisateurs**, retirez la personne de la liste, puis enregistrez. Pensez à le faire à chaque départ : c'est un oubli fréquent."
+  reponse: "Ouvrez le **bouton de partage › Gérer les utilisateurs**, retirez la personne de la liste (la corbeille au bout de sa ligne), puis cliquez sur **Confirmer**. Pensez à le faire à chaque départ : c'est un oubli fréquent."

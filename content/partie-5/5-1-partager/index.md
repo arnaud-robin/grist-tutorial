@@ -17,7 +17,7 @@ Dans Grist, on ne s'envoie pas de fichier par mail : **tout le monde travaille d
 Pour cela, il suffit de **partager** le document : donner à chaque personne un accès, avec un rôle.
 
 :::attention Ce chapitre se lit sans manipulation
-Le Grist de ce cours tourne dans votre navigateur, sans comptes ni serveur : le bouton de partage n'y est pas disponible. Les écrans décrits ici sont ceux que vous trouverez dans votre Grist, par exemple sur l'instance proposée aux agents publics.
+Le Grist de ce cours tourne dans votre navigateur, sans comptes ni serveur : le bouton de partage n'y est pas disponible. Les captures de ce chapitre viennent d'un Grist installé sur un serveur, comme l'instance proposée aux agents publics : c'est ce que vous trouverez chez vous.
 :::
 
 ## Les trois rôles
@@ -28,7 +28,7 @@ Chaque personne qui a accès à un document y a un **rôle**. Il y en a trois.
 |---|---|---|
 | **Propriétaire** | Tout : modifier les données et la structure, partager le document, régler les règles d'accès, le supprimer | Claire, la présidente |
 | **Éditeur** | Lire et modifier les données, ajouter des tables, des colonnes, des pages. Pas de partage | Marc, le trésorier ; les profs |
-| **Lecteur** | Consulter, filtrer, trier pour soi, sans rien modifier | Un membre du bureau qui veut suivre les inscriptions |
+| **Lecteur** (« Lecture seule » dans Grist) | Consulter, filtrer, trier pour soi, sans rien modifier | Un membre du bureau qui veut suivre les inscriptions |
 
 Un [[propriétaire]] a tous les droits. Un [[éditeur]] peut tout modifier dans le document, sauf son partage. Un [[lecteur]] ne fait que consulter.
 
@@ -40,29 +40,41 @@ Un document peut avoir plusieurs propriétaires. C'est même conseillé : si la 
 
 ## Inviter quelqu'un
 
-Le partage se gère depuis le bouton **Partager**, en haut à droite du document, puis **Gérer les utilisateurs**. La fenêtre qui s'ouvre liste les personnes qui ont accès, avec leur rôle.
+Le partage se gère depuis le **bouton de partage** : l'icône de trois points reliés, en haut à droite du document. Choisissez **Gérer les utilisateurs**.
+
+::capture{partager-menu alt="La barre du haut de Grist. Le bouton de partage, une icône de trois points reliés, est encadré. Sous lui, le menu ouvert ; sa première ligne, Gérer les utilisateurs, est encadrée."}
+
+La fenêtre qui s'ouvre liste les personnes qui ont accès, avec leur rôle. Ici, Claire est propriétaire ; Karim et Marc sont éditeurs.
+
+::capture{gerer-utilisateurs alt="La fenêtre Inviter des personnes à document. En haut, le champ Entrer l'adresse e-mail (étape 1) et le bouton Copier le lien (le lien à envoyer). Puis la liste : Claire Dumont, propriétaire ; karim.haddad@exemple.fr et marc.lefevre@exemple.fr, éditeurs, le rôle de Marc encadré (étape 2). En bas, le bouton Confirmer (étape 3)."}
 
 Pour inviter quelqu'un :
 
-1. tapez son **adresse e-mail** professionnelle ;
-2. choisissez son **rôle** : propriétaire, éditeur ou lecteur ;
-3. validez, puis enregistrez les changements.
+1. tapez son **adresse e-mail** professionnelle, puis cliquez sur **Inviter un nouveau membre** (ou appuyez sur Entrée) ;
+2. la personne arrive dans la liste avec le rôle **Lecture seule** : cliquez sur ce rôle pour le changer ;
+3. cliquez sur **Confirmer**. Tant que vous n'avez pas confirmé, rien n'est enregistré.
 
-Pour changer le rôle d'une personne, ou lui retirer l'accès, revenez dans la même fenêtre.
+::capture{inviter-membre alt="Dans le champ e-mail, l'adresse sophie.lemoine@exemple.fr est tapée. Juste dessous, une proposition est encadrée : Inviter un nouveau membre. Bulle : cliquez ici, ou appuyez sur Entrée."}
+
+::capture{choisir-role alt="Le menu du rôle de Marc est ouvert. Il propose trois choix : Propriétaire, Éditeur, Lecture seule."}
+
+Pour changer le rôle d'une personne, ou lui retirer l'accès (la corbeille au bout de sa ligne), revenez dans la même fenêtre, puis confirmez.
 
 :::attention L'invitation n'envoie pas de mail
-Sur l'instance Grist de l'administration, l'invitation **n'envoie pas de mail** à la personne invitée. Elle ne sait donc pas qu'elle a accès au document. Prévenez-la vous-même, et envoyez-lui le **lien du document** (l'adresse affichée dans votre navigateur). Elle devra se connecter avec l'adresse e-mail que vous avez invitée.
+Sur l'instance Grist de l'administration, l'invitation **n'envoie pas de mail** à la personne invitée. La fenêtre le rappelle d'ailleurs, sous la liste. La personne ne sait donc pas qu'elle a accès au document. Prévenez-la vous-même, et envoyez-lui le **lien du document** : le bouton **Copier le lien**, en haut de la fenêtre, le copie pour vous. Elle devra se connecter avec l'adresse e-mail que vous avez invitée.
 :::
 
 Au Relais Sportif, Claire invite Marc comme éditeur, puis lui écrit : « Je t'ai donné accès au suivi des adhérents, voici le lien. Connecte-toi avec ton adresse du club. »
 
 :::plus-loin Les accès hérités
-Dans Grist, les documents sont rangés dans des **espaces de travail**, eux-mêmes dans une **équipe**. Une personne qui a accès à l'équipe ou à l'espace peut avoir accès à tous les documents qu'il contient. La fenêtre de partage l'indique. Si un document est sensible, vérifiez qui y a accès par ce biais.
+Dans Grist, les documents sont rangés dans des **espaces de travail**, eux-mêmes dans une **équipe**. Une personne qui a accès à l'équipe ou à l'espace peut avoir accès à tous les documents qu'il contient. La fenêtre de partage l'indique (« Membres de l'espace d'équipe » sous le nom), et la ligne **Hériter des droits d'accès** permet de limiter cet héritage. Si un document est sensible, vérifiez qui y a accès par ce biais.
 :::
 
 ## Le lien public
 
-La même fenêtre propose un [[lien public]] : **toute personne qui a l'adresse du document** peut l'ouvrir, sans être invitée ni connectée.
+La même fenêtre propose un [[lien public]], sur la ligne **Accès public**. Désactivé, seules les personnes de la liste entrent. Activé, **toute personne qui a l'adresse du document** peut l'ouvrir, sans être invitée ni connectée.
+
+::capture{acces-public alt="Le haut de la fenêtre de partage. Sur la ligne Accès public, la valeur Désactivé est encadrée. Bulle : désactivé, seules les personnes invitées entrent."}
 
 C'est pratique pour publier des données ouvertes : les horaires des cours du club, le planning des salles municipales. Mais un lien circule vite, et on ne sait plus qui l'a.
 
@@ -85,7 +97,7 @@ Quand plusieurs personnes ont le document ouvert, chacune voit les modifications
 :::retenir
 - On partage un document au lieu d'envoyer des fichiers : tout le monde travaille dans **le même document**, en direct.
 - Trois rôles : **propriétaire** (tout, y compris le partage), **éditeur** (modifier), **lecteur** (consulter).
-- **Partager › Gérer les utilisateurs** : un e-mail, un rôle. Sur l'instance de l'administration, l'invitation **n'envoie pas de mail** : prévenez la personne et envoyez-lui le lien.
+- **Bouton de partage › Gérer les utilisateurs** : un e-mail, un rôle, **Confirmer**. Sur l'instance de l'administration, l'invitation **n'envoie pas de mail** : prévenez la personne et envoyez-lui le lien (**Copier le lien**).
 - Le **lien public** ouvre le document à quiconque a l'adresse : jamais pour des données personnelles.
 :::
 

@@ -42,5 +42,5 @@ Pour finir, il vérifie que vos règles suivent les données : il inscrit une no
 ::exercice{tp5-ouvrir-club}
 
 :::plus-loin Et dans votre Grist ?
-Dans votre propre document, les mêmes réglages se font dans **Outils › Permissions avancées**. Pensez à enregistrer vos règles, puis vérifiez chaque personne avec **Voir en tant que** avant d'annoncer le partage.
+Dans votre propre document, les mêmes réglages se font dans **Outils › Permissions avancées**. Décochez **Autoriser les Éditeurs à modifier la structure** (les profs sont éditeurs), enregistrez vos règles, puis vérifiez chaque personne avec **Voir en tant que** avant d'annoncer le partage.
 :::

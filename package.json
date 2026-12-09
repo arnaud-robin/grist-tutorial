@@ -9,9 +9,10 @@
     "serve": "node scripts/serve.cjs",
     "test": "node tests/run.cjs",
     "captures": "node scripts/captures/run.cjs",
+    "captures:serveur": "node scripts/captures/serveur.cjs",
     "typecheck": "tsc -p .",
     "dev": "node scripts/build.mjs --watch",
-    "ci": "npm run typecheck && npm run build && npm test && npm run captures && npm run build"
+    "ci": "npm run typecheck && npm run build && npm test && npm run captures && npm run captures:serveur && npm run build"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

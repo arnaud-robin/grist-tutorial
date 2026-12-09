@@ -132,6 +132,32 @@ export default {
 
 Chaque capture a un texte alternatif (`alt`) dans le chapitre. L'intégration continue échoue si une capture ne peut plus être produite.
 
+### Captures dans un vrai Grist
+
+Ce que grist-static ne sait pas faire (le partage, les règles d'accès) se capture dans un vrai Grist, lancé avec Docker à une version épinglée (`scripts/captures/serveur.cjs`). Le document est celui du cours : l'état de départ (`etat`, voir `content/etats`) est chargé dans grist-static, exporté en fichier `.grist` puis importé dans le vrai Grist, partagé avec Marc et Karim.
+
+Le chapitre décrit ces captures dans `captures-serveur.cjs` :
+
+```js
+'regle-table-profs': {
+  etat: 'bac-5',                       // document de départ
+  actions: [...],                      // actions Grist envoyées ensuite (ex. les règles d'accès)
+  chemin: '/p/acl',                    // page ouverte (par défaut : la première page)
+  etapes: async (page) => { ... },     // clics Playwright
+  reperes: [{ cible: '.test-rule-table', texte: '…', cote: 'droite' }],  // sélecteurs CSS ou Playwright
+  masquer: ['.test-rule-table'],       // éléments cachés sur l'image
+  cadre: '.test-rule-table', marge: 16, hauteurMax: 300,
+},
+```
+
+```sh
+npm run captures:serveur                       # démarre Grist dans Docker, capture, l'arrête
+npm run captures:serveur -- --id=acces-public  # une seule
+FG_DEBUG=1 npm run captures:serveur            # en cas d'échec, captures/<id>.echec.png
+```
+
+Il faut Docker. En CI, c'est une étape à part : on y voit le temps qu'elle prend.
+
 ## Avant d'envoyer
 
 ```sh

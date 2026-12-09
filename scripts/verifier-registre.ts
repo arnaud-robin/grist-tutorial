@@ -4,7 +4,7 @@
 // other way round; every "Essayez" block needs its check.
 import '../src/generated/registre';
 import { CODES } from '../src/exercices/registre';
-import { ESSAYEZ, CAPTURES, CAPTURES_CHAPITRES } from '../src/generated/registre';
+import { ESSAYEZ, CAPTURES, CAPTURES_CHAPITRES, CAPTURES_SERVEUR } from '../src/generated/registre';
 import { ETATS } from '../src/exercices/registre';
 import contenu from '../src/generated/contenu.json';
 import { SELECTEURS } from '../src/grist/selecteurs';
@@ -44,7 +44,7 @@ for (const p of (contenu as any).parties) for (const c of p.items) {
   }
 }
 
-for (const [chap, ids] of Object.entries(CAPTURES_CHAPITRES)) for (const ca of ids) if (!CAPTURES[ca]) erreurs.push(`${chap} : la capture « ${ca} » n'est pas décrite dans captures.ts`);
+for (const [chap, ids] of Object.entries(CAPTURES_CHAPITRES)) for (const ca of ids) if (!CAPTURES[ca] && !CAPTURES_SERVEUR.includes(ca)) erreurs.push(`${chap} : la capture « ${ca} » n'est pas décrite dans captures.ts ni captures-serveur.cjs`);
 for (const [ca, d] of Object.entries(CAPTURES)) {
   for (const s of [...(d.clics ?? []), ...(d.reperes ?? []).map((r) => r.cible), d.cadre]) if (!selecteurConnu(s)) erreurs.push(`capture ${ca} : sélecteur inconnu ${s}`);
   if (d.etat && !ETATS.has(d.etat)) erreurs.push(`capture ${ca} : état inconnu ${d.etat}`);

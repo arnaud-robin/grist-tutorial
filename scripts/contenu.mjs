@@ -11,6 +11,7 @@
 //   [[terme]]  [[texte affiché|terme]]   glossary tooltip
 import { readFileSync, existsSync, readdirSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
 import { join, relative, basename } from 'node:path';
+import { createRequire } from 'node:module';
 import { marked } from 'marked';
 import * as yaml from 'js-yaml';
 
@@ -242,6 +243,8 @@ export function compiler() {
   const recherche = [];
   const essayezTs = [];
   const capturesTs = [];
+  // Captures taken in a real Grist server (scripts/captures/serveur.cjs): their ids only.
+  const capturesServeur = [];
   const etatsTs = [];
   const parties = prog.parties.map((p) => {
     const dirPartie = join(C, `partie-${p.id}`);
@@ -271,6 +274,8 @@ export function compiler() {
       }
       if (existsSync(join(dir, 'essayez.ts'))) essayezTs.push(relative(ROOT, join(dir, 'essayez.ts')));
       if (existsSync(join(dir, 'captures.ts'))) capturesTs.push(relative(ROOT, join(dir, 'captures.ts')));
+      const serveur = join(dir, 'captures-serveur.cjs');
+      if (existsSync(serveur)) capturesServeur.push(...Object.keys(createRequire(import.meta.url)(serveur)));
       for (const ex of chap.exercices) if (!existsSync(join(exDir, `${ex}.yaml`))) err(`${ctx} : exercice « ${ex} » introuvable dans ${relative(ROOT, exDir)}`);
       for (const ca of chap.captures) {
         const has = ['webp', 'png', 'webm', 'gif'].some((x) => existsSync(join(ROOT, 'captures', `${ca}.${x}`)));
@@ -325,6 +330,7 @@ export function compiler() {
     exercicesTs: Object.values(exercices).filter((e) => e.fichierTs).map((e) => e.fichierTs),
     essayezTs,
     capturesTs,
+    capturesServeur,
     etatsTs,
     erreurs,
     avertissements,
@@ -352,6 +358,7 @@ export function ecrire() {
     `for (const e of [${r.exercicesTs.map((_, i) => `ex${i}`).join(', ')}] as ExerciceCode[]) enregistrerExercice(e);`,
     `export const ESSAYEZ: Record<string, Essayez> = Object.assign({}, ${r.essayezTs.map((_, i) => `es${i}`).join(', ') || '{}'});`,
     `export const CAPTURES: Record<string, CaptureDef> = Object.assign({}, ${r.capturesTs.map((_, i) => `ca${i}`).join(', ') || '{}'});`,
+    `export const CAPTURES_SERVEUR: string[] = ${JSON.stringify(r.capturesServeur)};`,
     `export const CAPTURES_CHAPITRES: Record<string, string[]> = ${JSON.stringify(Object.fromEntries(r.contenu.parties.flatMap((p) => p.items).filter((i) => i.captures?.length).map((i) => [i.id, i.captures])))};`,
     '',
   ];
