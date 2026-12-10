@@ -39,5 +39,12 @@ export function testsAcces(p: PanneauGrist) {
     return f({ user: { Email: 'A@B.fr' }, rec: { x: 3 }, newRec: null } as any) === true;
   });
   t('une formule invalide est signalée', () => { try { compiler('user.Email =='); return 'acceptée'; } catch { return true; } });
+  // As in Grist: an attribute that finds no row is still true; its id is 0.
+  const parSport: ConfigAcces = { attributs: [{ nom: 'S', table: 'Sports', colonne: 'Nom', cle: 'Name' }], ressources: [] };
+  const inconnu: UtilisateurFictif = { email: 'x@relais.fr', nom: 'Personne', acces: 'editors' };
+  t('un attribut sans ligne est vrai, son id vaut 0', () => {
+    const r = (c: string) => decider(doc, { ...parSport, ressources: [{ table: 'Sports', colonnes: '*', regles: [{ condition: c, permissions: { R: 'refuser' } }] }] }, inconnu, 'Sports', 'R', 1).autorise;
+    return (!r('user.S') && r('user.S.id')) || `user.S : ${r('user.S')}, user.S.id : ${r('user.S.id')}`;
+  });
   return out;
 }

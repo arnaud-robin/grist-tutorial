@@ -61,19 +61,19 @@ erreurs:
   pas-attribut: "Une condition utilise un attribut (user.Prof…) qui n'existe pas encore. Créez-le dans **Attributs utilisateur**, à partir de la table Profs et de sa colonne E-mail."
   formule: "Une condition contient une faute. Les mots-clés s'écrivent en anglais et en majuscules : OWNER, EDITOR, VIEWER."
   regle-par-defaut: "Une règle est dans les **Règles par défaut** : elle s'applique à toutes les tables, adhérents compris. Mettez-la sur les tables Sports et Profs."
-  bureau-bloque: "Le trésorier, qui n'est pas prof, ne voit plus les adhérents : pour lui, user.Prof est vide. Commencez la condition par « user.Prof and »."
+  bureau-bloque: "Le trésorier, qui n'est pas prof, ne voit plus les adhérents : pour lui, user.Prof ne trouve aucune ligne. Commencez la condition par « user.Prof.id and » (user.Prof seul est toujours vrai, même vide)."
   reglement-visible: "Les profs voient encore la colonne Règlement. Ajoutez, sur cette colonne, une règle qui leur refuse aussi la lecture."
 indices:
   - "Quatre besoins, quatre réglages : un attribut utilisateur pour reconnaître les profs, une règle de table, une règle de lignes, des règles de colonne."
   - "**Attributs utilisateur** : Prof (table Profs, colonne E-mail). Puis **Ajouter des règles** pour Sports, Profs, Adherents, et Adherents › Règlement."
-  - "Ajoutez Julien dans la page Profs. Sports et Profs : `user.Access != OWNER` › Modifier, Créer, Supprimer ✕. Adherents : `user.Prof and rec.Sport != user.Prof.Sport` › Lire, Modifier, Supprimer ✕. Colonne Règlement : `user.Prof` › Lire, Modifier ✕ ; puis `user.Email != \"marc.lefevre@exemple.fr\"` › Modifier ✕."
+  - "Ajoutez Julien dans la page Profs. Sports et Profs : `user.Access != OWNER` › Modifier, Créer, Supprimer ✕. Adherents : `user.Prof.id and rec.Sport != user.Prof.Sport` › Lire, Modifier, Supprimer ✕. Colonne Règlement : `user.Prof.id` › Lire, Modifier ✕ ; puis `user.Email != \"marc.lefevre@exemple.fr\"` › Modifier ✕."
 repere: page:Profs
 etapes:
   page-profs: Ouvrez la page Profs.
   ajouter-julien: "Ajoutez Julien Faure, julien.faure@exemple.fr, Natation."
   attribut: "Attribut utilisateur Prof : la ligne de la table Profs dont l'e-mail est celui de la personne."
   tables: "Sports et Profs : user.Access != OWNER, Modifier, Créer et Supprimer refusés."
-  lignes: "Adherents : user.Prof and rec.Sport != user.Prof.Sport, Lire, Modifier et Supprimer refusés."
-  colonne: "Colonne Règlement : user.Prof refuse Lire et Modifier ; puis user.Email != l'e-mail du trésorier refuse Modifier."
+  lignes: "Adherents : user.Prof.id and rec.Sport != user.Prof.Sport, Lire, Modifier et Supprimer refusés."
+  colonne: "Colonne Règlement : user.Prof.id refuse Lire et Modifier ; puis user.Email != l'e-mail du trésorier refuse Modifier."
 reussite: |
   Le Relais Sportif peut ouvrir son document aux profs en toute confiance. Vous savez protéger une table, cloisonner des lignes, masquer ou verrouiller une colonne, et vérifier le tout avec « Voir en tant que ».

@@ -85,7 +85,7 @@ Cela marche, mais il faudrait une règle par prof, et la retoucher à chaque arr
 
 Un [[attribut utilisateur]] va chercher, dans une table du document, **la ligne qui correspond à la personne connectée**, en comparant son e-mail à une colonne.
 
-Ici : un attribut nommé **Prof**, qui cherche dans la table **Profs** la ligne dont la colonne **E-mail** est l'e-mail de la personne. Quand Karim est connecté, `user.Prof` est sa ligne, et `user.Prof.Sport` est le judo. Pour quelqu'un qui n'est pas dans la table Profs, `user.Prof` est vide.
+Ici : un attribut nommé **Prof**, qui cherche dans la table **Profs** la ligne dont la colonne **E-mail** est l'e-mail de la personne. Quand Karim est connecté, `user.Prof` est sa ligne, et `user.Prof.Sport` est le judo. Pour quelqu'un qui n'est pas dans la table Profs, `user.Prof` ne trouve aucune ligne : `user.Prof.id` vaut alors 0.
 
 Dans Grist, le bouton **Ajouter des propriétés d'utilisateur** crée la ligne : un nom (Prof), ce qui identifie la personne (`user.Email`), la table où chercher (Profs) et la colonne à comparer (Email, l'identifiant de la colonne E-mail).
 
@@ -94,13 +94,17 @@ Dans Grist, le bouton **Ajouter des propriétés d'utilisateur** crée la ligne 
 Une seule règle suffit alors pour tous les profs, sur la table Adherents :
 
 ```formule
-user.Prof and rec.Sport != user.Prof.Sport
+user.Prof.id and rec.Sport != user.Prof.Sport
 ---
-`user.Prof` : la personne est dans la table Profs (pour les autres, la condition s'arrête là)
+`user.Prof.id` : la personne est dans la table Profs (pour les autres, la condition s'arrête là)
 `rec.Sport != user.Prof.Sport` : la ligne n'est pas du sport de ce prof
 ```
 
 Avec **Lire**, **Modifier** et **Supprimer** refusés, chaque prof ne voit que ses adhérents. La présidente et le trésorier, absents de la table Profs, voient tout. Et le jour où un prof arrive, il suffit d'ajouter une ligne dans Profs.
+
+:::attention Écrivez `user.Prof.id`, pas `user.Prof`
+Pour Grist, `user.Prof` seul est toujours vrai, même quand la personne n'est pas dans la table Profs. Avec `user.Prof and …`, la règle viserait aussi la présidente et le trésorier : ils ne verraient plus aucun adhérent. `user.Prof.id` vaut 0 pour qui n'est pas prof : la condition s'arrête là.
+:::
 
 À vous, sans pas à pas.
 
@@ -127,7 +131,7 @@ user.Email != "marc.lefevre@exemple.fr"
 
 avec **Modifier** refusé. Si l'on refusait aussi **Lire**, la colonne disparaîtrait pour les autres.
 
-::capture{regles-adherents alt="La section Règles pour la table Adherents. En premier, la règle de la colonne Reglement : user.Email != marc.lefevre@exemple.fr, U refusé. Dessous, la règle de toutes les colonnes : user.Prof and rec.Sport != user.Prof.Sport, R, U et D refusés."}
+::capture{regles-adherents alt="La section Règles pour la table Adherents. En premier, la règle de la colonne Reglement : user.Email != marc.lefevre@exemple.fr, U refusé. Dessous, la règle de toutes les colonnes : user.Prof.id and rec.Sport != user.Prof.Sport, R, U et D refusés."}
 
 ::exercice{acces-reglement-tresorier}
 

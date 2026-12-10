@@ -156,7 +156,10 @@ export function compiler(src: string): Noeud {
 class Enreg {
   constructor(public doc: InspectionDoc, public table: string, public id: number) {}
 }
-const truthy = (v: any) => (v instanceof Enreg ? v.id > 0 : Array.isArray(v) ? v.length > 0 : !!v);
+// As in Grist, where the rules run in JavaScript: a record is always true,
+// even the empty one of a user attribute that found no row (user.Prof for
+// someone who is not a prof). Test its id instead: user.Prof.id.
+const truthy = (v: any) => (v instanceof Enreg ? true : Array.isArray(v) ? v.length > 0 : !!v);
 const valeurComparable = (v: any) => (v instanceof Enreg ? `${v.table}#${v.id}` : v);
 function compare(op: string, a: any, b: any): boolean {
   const x = valeurComparable(a), y = valeurComparable(b);

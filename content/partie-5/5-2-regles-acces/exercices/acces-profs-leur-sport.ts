@@ -64,13 +64,13 @@ export default {
       id: 'formule',
       detecter: ({ doc, acces }) => !!erreurRegles(doc, acces),
       simuler: () => [],
-      simulerAcces: (c) => { regleProf(c).condition = 'user.Prof and rec.Sport != user.Prof.Sports'; return c; },
+      simulerAcces: (c) => { regleProf(c).condition = 'user.Prof.id and rec.Sport != user.Prof.Sports'; return c; },
     },
     {
       id: 'profs-ne-voient-rien',
       detecter: ({ doc, acces }) => !!adherents(doc) && LISTE.every((p) => lus(doc, acces, utilisateur(p)).length === 0),
       simuler: () => [],
-      simulerAcces: (c) => { regleProf(c).condition = 'user.Prof'; return c; },
+      simulerAcces: (c) => { regleProf(c).condition = 'user.Prof.id'; return c; },
     },
     {
       id: 'bureau-bloque',

@@ -275,7 +275,7 @@ export function ressource(c: ConfigAcces, table: string, colonnes: string[] | '*
 
 /** The solution's attribute and conditions. */
 export const ATTRIBUT_PROF = { nom: 'Prof', table: 'Profs', colonne: 'Email' };
-export const CONDITION_PROF = 'user.Prof and rec.Sport != user.Prof.Sport';
+export const CONDITION_PROF = 'user.Prof.id and rec.Sport != user.Prof.Sport';
 export const CONDITION_TRESORIER = `user.Email != "${TRESORIER.email}"`;
 export const CONDITION_PAS_PRESIDENTE = 'user.Access != OWNER';
 /** Permissions refused to everyone but the president, on a reference table. */

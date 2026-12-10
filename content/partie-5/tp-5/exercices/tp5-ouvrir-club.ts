@@ -157,7 +157,7 @@ export default {
     },
     {
       id: 'colonne',
-      acces: (c) => { reglesReglement(c).push(regle('user.Prof', { R: 'refuser', U: 'refuser' }), regle(CONDITION_TRESORIER, { U: 'refuser' })); return c; },
+      acces: (c) => { reglesReglement(c).push(regle('user.Prof.id', { R: 'refuser', U: 'refuser' }), regle(CONDITION_TRESORIER, { U: 'refuser' })); return c; },
     },
   ],
   tests: {

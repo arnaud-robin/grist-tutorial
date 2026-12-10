@@ -12,7 +12,7 @@ const regles = [
   ['AddRecord', '_grist_ACLResources', -4, { tableId: 'Adherents', colIds: 'Reglement' }],
   ['AddRecord', '_grist_ACLRules', null, { resource: -1, rulePos: 1, userAttributes: JSON.stringify({ name: 'Prof', tableId: 'Profs', lookupColId: 'Email', charId: 'Email' }) }],
   ['AddRecord', '_grist_ACLRules', null, { resource: -2, rulePos: 2, aclFormula: 'user.Access != OWNER', permissionsText: '-UCD' }],
-  ['AddRecord', '_grist_ACLRules', null, { resource: -3, rulePos: 3, aclFormula: 'user.Prof and rec.Sport != user.Prof.Sport', permissionsText: '-RUD' }],
+  ['AddRecord', '_grist_ACLRules', null, { resource: -3, rulePos: 3, aclFormula: 'user.Prof.id and rec.Sport != user.Prof.Sport', permissionsText: '-RUD' }],
   ['AddRecord', '_grist_ACLRules', null, { resource: -4, rulePos: 4, aclFormula: `user.Email != "${MARC}"`, permissionsText: '-U' }],
 ];
 /** "Allow editors to edit structure", unchecked: otherwise editors can get around the rules. */

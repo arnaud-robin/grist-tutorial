@@ -41,18 +41,18 @@ erreurs:
   attribut-mauvaise-colonne: "Votre attribut utilisateur ne retrouve aucun prof : il doit comparer l'e-mail de la personne avec la colonne **E-mail** de la table Profs."
   formule: "Une condition contient une faute de nom. Vérifiez chaque mot après un point : rec.Sport, user.Prof.Sport."
   profs-ne-voient-rien: "Les profs ne voient plus aucun adhérent : votre condition ne regarde pas la ligne. Ajoutez la comparaison des sports : rec.Sport != user.Prof.Sport."
-  bureau-bloque: "Le trésorier, qui n'est pas prof, ne voit plus personne : pour lui, user.Prof est vide. Commencez la condition par « user.Prof and » pour qu'elle ne vise que les profs."
+  bureau-bloque: "Le trésorier, qui n'est pas prof, ne voit plus personne : pour lui, user.Prof ne trouve aucune ligne. Commencez la condition par « user.Prof.id and » pour qu'elle ne vise que les profs (user.Prof seul est toujours vrai, même vide)."
 indices:
   - "Il faut savoir, pour la personne connectée, quel est son sport : c'est le rôle d'un attribut utilisateur, qui va le chercher dans la table Profs."
   - "**Attributs utilisateur** › un attribut nommé Prof, table **Profs**, colonne **E-mail**. Puis une règle sur la table **Adherents**."
-  - "Ajoutez Lina dans la page Profs. Attribut : Prof, Profs, E-mail. Règle sur Adherents : condition `user.Prof and rec.Sport != user.Prof.Sport`, avec Lire, Modifier et Supprimer refusés."
+  - "Ajoutez Lina dans la page Profs. Attribut : Prof, Profs, E-mail. Règle sur Adherents : condition `user.Prof.id and rec.Sport != user.Prof.Sport`, avec Lire, Modifier et Supprimer refusés."
 repere: page:Profs
 etapes:
   page-profs: Ouvrez la page Profs.
   ajouter-lina: "Ajoutez Lina Roux, lina.roux@exemple.fr, Yoga."
   attribut: "Attributs utilisateur : Prof, dans la table Profs, en comparant la colonne E-mail à l'e-mail de la personne."
   ajouter-adherents: "Ajouter des règles › table Adherents, sans colonne."
-  condition: "Condition : user.Prof and rec.Sport != user.Prof.Sport, « c'est un prof, et la ligne n'est pas de son sport »."
+  condition: "Condition : user.Prof.id and rec.Sport != user.Prof.Sport, « c'est un prof, et la ligne n'est pas de son sport »."
   permissions: "Lire, Modifier et Supprimer : refusés. Chaque prof ne voit plus que les adhérents de son sport."
 reussite: |
   Chaque prof voit ses adhérents, et seulement eux. Comme la règle s'appuie sur la table Profs, accueillir un nouveau prof se fait en ajoutant une ligne, sans toucher aux règles.
