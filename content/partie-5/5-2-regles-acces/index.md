@@ -23,8 +23,8 @@ Pour cela, Grist a les [[règles d'accès|règle d'accès]]. Une règle d'accès
 
 Dans Grist, à droite, le document du club a une nouvelle table, **Profs**, avec le nom, l'e-mail et le sport de chaque prof. Elle va servir.
 
-:::attention Dans ce cours, un simulateur
-Le Grist de ce cours tourne dans votre navigateur, sans comptes : il ne peut pas enregistrer de vraies règles d'accès. Pendant les exercices, vous réglez donc vos règles dans l'onglet **Règles d'accès (simulateur)**, qui reproduit l'écran de Grist. Le correcteur les essaie sur des personnes fictives. Dans votre Grist, les formules sont les mêmes ; les captures de ce chapitre montrent le vrai écran, pris dans un Grist installé sur un serveur.
+:::attention Dans ce cours, Grist n'a pas de comptes
+Pendant les exercices, vous réglez les règles dans le vrai écran de Grist, à droite : **Outils › Permissions avancées**. N'oubliez pas **Enregistrer**. Mais le Grist de ce cours tourne dans votre navigateur, sans comptes : vous y êtes Claire Dumont, la présidente, et le correcteur essaie vos règles sur les autres personnes du club. **Voir en tant que** propose ces personnes : leurs comptes sont fictifs, mais c'est bien Grist qui applique vos règles.
 :::
 
 ## L'écran des règles d'accès
@@ -116,7 +116,7 @@ Les règles d'accès sont un réglage technique, que seuls les propriétaires vo
 
 ## Une règle pour des colonnes
 
-Une règle peut aussi porter sur **une ou plusieurs colonnes** d'une table. Dans Grist, ouvrez le menu « … » de la section de la table, puis **Ajouter une règle de colonne**, et choisissez les colonnes (dans le simulateur, Ctrl + clic pour en choisir plusieurs).
+Une règle peut aussi porter sur **une ou plusieurs colonnes** d'une table. Dans Grist, ouvrez le menu « … » de la section de la table, puis **Ajouter une règle de colonne**, et choisissez les colonnes.
 
 Une règle de colonne passe **avant** les règles de sa table. Elle sert à protéger quelques informations sans gêner le reste du travail : un salaire, un numéro de téléphone, ou ici le règlement de la cotisation.
 
@@ -157,7 +157,7 @@ Un bandeau jaune rappelle alors en tant que qui vous regardez. Karim ne voit que
 
 ::capture{vue-karim alt="Le document vu en tant que karim.haddad@exemple.fr : un bandeau jaune Vous voyez ce document en tant que, avec le bouton Voir en tant que vous-même. La table Adherents ne montre que quatre adhérents, tous au judo."}
 
-Dans le simulateur de ce cours, **Voir en tant que** est en bas de l'onglet des règles. Choisissez une personne fictive : vous voyez, table par table, les lignes et les colonnes qu'elle voit. Les cellules grisées sont en lecture seule pour elle.
+Dans les exercices, **Voir en tant que** fonctionne de la même façon, avec les personnes du club. Pendant que vous regardez en tant qu'une autre personne, le correcteur attend : revenez à votre vue pour qu'il vérifie (le bouton **Vérifier** vous y ramène).
 
 Prenez l'habitude de vérifier trois personnes : quelqu'un qui doit tout voir, quelqu'un qui doit voir une partie, et quelqu'un qui ne doit rien changer.
 

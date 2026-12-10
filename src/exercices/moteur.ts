@@ -8,6 +8,7 @@ import { InspectionDoc } from '../grist/inspection';
 import { type Exercice, brancherAccesSession, debrancherAccesSession } from './registre';
 import type { Contexte, Resultat, Critere } from './types';
 import { ConfigAcces, accesVide } from './acces';
+import { lireAccesDoc } from './acces-doc';
 
 export interface EtatCritere {
   id: string;
@@ -46,9 +47,13 @@ export class SessionExercice {
   private timerAuto: any = null;
   private ferme = false;
 
+  /** The document's rules last seen (JSON): the learner saves rules in Grist's page. */
+  private accesDocVu = '';
+
   constructor(readonly exo: Exercice, readonly p: PanneauGrist, acces?: ConfigAcces) {
     this.doc = new InspectionDoc(p);
     this.acces = acces ?? structuredClone(exo.acces?.depart ?? accesVide());
+    if (exo.acces) this.suivreAccesDoc();
     this.criteres = exo.criteres.map((c) => this.initial(c));
     if (exo.acces) brancherAccesSession({ de: this, lire: () => this.acces, ecrire: (a) => this.setAcces(a) });
   }
@@ -84,6 +89,20 @@ export class SessionExercice {
     this.stop?.();
     clearTimeout(this.timerAuto);
     this.listeners.clear();
+  }
+
+  /**
+   * Adopts the rules saved in the document when they changed. The tests'
+   * simulated mistakes change `acces` in memory only (setAcces): they stand
+   * until the document's rules change again.
+   */
+  private suivreAccesDoc() {
+    if (!this.p.pret) return;
+    const lu = lireAccesDoc(this.p.docData);
+    const j = JSON.stringify(lu);
+    if (j === this.accesDocVu) return;
+    this.accesDocVu = j;
+    this.acces = lu;
   }
 
   setAcces(a: ConfigAcces) {
@@ -131,6 +150,9 @@ export class SessionExercice {
   /** Continuous check: criteria without mutation, and frequent errors. Skipped, when not forced, if nothing it reads changed. */
   evaluer(force = true) {
     if (this.ferme || this.verificationEnCours || !this.p.pret) return;
+    // Viewed as another person, the document shows only what they see: wait.
+    if (this.p.vueEnTantQue) return;
+    if (this.exo.acces) this.suivreAccesDoc();
     const e = this.entrees();
     if (!force && e === this.entreesVues) return;
     this.entreesVues = e;
@@ -167,6 +189,11 @@ export class SessionExercice {
    */
   async verifier(auto = false): Promise<boolean> {
     if (this.ferme) return this.reussi;
+    if (this.p.vueEnTantQue) {
+      if (auto) return this.reussi;
+      // « Vérifier » brings the learner back to their own view.
+      await this.p.voirEnTantQue(null);
+    }
     // A check already running: an automatic one shares it, an explicit one
     // waits for it, then checks the document as it is now.
     if (this.enCours) {
@@ -189,6 +216,7 @@ export class SessionExercice {
 
   private async verifierTout(auto: boolean): Promise<boolean> {
     clearTimeout(this.timerAuto);
+    if (this.exo.acces) this.suivreAccesDoc();
     this.verificationEnCours = true;
     this.emit();
     try {

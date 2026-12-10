@@ -31,7 +31,7 @@ content/                 le cours, écrit par les formateurs (voir CONTRIBUER.md
   glossaire.yaml, aide-memoire.md, pages/
 src/
   grist/                 le panneau grist-static, la lecture du document, les sélecteurs, les repères
-  exercices/             le moteur : critères, mutations, erreurs fréquentes, scénarios, simulateur d'accès
+  exercices/             le moteur : critères, mutations, erreurs fréquentes, scénarios, évaluation des règles d'accès
   site/                  l'application : routeur, atelier, quiz, progression, examen, attestation
   speedrun/              le moteur des défis chrono, repris de grist-speedrun
 scripts/                 construction, compilation du contenu, captures

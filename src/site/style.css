@@ -20,8 +20,8 @@ body.fg-plein-ecran .fg-atelier { display: flex; position: fixed; inset: 0; heig
 .fg-atelier-tete { flex: 0 1 auto; max-height: 48vh; overflow: auto; scroll-padding-bottom: 4.5rem; padding: .5rem 1rem; border-bottom: 1px solid var(--border-default-grey); }
 .fg-atelier-tete:empty { display: none; }
 .fg-atelier-corps { flex: 1 1 auto; position: relative; min-height: 240px; }
-.fg-grist, .fg-autre, .fg-acces { position: absolute; inset: 0; }
-.fg-autre, .fg-acces { overflow: auto; padding: 1rem; }
+.fg-grist, .fg-autre { position: absolute; inset: 0; }
+.fg-autre { overflow: auto; padding: 1rem; }
 .fg-grist .grist-host, .fg-chrono-stage .grist-host { position: absolute; inset: 0; }
 .grist-host iframe { width: 100% !important; height: 100% !important; border: 0; display: block; }
 [hidden] { display: none !important; }
@@ -58,26 +58,13 @@ body.fg-plein-ecran .fg-atelier { display: flex; position: fixed; inset: 0; heig
 .fg-demo-titre { font-weight: 700; }
 .fg-vitesse { width: auto; padding-top: .25rem; padding-bottom: .25rem; }
 .fg-demo-legende { flex-basis: 100%; margin: 0; font-weight: 500; }
-.fg-onglets { display: flex; gap: .25rem; border-bottom: 1px solid var(--border-default-grey); margin: .5rem 0; }
-.fg-onglet { border: 0; background: none; padding: .4rem .8rem; cursor: pointer; border-bottom: 3px solid transparent; font: inherit; }
-.fg-onglet[aria-selected="true"] { border-bottom-color: var(--border-active-blue-france); color: var(--text-active-blue-france); font-weight: 700; }
+.fg-regles-lien { margin: .25rem 0 .5rem; }
+.fg-regles-lien .fr-link { font-size: inherit; }
 .fg-scenarios ol { list-style: none; padding: 0; }
 .fg-proposition { margin: .5rem 0; }
 
-/* ---------- Access rules simulator ---------- */
-.fg-acces-section { margin: 1rem 0 1.5rem; }
-.fg-acces-table { width: 100%; border-collapse: collapse; margin: .5rem 0; font-size: .875rem; }
-.fg-acces-table th, .fg-acces-table td { border: 1px solid var(--border-default-grey); padding: .25rem .4rem; text-align: left; vertical-align: top; }
-.fg-acces-table .fr-input, .fg-acces-table .fr-select { margin: 0; padding-top: .3rem; padding-bottom: .3rem; }
-.fg-acces-condition { font-family: ui-monospace, Menlo, monospace; font-size: .85rem; }
-.fg-perm-cell { text-align: center !important; width: 4.5rem; }
-.fg-perm { width: 2rem; height: 2rem; border: 1px solid var(--border-default-grey); border-radius: 4px; background: var(--background-default-grey); cursor: pointer; font-weight: 700; }
-.fg-perm--autoriser { background: var(--background-contrast-success); color: var(--text-default-success); border-color: var(--border-plain-success); }
-.fg-perm--refuser { background: var(--background-contrast-error); color: var(--text-default-error); border-color: var(--border-plain-error); }
-.fg-acces-boutons, .fg-acces-ajout-ligne { display: flex; gap: .75rem; align-items: end; flex-wrap: wrap; }
-.fg-acces-ajout-ligne .fr-label { display: flex; flex-direction: column; gap: .25rem; }
-.fg-lecture-seule { color: var(--text-mention-grey); background: var(--background-alt-grey); }
-.fg-apercu-table caption { text-align: left; font-weight: 700; padding: .5rem 0 .25rem; }
+/* ---------- « Voir en tant que » (access rules exercises) ---------- */
+.fg-en-tant-que { margin-bottom: .5rem; }
 
 /* ---------- Course ---------- */
 .fg-chapitre { max-width: 52rem; margin: 0 auto; padding-top: 1rem; }

@@ -9,6 +9,7 @@ import { InspectionDoc } from '../grist/inspection';
 import type { EtatDepart, TableDef, Etape, Actions } from './types';
 import { ETATS, CODES } from './registre';
 import { ConfigAcces, accesVide } from './acces';
+import { ecrireAccesDoc, lireAccesDoc } from './acces-doc';
 
 export type EtatCharge = { acces: ConfigAcces };
 const cache = new Map<string, { snapshot: string; acces: ConfigAcces }>();
@@ -60,6 +61,8 @@ export async function jouerSolution(p: PanneauGrist, etapes: Etape[], acces: Con
     if (a.length) await envoyerEnMontrant(p, a);
     if (e.acces) acces = e.acces(structuredClone(acces));
   }
+  // The rules live in the document, where Grist's rules page shows them.
+  await ecrireAccesDoc(p, acces);
   return acces;
 }
 
@@ -96,6 +99,8 @@ export async function chargerEtat(p: PanneauGrist, e: string | EtatDepart, opts:
   }
   const extra = resoudreActions(def.actions, doc);
   if (extra.length) await p.envoyer(extra);
+  await ecrireAccesDoc(p, acces);
+  acces = lireAccesDoc(p.docData);
   p.viderHistorique();
   await ouvrirPage(p, def.page);
   if (!opts.sansCache) {

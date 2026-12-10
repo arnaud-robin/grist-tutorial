@@ -5,9 +5,11 @@ consigne: |
   Julien Faure arrive au club pour donner les cours de natation. La présidente, Claire, l'inscrit dans la table **Profs**, puis fait en sorte qu'elle seule puisse modifier cette table. Le trésorier et les profs la consultent, sans la changer.
 
   1. Dans Grist, ouvrez la page **Profs** et ajoutez une ligne : **Julien Faure**, **julien.faure@exemple.fr**, sport **Natation**.
-  2. Ouvrez l'onglet **Règles d'accès (simulateur)**, en haut du panneau. Dans **Ajouter des règles**, choisissez la table **Profs**, sans colonne, puis cliquez sur **Ajouter**.
-  3. Dans la condition de la nouvelle règle, tapez `user.Access != OWNER`, puis appuyez sur Entrée.
-  4. Cliquez sur les cases **Modifier**, **Créer** et **Supprimer** jusqu'à voir une croix (refusé). Laissez **Lire** vide.
+  2. Ouvrez **Outils › Permissions avancées**, en bas à gauche. La première fois, Grist propose d'activer les règles : cliquez sur **Enable Access Rules**, puis sur **Continuer**.
+  3. Cliquez sur **Ajouter des règles pour la table**, puis choisissez **Profs**.
+  4. Dans la condition de la nouvelle règle, tapez `user.Access != OWNER`, puis appuyez sur Entrée.
+  5. Cliquez sur les cases **U** (modifier), **C** (créer) et **D** (supprimer) jusqu'à les voir barrées en rouge (refusé). Laissez **R** (lire) vide.
+  6. Cliquez sur **Enregistrer**.
 
   Vérifiez avec **Voir en tant que** : choisissez Julien, puis Claire.
 criteres:
@@ -44,14 +46,14 @@ erreurs:
   presidente-aussi: "Votre règle s'applique à tout le monde, présidente comprise. Écrivez la condition `user.Access != OWNER` pour qu'elle ne vise que les autres."
 indices:
   - Une règle de table se pose sur la table Profs, avec une condition qui désigne « tout le monde sauf la propriétaire ».
-  - "Onglet **Règles d'accès (simulateur)** › **Ajouter des règles** › table **Profs** › **Ajouter**."
-  - "Ajoutez d'abord Julien dans la page Profs. Puis, condition `user.Access != OWNER`, avec Modifier ✕, Créer ✕, Supprimer ✕, et Lire laissé vide."
+  - "**Outils › Permissions avancées** › **Ajouter des règles pour la table** › **Profs**. Et n'oubliez pas **Enregistrer**."
+  - "Ajoutez d'abord Julien dans la page Profs. Puis, condition `user.Access != OWNER`, avec U, C et D refusés, R laissé vide, et **Enregistrer**."
 repere: page:Profs
 etapes:
   page-profs: Ouvrez la page Profs.
   ajouter-julien: "Ajoutez Julien Faure, julien.faure@exemple.fr, Natation."
-  ajouter-regles: "Règles d'accès › Ajouter des règles › table Profs, sans colonne : une règle vide apparaît."
+  ajouter-regles: "Outils › Permissions avancées › Ajouter des règles pour la table › Profs : une section de règles apparaît."
   condition: "La condition user.Access != OWNER désigne toute personne qui n'est pas propriétaire."
-  permissions: "Modifier, Créer et Supprimer : refusés. Lire reste libre : tout le monde consulte la table."
+  permissions: "U, C et D (modifier, créer, supprimer) : refusés. R (lire) reste libre : tout le monde consulte la table. Puis Enregistrer."
 reussite: |
-  Julien est inscrit, et la table des profs est protégée : seule la présidente la modifie, tout le monde la consulte. Une règle de table, c'est une condition et quatre permissions.
+  Julien est inscrit, et la table des profs est protégée : seule la présidente la modifie, tout le monde la consulte. Une règle de table, c'est une condition et quatre permissions, R, U, C et D, sans oublier d'enregistrer.

@@ -39,7 +39,7 @@ export class Demo {
     }
   }
 
-  async jouer(depuisDocument: boolean, acces: ConfigAcces, setAcces: (a: ConfigAcces) => void) {
+  async jouer(depuisDocument: boolean, acces: ConfigAcces, setAcces: (a: ConfigAcces) => void | Promise<void>) {
     const doc = new InspectionDoc(this.p);
     const etapes = this.exo.solution;
     for (this.index = 0; this.index < etapes.length; this.index++) {
@@ -56,7 +56,7 @@ export class Demo {
       if (this.arret) break;
       const a = resoudreActions(e.actions, doc);
       if (a.length) await envoyerEnMontrant(this.p, a);
-      if (e.acces) { acces = e.acces(structuredClone(acces)); setAcces(acces); }
+      if (e.acces) { acces = e.acces(structuredClone(acces)); await setAcces(acces); }
       await this.attendre(900);
     }
     this.reperes.effacer();

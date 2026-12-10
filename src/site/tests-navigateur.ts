@@ -3,6 +3,7 @@
 import type { PanneauGrist } from '../grist/panneau';
 import { InspectionDoc } from '../grist/inspection';
 import { ConfigAcces, UtilisateurFictif, lignesLisibles, decider, compiler } from '../exercices/acces';
+import { actionsAccesDoc, lireAccesDoc, lirePermissions } from '../exercices/acces-doc';
 
 export function testsAcces(p: PanneauGrist) {
   const doc = new InspectionDoc(p);
@@ -45,6 +46,24 @@ export function testsAcces(p: PanneauGrist) {
   t('un attribut sans ligne est vrai, son id vaut 0', () => {
     const r = (c: string) => decider(doc, { ...parSport, ressources: [{ table: 'Sports', colonnes: '*', regles: [{ condition: c, permissions: { R: 'refuser' } }] }] }, inconnu, 'Sports', 'R', 1).autorise;
     return (!r('user.S') && r('user.S.id')) || `user.S : ${r('user.S')}, user.S.id : ${r('user.S.id')}`;
+  });
+  t('les permissions de Grist se lisent', () => {
+    const p = lirePermissions('+R-CUD');
+    return (p.R === 'autoriser' && p.U === 'refuser' && p.C === 'refuser' && p.D === 'refuser' && !Object.keys(lirePermissions('-S')).length) || JSON.stringify(p);
+  });
+  t('les règles écrites dans le document se relisent à l’identique', () => {
+    const tables: Record<string, any[]> = { _grist_ACLResources: [], _grist_ACLRules: [] };
+    const ids: Record<string, number> = { _grist_ACLResources: 0, _grist_ACLRules: 0 };
+    const reel = new Map<number, number>();
+    for (const [, table, id, champs] of actionsAccesDoc(null, { ...cfg, attributs: parSport.attributs }) as any[]) {
+      const n = ++ids[table];
+      if (table === '_grist_ACLResources') reel.set(id, n);
+      tables[table].push({ id: n, ...champs, ...(champs.resource ? { resource: reel.get(champs.resource) } : {}) });
+    }
+    const faux = { getTable: (t: string) => ({ getRecords: () => tables[t] ?? [] }) };
+    const lu = lireAccesDoc(faux);
+    const attendu = { attributs: parSport.attributs, ressources: cfg.ressources };
+    return JSON.stringify(lu) === JSON.stringify(attendu) || JSON.stringify(lu);
   });
   return out;
 }

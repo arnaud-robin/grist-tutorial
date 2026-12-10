@@ -14,7 +14,7 @@ import type { ConfigAcces } from '../exercices/acces';
 import { el, esc, html, raw, $, annoncer } from './dom';
 import { maj, progression, enregistrerMaintenant } from './progression';
 import { CONTENU, item } from './contenu';
-import { AccesUI } from './acces-ui';
+import { ecrireAccesDoc, lireAccesDoc, accesVideDoc } from '../exercices/acces-doc';
 import { lancerChrono } from './chrono';
 import { lancerReperage } from './reperage';
 import { lancerModelisation } from './modelisation';
@@ -37,7 +37,6 @@ export class Atelier {
   private gristBox: HTMLElement;
   private autreBox: HTMLElement;
   private voile: HTMLElement;
-  private accesBox: HTMLElement;
   mode: Mode = 'vide';
   /** Id of the state loaded in the panel (sandbox), or of the exercise. */
   charge = '';
@@ -53,8 +52,6 @@ export class Atelier {
   private sauvegarde: any = null;
   /** What the last save contained, so that an unchanged document is not saved again. */
   private dernierSauve = '';
-  private accesUI: AccesUI | null = null;
-  private onglet: 'grist' | 'acces' = 'grist';
   private resultatsScenarios: ResultatScenario[] | null = null;
   private chargementEnCours: Promise<void> = Promise.resolve();
   private arretAutre: (() => void) | null = null;
@@ -72,9 +69,8 @@ export class Atelier {
     this.tete = el('div', { class: 'fg-atelier-tete' });
     this.gristBox = el('div', { class: 'fg-grist' });
     this.autreBox = el('div', { class: 'fg-autre', hidden: true });
-    this.accesBox = el('div', { class: 'fg-acces', hidden: true });
     this.voile = el('div', { class: 'fg-voile', role: 'status', 'aria-live': 'polite' });
-    this.corps = el('div', { class: 'fg-atelier-corps' }, this.gristBox, this.autreBox, this.accesBox, this.voile);
+    this.corps = el('div', { class: 'fg-atelier-corps' }, this.gristBox, this.autreBox, this.voile);
     root.append(this.tete, this.corps);
     this.panneau = new PanneauGrist(this.gristBox);
     this.reperes = new Reperes(this.panneau);
@@ -84,6 +80,7 @@ export class Atelier {
     // signal (beforeunload, then Grist's own frame), then write at once.
     const partir = () => { this.sauverTravail(); enregistrerMaintenant(); };
     addEventListener('beforeunload', partir);
+    this.panneau.onVueEnTantQue = () => this.rendreEtat();
     this.panneau.onDepart(partir);
     addEventListener('pagehide', enregistrerMaintenant);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') enregistrerMaintenant(); });
@@ -133,10 +130,9 @@ export class Atelier {
     ));
   }
 
-  private montrer(quoi: 'grist' | 'autre' | 'acces') {
+  private montrer(quoi: 'grist' | 'autre') {
     this.gristBox.hidden = quoi !== 'grist';
     this.autreBox.hidden = quoi !== 'autre';
-    this.accesBox.hidden = quoi !== 'acces';
   }
 
   // ---------- Exercises ----------
@@ -153,7 +149,6 @@ export class Atelier {
       this.verifieUneFois = false;
       this.aideProposee = false;
       this.resultatsScenarios = null;
-      this.onglet = 'grist';
       maj((p) => { p.exercices[id] ??= { statut: 'commence', indices: 0, echecs: 0, date: new Date().toISOString() }; });
 
       if (['chrono', 'reperage', 'modelisation'].includes(exo.type)) {
@@ -187,13 +182,19 @@ export class Atelier {
       } catch (e: any) { this.voiler(`L'exercice n'a pas pu se charger : ${e.message}`); throw e; }
       // Closed (or replaced) while loading: nothing more to do.
       if (this.exo !== exo || this.mode !== 'exercice') { this.voiler(null); return; }
-      if (exo.acces?.depart && !acces?.ressources.length && !acces?.attributs.length) acces = structuredClone(exo.acces.depart);
+      if (exo.acces) {
+        // The rules live in the document, edited in Grist's own page.
+        if (exo.acces.depart && accesVideDoc(lireAccesDoc(this.panneau.docData))) {
+          await ecrireAccesDoc(this.panneau, exo.acces.depart);
+          this.panneau.viderHistorique();
+        }
+        acces = undefined;
+      }
       this.session = new SessionExercice(exo, this.panneau, acces);
       this.session.onChange(() => this.rendreEtat());
       this.rendreTete();
-      if (exo.acces) {
-        this.accesUI = new AccesUI(this.accesBox, new InspectionDoc(this.panneau), exo.acces.utilisateurs, this.session.acces, (a) => this.session?.setAcces(a));
-      }
+      // « Voir en tant que » offers the people of the club.
+      this.panneau.personnes = exo.acces?.utilisateurs ?? null;
       this.voiler(null);
       this.session.ecouter();
       this.minuteurAide = setInterval(() => this.proposerAide(), 10000);
@@ -235,8 +236,9 @@ export class Atelier {
     clearInterval(this.minuteurAide);
     this.arretAutre?.();
     this.arretAutre = null;
-    this.accesUI = null;
-    this.accesBox.innerHTML = '';
+    this.panneau.personnes = null;
+    if (this.panneau.vueEnTantQue) this.panneau.voirEnTantQue(null).catch((e) => console.warn(e));
+    this.montrer('grist');
     this.autreBox.innerHTML = '';
   }
 
@@ -260,7 +262,9 @@ export class Atelier {
     clearTimeout(this.sauvegarde);
     this.sauvegarde = null;
     if (this.mode !== 'exercice' || !this.session || this.demo || this.session.reussi) return;
-    if (this.panneau.historique().taille === 0) return;
+    // Saved access rules reopen the document, which empties the undo history.
+    const regles = !!this.session.exo.acces && !accesVideDoc(lireAccesDoc(this.panneau.docData));
+    if (this.panneau.historique().taille === 0 && !regles) return;
     const sig = this.signature();
     if (sig === this.dernierSauve) return;
     try {
@@ -318,10 +322,10 @@ export class Atelier {
         examen ? null : el('button', { class: 'fr-btn fr-btn--tertiary-no-outline fr-btn--sm fr-icon-close-line fr-btn--icon-left', type: 'button', onclick: () => this.quitter() }, 'Fermer'),
       ),
       el('details', { class: 'fg-consigne', open: ouvert || examen }, el('summary', {}, 'Consigne'), el('div', { class: 'fr-text--sm', html: exo.texte.consigne })),
-      exo.acces ? el('div', { class: 'fg-onglets', role: 'tablist' },
-        el('button', { type: 'button', role: 'tab', class: 'fg-onglet', 'aria-selected': 'true', 'data-onglet': 'grist', onclick: () => this.changerOnglet('grist') }, 'Grist'),
-        el('button', { type: 'button', role: 'tab', class: 'fg-onglet', 'aria-selected': 'false', 'data-onglet': 'acces', onclick: () => this.changerOnglet('acces') }, "Règles d'accès (simulateur)"),
-      ) : null,
+      exo.acces ? el('p', { class: 'fr-text--sm fg-note fg-regles-lien' },
+        'Les règles se règlent dans Grist : ',
+        el('button', { type: 'button', class: 'fr-link fr-icon-eye-line fr-link--icon-left', onclick: () => this.ouvrirRegles() }, 'Outils › Permissions avancées'),
+        '. Pensez à enregistrer.') : null,
       el('div', { class: 'fg-etat' }),
       el('div', { class: 'fg-aide' }),
       el('div', { class: 'fg-actions' }),
@@ -330,11 +334,13 @@ export class Atelier {
     this.rendreAide();
   }
 
-  private changerOnglet(o: 'grist' | 'acces') {
-    this.onglet = o;
-    for (const b of this.tete.querySelectorAll<HTMLElement>('.fg-onglet')) b.setAttribute('aria-selected', String(b.dataset.onglet === o));
-    this.montrer(o);
-    if (o === 'acces') this.accesUI?.rendre();
+  /** Grist's access rules page, as the learner. */
+  private async ouvrirRegles() {
+    try {
+      await this.panneau.voirEnTantQue(null);
+      await this.panneau.gd?.openDocPage('acl');
+    } catch (e) { console.warn(e); }
+    this.panneau.focus();
   }
 
   private rendreEtat() {
@@ -359,7 +365,9 @@ export class Atelier {
     const reussite = s.reussi && !examen ? html`<div class="fr-alert fr-alert--success fg-reussite" role="status">
         <h3 class="fr-alert__title">Bravo, exercice réussi !</h3>${raw(exo.texte.reussite)}
         <p class="fg-suite"></p></div>` : '';
-    box.innerHTML = html`<ul class="fg-criteres" aria-label="Critères de réussite">${liste}</ul>${erreur}${reussite}${this.rendreScenarios()}`.s;
+    const vue = this.panneau.vueEnTantQue;
+    const enTantQue = vue ? html`<div class="fr-notice fr-notice--info fg-en-tant-que"><p>Vous voyez le document en tant que <strong>${exo.acces?.utilisateurs.find((u) => u.email === vue)?.nom ?? vue}</strong>. La vérification reprendra quand vous reviendrez à votre vue (« Voir en tant que vous-même », dans le bandeau jaune).</p></div>` : '';
+    box.innerHTML = html`${enTantQue}<ul class="fg-criteres" aria-label="Critères de réussite">${liste}</ul>${erreur}${reussite}${this.rendreScenarios()}`.s;
     if (s.reussi && !examen) {
       const statutAvant = progression().exercices[exo.id]?.statut;
       if (statutAvant !== 'reussi') { this.terminer('reussi'); annoncer('Exercice réussi'); }
@@ -514,7 +522,6 @@ export class Atelier {
       try {
         const { acces } = await chargerEtat(this.panneau, { id: `corrige:${exo.id}`, base: { apres: exo.id } });
         this.session?.setAcces(acces);
-        this.accesUI?.remplacer(acces);
       } finally { this.voiler(null); }
     });
     if (progression().exercices[exo.id]?.statut !== 'reussi') this.terminer('vu');
@@ -536,7 +543,6 @@ export class Atelier {
       this.voiler('Préparation de la démonstration…');
       const { acces } = await chargerEtat(this.panneau, departDe(exo.id));
       s.setAcces(acces);
-      this.accesUI?.remplacer(acces);
       this.voiler(null);
     }
     const legende = el('p', { class: 'fg-demo-legende', 'aria-live': 'polite' });
@@ -546,7 +552,11 @@ export class Atelier {
     });
     this.rendreActions();
     $('.fg-actions', this.tete)?.append(legende);
-    await this.demo?.jouer(depuisDocument, s.acces, (a) => { s.setAcces(a); this.accesUI?.remplacer(a); });
+    // The demonstration shows the rules where the learner sets them: Grist's page.
+    await this.demo?.jouer(depuisDocument, s.acces, async (a) => {
+      await ecrireAccesDoc(this.panneau, a);
+      await this.ouvrirRegles();
+    });
   }
 
   private controlesDemo() {

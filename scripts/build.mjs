@@ -6,6 +6,7 @@ import { build, context } from 'esbuild';
 import { cpSync, mkdirSync, rmSync, copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { ecrire } from './contenu.mjs';
+import { patcherGrist } from './patch-grist.mjs';
 
 const out = 'out/site';
 const clean = process.argv.includes('--clean');
@@ -58,6 +59,8 @@ if (fresh) {
   // Source maps are 90 MB and only useful to debug Grist itself.
   cpSync('node_modules/grist-static/dist', `${out}/grist`, { recursive: true, filter: (p) => !p.endsWith('.map') });
 }
+// Grist's real access rules page, made to work in the browser (scripts/patch-grist.mjs).
+writeFileSync(`${out}/grist/main.bundle.js`, patcherGrist(readFileSync('node_modules/grist-static/dist/main.bundle.js', 'utf8')));
 // Grist's iframe follows the course's light or dark theme, not the system's.
 writeFileSync(`${out}/grist/latest.js`, readFileSync('src/grist/theme-iframe.js', 'utf8') + '\n' + readFileSync('node_modules/grist-static/dist/latest.js', 'utf8'));
 // The service worker caches what was loaded once (offline reading).

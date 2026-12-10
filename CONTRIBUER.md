@@ -134,7 +134,7 @@ Chaque capture a un texte alternatif (`alt`) dans le chapitre. L'intégration co
 
 ### Captures dans un vrai Grist
 
-Ce que grist-static ne sait pas faire (le partage, les règles d'accès) se capture dans un vrai Grist, lancé avec Docker à une version épinglée (`scripts/captures/serveur.cjs`). Le document est celui du cours : l'état de départ (`etat`, voir `content/etats`) est chargé dans grist-static, exporté en fichier `.grist` puis importé dans le vrai Grist, partagé avec Marc et Karim.
+Ce que grist-static ne sait pas faire (le partage) se capture dans un vrai Grist, lancé avec Docker à une version épinglée (`scripts/captures/serveur.cjs`). Le document est celui du cours : l'état de départ (`etat`, voir `content/etats`) est chargé dans grist-static, exporté en fichier `.grist` puis importé dans le vrai Grist, partagé avec Marc et Karim.
 
 Le chapitre décrit ces captures dans `captures-serveur.cjs` :
 
@@ -157,6 +157,14 @@ FG_DEBUG=1 npm run captures:serveur            # en cas d'échec, captures/<id>.
 ```
 
 Il faut Docker. En CI, c'est une étape à part : on y voit le temps qu'elle prend.
+
+### Les règles d'accès dans grist-static
+
+Les exercices de règles d'accès (chapitre 5.2, TP 5, examen) utilisent le vrai écran de Grist, **Outils › Permissions avancées**. Les règles sont enregistrées dans le document (`_grist_ACLRules`, `_grist_ACLResources`) ; `src/exercices/acces-doc.ts` les lit pour le correcteur, et les y écrit pour les états de départ, les corrigés et « Montrez-moi ». Le correcteur les évalue sur les personnes du club (`src/exercices/acces.ts`), comme Grist : un attribut utilisateur sans ligne est vrai (`user.Prof.id` vaut 0).
+
+Pour cela, le build corrige le code de grist-static (`scripts/patch-grist.mjs`) : l'utilisatrice du navigateur est Claire Dumont, propriétaire ; la session a un identifiant (sans lui, l'écran des règles ne s'ouvre pas) ; enregistrer des règles rouvre le document tel qu'il est. Si grist-static change de version et qu'un correctif ne s'applique plus, le build s'arrête.
+
+« Voir en tant que » est celui de Grist. L'exercice donne au panneau les personnes du club (`panneau.personnes`), que Grist propose dans son menu ; choisir une personne rouvre le document avec elle (`panneau.voirEnTantQue(email)`), et le moteur de règles de Grist filtre lui-même les données. Pendant ce temps, le correcteur attend.
 
 ## Avant d'envoyer
 

@@ -4,7 +4,7 @@ duree: 30
 consigne: |
   Réglez les règles d'accès du Relais Sportif pour que chacun voie et modifie ce qui le concerne, et seulement cela. Les besoins du club sont détaillés dans l'énoncé, à gauche.
 
-  Tout se règle dans l'onglet **Règles d'accès (simulateur)**. Vérifiez chaque besoin avec **Voir en tant que**.
+  Tout se règle dans **Outils › Permissions avancées** (puis **Enregistrer**). Vérifiez chaque besoin avec **Voir en tant que**.
 criteres:
   julien-ajoute:
     libelle: Julien Faure est dans la table Profs, avec son e-mail et le sport Natation

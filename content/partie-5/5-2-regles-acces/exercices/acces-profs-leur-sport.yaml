@@ -8,7 +8,7 @@ consigne: |
 
   Vos règles doivent s'appuyer sur la table Profs : le jour où un autre prof arrive, il suffira de l'y ajouter, sans retoucher les règles.
 
-  Réglez cela dans l'onglet **Règles d'accès (simulateur)**, et vérifiez avec **Voir en tant que**.
+  Réglez cela dans **Outils › Permissions avancées** (puis **Enregistrer**), et vérifiez avec **Voir en tant que**.
 criteres:
   lina-ajoutee:
     libelle: Lina Roux est dans la table Profs, avec son e-mail et le sport Yoga

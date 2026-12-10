@@ -11,6 +11,7 @@ import { resoudreActions } from '../exercices/etat';
 import { Demo } from '../exercices/demo';
 import { exercice } from '../exercices/registre';
 import type { Atelier } from './atelier';
+import { ecrireAccesDoc } from '../exercices/acces-doc';
 
 export interface CaptureDef {
   /** Starting state (default: an empty document)... */
@@ -98,7 +99,7 @@ export function outilsCaptures(atelier: Atelier, CAPTURES: Record<string, Captur
       const exo = exercice(d.exercice!)!;
       const demo = new Demo(p, exo, () => {});
       demo.vitesse = 1.3;
-      await demo.jouer(false, atelier.session!.acces, (a) => atelier.session!.setAcces(a));
+      await demo.jouer(false, atelier.session!.acces, (a) => ecrireAccesDoc(p, a));
       await attendre(1200);
     },
     /** PNG (base64) to WebP (base64), through a canvas. */

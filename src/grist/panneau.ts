@@ -119,7 +119,72 @@ export class PanneauGrist {
       this.departs.forEach((f) => { try { f(); } catch (err) { console.error(err); } });
     };
     win.addEventListener('pagehide', depart);
+    this.intercepterVoirEnTantQue(win);
+    this.personnes = this._personnes;
     win.document.addEventListener('visibilitychange', (e: Event) => { if (win.document.visibilityState === 'hidden') depart(e); });
+  }
+
+  /**
+   * The people « Voir en tant que » offers, besides those of a user
+   * attribute table (Profs): the club of the exercise. Grist's own rules
+   * engine then shows the document as them (scripts/patch-grist.mjs).
+   */
+  set personnes(liste: { email: string; nom: string; acces: string }[] | null) {
+    this._personnes = liste;
+    if (this.win) this.win.__fgPersonnes = liste?.map((u) => ({ id: 0, email: u.email, name: u.nom, access: u.acces })) ?? undefined;
+  }
+  private _personnes: { email: string; nom: string; acces: string }[] | null = null;
+
+  /** The e-mail the document is viewed as, or null (the learner's own view). */
+  get vueEnTantQue(): string | null { return this.win?.__fgVoirComme ?? null; }
+  /** Called when the person viewed as changes. */
+  onVueEnTantQue: ((email: string | null) => void) | null = null;
+
+  /** Reopens the document as `email` would see it (null: as the learner). */
+  async voirEnTantQue(email: string | null) {
+    const w = this.win;
+    if (!w || (w.__fgVoirComme ?? null) === email) return;
+    w.__fgVoirComme = email ?? undefined;
+    // As in Grist, viewing as someone starts from the first page: the rules
+    // page is the owner's.
+    if (email && this.gd?.activeViewId?.get() === 'acl') {
+      const premiere = this.docData.getTable('_grist_Pages').getRecords().sort((a: any, b: any) => a.pagePos - b.pagePos)[0];
+      if (premiere) await this.gd.openDocPage(premiere.viewRef);
+    }
+    const avant = this.gd;
+    await w.__staticTestBridge.run({ method: 'post', path: `/api/docs/${DOC_ID}/force-reload` });
+    await until(() => this.gd && this.gd !== avant && this.docData, 15000, 'la réouverture du document').catch(() => null);
+    await this.chargerTables();
+    this.onVueEnTantQue?.(email);
+  }
+
+  /**
+   * Grist's « Voir en tant que » menus (rules page, yellow banner) change
+   * the URL, which a page in a frame cannot do: the panel reopens the
+   * document itself.
+   */
+  private intercepterVoirEnTantQue(win: any) {
+    const cible = (t: EventTarget | null): { email: string | null } | null => {
+      const e = t instanceof win.Element ? (t as Element) : null;
+      const item = e?.closest('.test-acl-user-item');
+      if (item) {
+        const m = /[\w.+-]+@[\w-]+(\.[\w-]+)+/.exec(item.textContent ?? '');
+        return m ? { email: m[0] } : null;
+      }
+      return e?.closest('.test-revert') ? { email: null } : null;
+    };
+    const stop = (e: Event) => {
+      if (e instanceof win.KeyboardEvent && !['Enter', ' '].includes((e as KeyboardEvent).key)) return;
+      const c = cible(e.target);
+      if (!c) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (e.type !== 'click' && e.type !== 'keydown') return;
+      // Close Grist's menu, then reopen as that person.
+      win.document.body.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      this.voirEnTantQue(c.email).catch((err) => console.error(err));
+    };
+    for (const t of ['mousedown', 'pointerdown', 'click', 'keydown']) win.document.addEventListener(t, stop, true);
   }
 
   /** Called when the tab is hidden or closed, while Grist can still be read. */
@@ -142,6 +207,19 @@ export class PanneauGrist {
   }
 
   /**
+   * Actions on the access rules (_grist_ACLRules, _grist_ACLResources).
+   * Grist then reopens the document, as when the learner saves the rules
+   * page (scripts/patch-grist.mjs keeps its content): wait for it.
+   */
+  async envoyerRegles(actions: Action[]): Promise<void> {
+    if (!actions.length) return;
+    const avant = this.gd;
+    await this.docData.sendActions(actions);
+    await until(() => this.gd && this.gd !== avant && this.docData, 15000, 'la réouverture du document').catch(() => null);
+    await this.chargerTables();
+  }
+
+  /**
    * Grist only loads a table's rows in the browser once a page shows it.
    * The checks read every table: load them all.
    */
@@ -150,7 +228,8 @@ export class PanneauGrist {
     if (!dd) return;
     for (const t of dd.getTable('_grist_Tables').getRecords()) {
       const td = dd.getTable(t.tableId);
-      if (td && !td.isLoaded) await dd.fetchTable(t.tableId);
+      // A table hidden by the access rules (« Voir en tant que ») cannot load.
+      if (td && !td.isLoaded) await dd.fetchTable(t.tableId).catch((e: any) => { if (!this.vueEnTantQue) throw e; });
     }
   }
 

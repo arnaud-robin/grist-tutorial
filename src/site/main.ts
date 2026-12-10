@@ -8,6 +8,7 @@
 import './theme';
 import '../generated/registre';
 import { ESSAYEZ, CAPTURES } from '../generated/registre';
+import { lireAccesDoc, actionsAccesDoc } from '../exercices/acces-doc';
 import { outilsCaptures } from './captures';
 import { jouerScenarios } from '../exercices/scenarios';
 import { CODES, ETATS, exercice } from '../exercices/registre';
@@ -617,6 +618,7 @@ async function demarrer() {
 (window as any).__fg = {
   atelier, CONTENU, CODES, ETATS, ESSAYEZ, SELECTEURS, P,
   exercice, chargerEtat, departDe, jouerSolution, resoudreActions, InspectionDoc, trouver, jouerScenarios,
+  lireAccesDoc, actionsAccesDoc,
 };
 (window as any).__fgActions = actions;
 (window as any).__fgCaptures = outilsCaptures(atelier, CAPTURES);

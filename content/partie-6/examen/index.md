@@ -27,8 +27,8 @@ Les agents de la mairie :
 | Karim Benali | karim.benali@mairie-exemple.fr | État civil |
 | Julie Perrin | julie.perrin@mairie-exemple.fr | Urbanisme |
 
-:::attention Les règles d'accès se règlent dans le simulateur
-Dans cette version de Grist, qui tourne dans votre navigateur, les règles d'accès se règlent dans l'onglet **Règles d'accès (simulateur)** du panneau, comme au chapitre 5.2. « Voir en tant que » vous permet de vérifier ce que voit chaque agent.
+:::attention Les règles d'accès
+Comme au chapitre 5.2, les règles d'accès se règlent dans **Outils › Permissions avancées** (pensez à **Enregistrer**). « Voir en tant que » vous montre ce que voit chaque agent.
 :::
 
 ## Comment vous êtes noté

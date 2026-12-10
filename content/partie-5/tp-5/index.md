@@ -29,8 +29,8 @@ Les personnes du club :
 5. **Les profs travaillent normalement** sur les fiches de leurs adhérents : ils peuvent corriger un nom ou un e-mail.
 6. **Le club va grandir.** Quand un nouveau prof arrivera, il suffira de l'ajouter dans la table Profs, sans toucher aux règles.
 
-:::attention Les règles d'accès se règlent dans le simulateur
-Comme au chapitre 5.2, les règles se règlent dans l'onglet **Règles d'accès (simulateur)** du panneau, et se vérifient avec **Voir en tant que**. L'inscription de Julien se fait dans Grist, onglet **Grist**.
+:::attention Les règles d'accès, dans Grist
+Comme au chapitre 5.2, les règles se règlent dans **Outils › Permissions avancées** (pensez à **Enregistrer**), et se vérifient avec **Voir en tant que**, avec les personnes du club. L'inscription de Julien se fait dans la page **Profs**.
 :::
 
 ## Comment c'est vérifié
