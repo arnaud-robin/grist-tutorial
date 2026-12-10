@@ -66,7 +66,15 @@ export class SessionExercice {
   /** Starts listening to the learner's actions. */
   ecouter() {
     this.stop?.();
-    this.stop = this.p.onActivite(() => this.evaluer());
+    // Grouped and out of the learner's keystroke: the checks can take a
+    // tenth of a second on a large document.
+    let prevu: any = null;
+    this.stop = this.p.onActivite(() => {
+      clearTimeout(prevu);
+      prevu = setTimeout(() => this.evaluer(false), 150);
+    });
+    const stop = this.stop;
+    this.stop = () => { clearTimeout(prevu); stop(); };
     this.evaluer();
   }
 
@@ -110,9 +118,22 @@ export class SessionExercice {
   }
   private sigVerifiee = '';
 
-  /** Continuous check: criteria without mutation, and frequent errors. */
-  evaluer() {
+  /**
+   * What the continuous check reads: the document, the simulated access
+   * rules, and the filters not saved (the only interface state a
+   * criterion looks at).
+   */
+  private entrees() {
+    return `${this.p.version}|${JSON.stringify(this.acces)}|${JSON.stringify(this.doc.filtresNonEnregistres())}`;
+  }
+  private entreesVues = '';
+
+  /** Continuous check: criteria without mutation, and frequent errors. Skipped, when not forced, if nothing it reads changed. */
+  evaluer(force = true) {
     if (this.ferme || this.verificationEnCours || !this.p.pret) return;
+    const e = this.entrees();
+    if (!force && e === this.entreesVues) return;
+    this.entreesVues = e;
     let n = 0;
     for (const c of this.exo.criteres) {
       if (c.mutation) continue;
@@ -149,14 +170,22 @@ export class SessionExercice {
     // A check already running: an automatic one shares it, an explicit one
     // waits for it, then checks the document as it is now.
     if (this.enCours) {
-      if (auto) return this.enCours;
+      if (auto && this.sigEnCours === this.signature()) return this.enCours;
       await this.enCours.catch(() => {});
       if (this.ferme) return this.reussi;
     }
-    this.enCours = this.verifierTout(auto);
-    try { return await this.enCours; } finally { this.enCours = null; }
+    // The document changed during the check (the learner kept working):
+    // its result is stale, check again.
+    for (let i = 0; ; i++) {
+      this.sigEnCours = this.signature();
+      this.enCours = this.verifierTout(auto);
+      let ok: boolean;
+      try { ok = await this.enCours; } finally { this.enCours = null; }
+      if (this.ferme || i === 2 || this.sigEnCours === this.signature()) return ok;
+    }
   }
   private enCours: Promise<boolean> | null = null;
+  private sigEnCours = '';
 
   private async verifierTout(auto: boolean): Promise<boolean> {
     clearTimeout(this.timerAuto);

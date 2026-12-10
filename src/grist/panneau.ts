@@ -47,6 +47,26 @@ export class PanneauGrist {
 
   get gd(): any { return this.win?.gristDocPageModel?.gristDoc?.get(); }
   get docData(): any { return this.gd?.docData; }
+
+  private versionDocument = 0;
+  private suivis = new WeakSet<object>();
+  /**
+   * Changes whenever the document's content may have changed: an action
+   * (the learner's, an undo, one from outside), a table loaded, a reopened
+   * document. Moving the cursor or opening a page does not change it.
+   */
+  get version(): string {
+    const dd = this.docData;
+    if (dd && !this.suivis.has(dd)) {
+      this.suivis.add(dd);
+      this.versionDocument++;
+      const recevoir = dd.receiveAction.bind(dd);
+      dd.receiveAction = (a: any) => { this.versionDocument++; return recevoir(a); };
+      const charger = dd.fetchTable.bind(dd);
+      dd.fetchTable = async (...args: any[]) => { try { return await charger(...args); } finally { this.versionDocument++; } };
+    }
+    return `${this.generation}.${this.versionDocument}`;
+  }
   get pret(): boolean { return !!this.gd; }
 
   /** Boots a new document in the panel. */

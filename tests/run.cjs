@@ -101,6 +101,7 @@ async function testerExercice(page, id) {
   const ctx = await browser.newContext({ locale: 'fr-FR', viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const erreursPage = [];
+  if (process.env.FG_CONSOLE) page.on('console', (m) => { if (m.type() === 'warning' || m.type() === 'error') console.log('   console:', m.text().slice(0, 1500)); });
   page.on('pageerror', (e) => erreursPage.push(`${e.message} (${page.url().split('/').pop()}) ${(e.stack || '').split('\n').slice(1, 3).join(' ').trim()}`));
   const base = `http://localhost:${PORT}/`;
   await page.goto(base + '#/atelier?etat=bac-2-5');
