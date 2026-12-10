@@ -83,7 +83,7 @@ Les nombres s'écrivent avec un **point** pour les décimales : `4.5`, et non `4
 Le club garde 2 places de chaque cours pour les séances d'essai. Dans la page **Sports**, ajoutez une colonne « Places ouvertes » avec la formule `$Places - 2`.
 :::
 
-:::plus-loin L'assistant de formules
+:::plus-loin Les suggestions de l'éditeur
 Quand vous tapez dans l'éditeur, Grist propose les colonnes et les fonctions qui commencent par ces lettres. Choisissez avec les flèches et `Tab`. Vous évitez ainsi les fautes de frappe dans les noms.
 :::
 
