@@ -136,8 +136,8 @@ parties:
         exercicesPrevus: Cours, captures et quiz
       - id: 5-4-plus-loin
         titre: Aller plus loin
-        notions: Vues personnalisées (carte, calendrier), boutons d'action, API et webhooks, intégrations, assistant de formules
-        exercicesPrevus: Cours et captures, sans exercice
+        notions: Vues personnalisées de la galerie (calendrier, carte, bouton d'action), niveau d'accès d'un widget, choix des colonnes, API et webhooks, intégrations, où trouver de l'aide
+        exercicesPrevus: Calendrier des séances (pas à pas), carte des lieux, bouton « Marquer payé »
       - id: tp-5
         kind: tp
         titre: "Ouvrir le club aux profs"

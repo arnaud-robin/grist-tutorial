@@ -61,6 +61,8 @@ if (fresh) {
 }
 // Grist's real access rules page, made to work in the browser (scripts/patch-grist.mjs).
 writeFileSync(`${out}/grist/main.bundle.js`, patcherGrist(readFileSync('node_modules/grist-static/dist/main.bundle.js', 'utf8')));
+// The custom widgets gallery of the French State's instance (chapter 5.4).
+copyFileSync('src/grist/widget-list.json', `${out}/grist/widget-list.json`);
 // Grist's iframe follows the course's light or dark theme, not the system's.
 writeFileSync(`${out}/grist/latest.js`, readFileSync('src/grist/theme-iframe.js', 'utf8') + '\n' + readFileSync('node_modules/grist-static/dist/latest.js', 'utf8'));
 // The service worker caches what was loaded once (offline reading).

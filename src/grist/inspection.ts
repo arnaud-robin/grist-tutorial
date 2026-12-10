@@ -114,6 +114,12 @@ export class InspectionDoc {
   private get dd() { return this.p.docData; }
   private meta(t: string): any[] { return this.dd.getTable(t)?.getRecords() ?? []; }
 
+  /** The document's settings (locale, currency…) and time zone. */
+  reglages(): { settings: any; timezone: string } {
+    const r = this.meta('_grist_DocInfo')[0] ?? {};
+    return { settings: parseJSON(r.documentSettings, {}), timezone: r.timezone ?? '' };
+  }
+
   // ---------- Structure ----------
 
   tables(avecRecap = false): Table[] {

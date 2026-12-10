@@ -2,7 +2,7 @@
   options:
     - texte: Une vue personnalisée, avec le widget calendrier.
       correct: true
-      explication: "Ajouter une vue à la page › Personnalisée, puis le widget Calendar : chaque ligne devient un événement."
+      explication: "Ajouter une vue à la page › Personnalisée, puis le widget Calendrier : chaque ligne devient un événement."
     - texte: Un graphique.
       explication: Un graphique montre des quantités (des barres, des courbes), pas des événements dans le temps.
     - texte: Un tableur à côté de Grist.
@@ -17,6 +17,26 @@
       explication: Un widget qui n'a besoin que de lire une table n'a pas à pouvoir modifier tout le document.
     - texte: Refuser tout accès, le widget fonctionnera quand même.
       explication: Sans accès aux données, la plupart des widgets n'ont rien à afficher.
+
+- question: "Vous ajoutez le widget Carte sur la table Lieux. Il affiche « Certaines colonnes obligatoires ne sont pas utilisées ». Que faire ?"
+  options:
+    - texte: Dans le panneau de création, indiquer quelles colonnes contiennent la latitude et la longitude.
+      correct: true
+      explication: Le widget ne connaît pas vos colonnes. Pour chacune de ses entrées, choisissez la colonne de votre table qui y correspond.
+    - texte: Renommer les colonnes de la table en anglais.
+      explication: "Inutile : on indique au widget ses colonnes dans le panneau de création, sans toucher à la table."
+    - texte: Donner l'accès complet au widget.
+      explication: "L'accès ne dit pas au widget où trouver la latitude : il faut choisir ses colonnes. Et une carte n'a besoin que de lire."
+
+- question: "Dans la formule d'un bouton d'action, pourquoi écrire $id plutôt que 3 ?"
+  options:
+    - texte: "Pour que le bouton de chaque ligne modifie sa propre ligne."
+      correct: true
+      explication: "$id est l'identifiant de la ligne où la formule est calculée. Avec 3, tous les boutons modifieraient la ligne 3."
+    - texte: "Parce que Grist n'accepte pas de nombre dans une formule."
+      explication: "Grist accepte les nombres. Mais 3 désigne toujours la même ligne, quel que soit l'adhérent."
+    - texte: "C'est pareil, c'est une question de style."
+      explication: "Non : avec 3, cliquer sur le bouton de Léa marquerait payé l'adhérent de la ligne 3."
 
 - question: "Quelle est la différence entre l'API et un webhook ?"
   options:
@@ -37,13 +57,3 @@
       explication: "Un mail se transfère et s'archive : la clé pourrait fuiter. Et elle donne bien plus que l'accès à ce document."
     - texte: L'écrire dans une cellule du document partagé.
       explication: Toute personne qui a accès au document pourrait la lire, et agir en votre nom.
-
-- question: L'assistant de formules vous propose une formule. Que faire avant de l'adopter ?
-  options:
-    - texte: La relire, et vérifier son résultat sur quelques lignes.
-      correct: true
-      explication: L'assistant peut se tromper. Vous restez responsable de ce que calcule votre document.
-    - texte: Rien, l'assistant ne se trompe pas.
-      explication: Une proposition d'intelligence artificielle peut être fausse, ou juste sur un cas et fausse sur un autre.
-    - texte: La recopier dans toutes les colonnes du document.
-      explication: Une formule répond à un besoin précis. Vérifiez-la là où vous en avez besoin.

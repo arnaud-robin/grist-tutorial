@@ -1,5 +1,6 @@
-// Two small changes to grist-static's code, so that Grist's real access
-// rules page works in the course (chapter 5.2, TP 5). They target the
+// Small changes to grist-static's code, so that Grist's real access rules
+// page works in the course (chapter 5.2, TP 5), and its custom widgets
+// gallery is the French State's (chapter 5.4). They target the
 // pinned grist-static version: if its code changes, the build stops here
 // rather than shipping a page that silently breaks.
 //
@@ -29,7 +30,8 @@ const PATCHES = [
   {
     nom: 'utilisateur du navigateur',
     avant: 'const b={id:1,email:"anon@getgrist.com",name:"Anonymous",picture:null,ref:"3VEnpHipNXQZWQyCz5vLxH",anonymous:!0}',
-    apres: 'const b={id:1,email:"claire.dumont@exemple.fr",name:"Claire Dumont",picture:null,ref:"3VEnpHipNXQZWQyCz5vLxH"}',
+    // Her language is French: custom widgets get it (chapter 5.4).
+    apres: 'const b={id:1,email:"claire.dumont@exemple.fr",name:"Claire Dumont",picture:null,ref:"3VEnpHipNXQZWQyCz5vLxH",locale:"fr"}',
   },
   // « Voir en tant que », for real: Grist's own rules engine shows the
   // document as a person of the club. The course sets
@@ -68,6 +70,14 @@ const PATCHES = [
     nom: 'voir en tant que : rouvrir le document',
     avant: 'window.__staticTestBridge={applyUserActions:',
     apres: 'window.__staticTestBridge={run:n=>t.run(n),applyUserActions:',
+  },
+  // 4. The custom widgets gallery is the French State's instance's, in
+  //    French (chapter 5.4), from a copy kept with the site
+  //    (src/grist/widget-list.json, copied next to Grist by the build).
+  {
+    nom: 'galerie des vues personnalisées',
+    avant: 'vl.env.GRIST_WIDGET_LIST_URL="https://gristlabs.github.io/grist-widget/manifest.json"',
+    apres: 'vl.env.GRIST_WIDGET_LIST_URL=new URL("grist/widget-list.json",self.document.baseURI).href',
   },
 ];
 

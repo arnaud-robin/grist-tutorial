@@ -1,0 +1,50 @@
+titre: Les séances sur un calendrier
+type: pas-a-pas
+duree: 8
+consigne: |
+  Les parents demandent souvent « c'est quand, le judo, cette semaine ? ». Les séances du club sont dans la table **Seances**, avec leur début et leur fin. Affichez-les sur un **calendrier**, à côté de la table.
+
+  1. Allez sur la page **Seances**. Cliquez sur **Ajouter** (en haut à gauche), puis **Ajouter une vue à la page**.
+  2. Dans **Choisir la vue**, cliquez sur **Personnalisée**, données **Seances**, puis **Ajouter à la page**.
+  3. La galerie s'ouvre : cliquez sur la carte **Calendrier**, puis sur **Ajouter un widget**.
+  4. Le panneau de création s'ouvre à droite, onglet **Vue**. Sous **Niveau d'accès**, le calendrier demande un accès complet : cliquez sur **Accepter**.
+  5. Plus bas, choisissez les colonnes : **Date de début** : Début, **Date de fin** : Fin, **Titre** : Intitulé.
+criteres:
+  calendrier:
+    libelle: Il y a un calendrier des séances
+    echec:
+      defaut: Je ne trouve pas de vue personnalisée sur la table des séances.
+      sans-widget: "Votre vue personnalisée n'a pas encore de widget. Panneau de création › onglet **Vue** › **Changer la vue personnalisée**, puis choisissez **Calendrier**."
+      autre-widget: "Votre vue personnalisée affiche le widget « {widget} ». Choisissez **Calendrier** : panneau de création › **Changer la vue personnalisée**."
+      autre-table: "Votre calendrier montre la table {table}. Il doit montrer les **Seances** : supprimez-le, et choisissez les données Seances en l'ajoutant."
+  acces:
+    libelle: Le calendrier a l'accès complet dont il a besoin
+    echec:
+      defaut: "Le calendrier n'a pas encore accès aux données. Panneau de création › onglet **Vue** › **Niveau d'accès** : cliquez sur **Accepter**."
+      lecture: "Le calendrier peut lire la table, mais pas l'écrire : il ne pourra pas déplacer une séance. Choisissez **Accès complet au document** sous Niveau d'accès."
+      absent: Il faut d'abord un calendrier des séances.
+  colonnes:
+    libelle: "Le calendrier sait où trouver le début, la fin et l'intitulé des séances"
+    echec:
+      defaut: Choisissez les colonnes du calendrier dans le panneau de création.
+      debut: "La **Date de début** du calendrier n'est pas la colonne Début. Choisissez-la dans le panneau de création."
+      fin: "La **Date de fin** du calendrier n'est pas la colonne Fin."
+      titre: "Le **Titre** des séances n'est pas la colonne Intitulé : choisissez-la, sinon le calendrier n'écrit rien dans les cases."
+      inverses: "Le début et la fin sont inversés : le calendrier commence chaque séance à son heure de fin. Date de début : **Début**, date de fin : **Fin**."
+      absent: Il faut d'abord un calendrier des séances.
+erreurs:
+  debut-fin-inverses: "Vous avez inversé le début et la fin. Date de début : **Début**, date de fin : **Fin**."
+  autre-widget: "Vous avez choisi la **Carte** : elle place des lieux sur une carte, pas des dates. Panneau de création › **Changer la vue personnalisée** › **Calendrier**."
+indices:
+  - Une vue personnalisée est une vue comme les autres, qu'on ajoute à une page. Laquelle, dans la galerie, montre des dates ?
+  - "**Ajouter** › **Ajouter une vue à la page** › **Personnalisée**, données Seances. Dans la galerie : **Calendrier**."
+  - "Ajouter › Ajouter une vue à la page › Personnalisée, Seances › Ajouter à la page. Galerie : Calendrier › Ajouter un widget. Panneau de création › Vue : Accepter, puis Date de début : Début, Date de fin : Fin, Titre : Intitulé."
+repere: bouton-nouveau
+etapes:
+  ajouter: Le bouton Ajouter, puis « Ajouter une vue à la page ».
+  choisir-vue: "Choisir la vue : Personnalisée, données Seances, Ajouter à la page."
+  choisir-calendrier: "Dans la galerie, le widget Calendrier, puis Ajouter un widget."
+  accepter: "Le calendrier demande un accès complet : Accepter."
+  colonnes: "Date de début : Début, date de fin : Fin, titre : Intitulé. Les séances apparaissent."
+reussite: |
+  Les séances sont sur le calendrier, à leur jour et à leur heure. Rien n'est recopié : modifiez l'heure d'une séance dans la table, elle bouge sur le calendrier. Et parce que vous lui avez donné l'accès complet, le calendrier peut aussi écrire : faites glisser une séance, la table suit.

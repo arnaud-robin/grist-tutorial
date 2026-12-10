@@ -166,6 +166,16 @@ Pour cela, le build corrige le code de grist-static (`scripts/patch-grist.mjs`) 
 
 « Voir en tant que » est celui de Grist. L'exercice donne au panneau les personnes du club (`panneau.personnes`), que Grist propose dans son menu ; choisir une personne rouvre le document avec elle (`panneau.voirEnTantQue(email)`), et le moteur de règles de Grist filtre lui-même les données. Pendant ce temps, le correcteur attend.
 
+### Les vues personnalisées
+
+La galerie des vues personnalisées (chapitre 5.4) est celle de l'instance de l'État : le build copie `src/grist/widget-list.json` à côté de Grist, et `scripts/patch-grist.mjs` y fait pointer grist-static. C'est une copie de [widget-list.json](https://gristgouv.github.io/widgets-config/widget-list.json) ; pour la mettre à jour :
+
+```sh
+curl -s https://gristgouv.github.io/widgets-config/widget-list.json | python3 -m json.tool --no-ensure-ascii --indent 2 > src/grist/widget-list.json
+```
+
+Les widgets eux-mêmes sont chargés depuis leur adresse (gristgouv.github.io, des CDN) : ils ont besoin du réseau, et ne marchent pas hors ligne. Les vérifications, elles, ne lisent que le document : la vue, son widget, son niveau d'accès et ses colonnes (`options.customView` de la vue, voir `content/etats/partie-5-vues.ts`).
+
 ## Avant d'envoyer
 
 ```sh

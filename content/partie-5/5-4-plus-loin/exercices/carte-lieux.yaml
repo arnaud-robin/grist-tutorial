@@ -1,0 +1,48 @@
+titre: Les lieux du club sur une carte
+type: a-vous
+duree: 6
+consigne: |
+  Les nouveaux adhérents ne savent pas où se trouvent le gymnase, la piscine ou les courts de tennis. La table **Lieux** a leurs coordonnées : sur la page **Lieux**, à côté de la table, ajoutez une **carte** des lieux du club.
+
+  - le widget **Carte** montre chaque lieu, avec son nom ;
+  - il ne fait que lire les données : ne lui donnez pas plus d'accès qu'il n'en demande.
+criteres:
+  carte:
+    libelle: Il y a une carte des lieux
+    echec:
+      defaut: Je ne trouve pas de vue personnalisée avec le widget Carte sur la table des lieux.
+      autre-widget: "Votre vue personnalisée des lieux affiche le widget « {widget} ». Choisissez **Carte** : panneau de création › **Changer la vue personnalisée**."
+      autre-table: "Votre carte montre la table {table}. Elle doit montrer les **Lieux**."
+  meme-page:
+    libelle: La carte est sur la page Lieux, à côté de la table
+    echec:
+      defaut: "Votre carte est seule sur la page « {page} ». Ajoutez-la sur la page Lieux, avec **Ajouter une vue à la page**."
+      absente: Il faut d'abord une carte des lieux.
+  acces:
+    libelle: "La carte peut lire la table, sans plus"
+    echec:
+      defaut: "La carte n'a pas encore accès aux données. Panneau de création › onglet **Vue** › **Niveau d'accès** : **Accepter**."
+      trop: "Vous avez donné l'**accès complet** à la carte : elle pourrait modifier tout le document, alors qu'elle n'a besoin que de lire les lieux. Choisissez **Lire les données source sélectionnées** sous Niveau d'accès."
+      absente: Il faut d'abord une carte des lieux.
+  colonnes:
+    libelle: La carte sait où trouver le nom, la latitude et la longitude des lieux
+    echec:
+      defaut: "Choisissez les colonnes de la carte dans le panneau de création : **Latitude** et **Longitude**."
+      nom: "Le **Name** de la carte (le nom affiché sur chaque point) n'est pas la colonne Nom."
+      inverses: "La latitude et la longitude sont inversées : vos lieux sont partis dans l'océan Indien. Latitude : **Latitude**, longitude : **Longitude**."
+      absente: Il faut d'abord une carte des lieux.
+erreurs:
+  lat-long-inverses: "Vous avez inversé la latitude et la longitude. La latitude (47,39) dit si l'on est au nord ou au sud, la longitude (0,69) à l'est ou à l'ouest."
+  acces-complet: "La carte n'a besoin que de **lire** la table. N'accordez pas l'accès complet à un widget qui ne le demande pas."
+indices:
+  - C'est le même chemin que pour le calendrier, avec un autre widget de la galerie.
+  - "Sur la page Lieux : **Ajouter** › **Ajouter une vue à la page** › **Personnalisée**, données Lieux. Dans la galerie : **Carte**."
+  - "Page Lieux. Ajouter › Ajouter une vue à la page › Personnalisée, Lieux › Ajouter à la page. Galerie : Carte › Ajouter un widget. Panneau de création › Vue : Accepter (lire les données source), puis Name : Nom, Longitude : Longitude, Latitude : Latitude."
+repere: bouton-nouveau
+etapes:
+  ajouter: "Sur la page Lieux : Ajouter › Ajouter une vue à la page › Personnalisée, données Lieux."
+  choisir-carte: "Dans la galerie, le widget Carte."
+  accepter: "La carte demande à lire la table : Accepter."
+  colonnes: "Name : Nom, Longitude : Longitude, Latitude : Latitude. Les lieux apparaissent sur la carte."
+reussite: |
+  Les quatre lieux du club sont sur la carte : cliquez sur un point, son nom s'affiche. Et le jour où le club ouvre une nouvelle salle, il suffit d'ajouter une ligne.

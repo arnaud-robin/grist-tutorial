@@ -1,0 +1,677 @@
+[
+  {
+    "name": "data.gouv.fr",
+    "url": "https://grist-plugin.opendatateam.fr",
+    "widgetId": "@dinum/data-gouv",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "description": "Permet à grist d'interagir avec les données de data.gouv.fr. Nécessite votre clé API data.gouv.",
+    "authors": [
+      {
+        "name": "Etalab",
+        "url": "https://github.com/datagouv/grist-plugin-opendata"
+      }
+    ],
+    "isGristLabsMaintained": false,
+    "lastUpdatedAt": "2025-05-02T17:58:38-04:00"
+  },
+  {
+    "name": "Codes collectivités territoriales",
+    "url": "https://betagouv.github.io/grist-custom-widgets-fr-admin/codeInsee",
+    "widgetId": "@anct/widget-codes",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "description": "Tente de deviner les codes INSEE de collectivités à partir de leurs noms.",
+    "authors": [
+      {
+        "name": "Grist Gouv",
+        "url": "https://github.com/betagouv/grist-custom-widgets-fr-admin"
+      }
+    ],
+    "isGristLabsMaintained": false,
+    "lastUpdatedAt": "2025-01-23T17:58:38-04:00"
+  },
+  {
+    "name": "Géocodeur",
+    "url": "https://betagouv.github.io/grist-custom-widgets-fr-admin/geocode",
+    "widgetId": "@anct/widget-geocodeur",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "description": "Permet de géocoder des adresses via l'api d'adresse.data.gouv.fr.",
+    "authors": [
+      {
+        "name": "Grist Gouv",
+        "url": "https://github.com/betagouv/grist-custom-widgets-fr-admin"
+      }
+    ],
+    "isGristLabsMaintained": false,
+    "lastUpdatedAt": "2025-01-23T17:58:38-04:00"
+  },
+  {
+    "name": "Codes SIREN",
+    "url": "https://betagouv.github.io/grist-custom-widgets-fr-admin/codeSiren",
+    "widgetId": "@anct/widget-sirene",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "description": "Récupère le code SIREN d'une organisation.",
+    "authors": [
+      {
+        "name": "Grist Gouv",
+        "url": "https://github.com/betagouv/grist-custom-widgets-fr-admin"
+      }
+    ],
+    "isGristLabsMaintained": false,
+    "lastUpdatedAt": "2025-01-23T17:58:38-04:00"
+  },
+  {
+    "name": "Bouton d'action",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/actionbutton/index.html",
+    "widgetId": "@gristlabs/widget-actionbutton",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "description": "Construire un ou plusieurs boutons pour envoyer des actions customs (e.g. \"AddRecord\") au moteur de données de Grist.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Calendrier",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/calendar/index.html",
+    "widgetId": "@gristlabs/widget-calendar",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "archive": {
+      "domains": [
+        "uicdn.toast.com",
+        "maxcdn.bootstrapcdn.com",
+        "unpkg.com",
+        "cdn.jsdelivr.net"
+      ],
+      "entrypoints": [
+        "https://gristgouv.github.io/gristlabs-widgets/calendar/i18n/"
+      ]
+    },
+    "description": "Afficher des lignes comme évènements dans un calendrier. Choisissez entre quotidien, mensuel, et annuel.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-09-21T09:48:22+02:00"
+  },
+  {
+    "name": "Graphiques avancés",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/chart/index.html",
+    "widgetId": "@gristlabs/widget-chart",
+    "published": true,
+    "accessLevel": "full",
+    "description": "Allez plus loin que les graphiques de Grist avec plus de types de graphiques. Propulsé par Plotly.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-19T11:39:07-04:00"
+  },
+  {
+    "name": "Copier dans le presse-papier",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/clipboard/index.html",
+    "widgetId": "@gristlabs/widget-clipboard",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Copiez la valeur d'une colonne en un clic",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Dropbox Embedder",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/dropbox-embed/index.html",
+    "widgetId": "@gristlabs/dropbox-embed",
+    "published": false,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "View and access files from your Dropbox account.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Flashcards",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/flashcards/index.html",
+    "widgetId": "@gristlabs/flashcards",
+    "published": false,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Show records as flashcards, with a question on one side and an answer on the other.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Inspecter la ligne",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/inspect/onRecord.html",
+    "widgetId": "@gristlabs/widget-inspect#onRecord",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Visualiser la représentation de la ligne selectionnées en JSON.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Inspecter la table",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/inspect/onRecords.html",
+    "widgetId": "@gristlabs/widget-inspect#onRecords",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Visualiser la représentation de toutes les lignes d'une table en JSON.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Inspecter les options",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/inspect/onOptions.html",
+    "widgetId": "@gristlabs/widget-inspect#onOptions",
+    "published": true,
+    "renderAfterReady": true,
+    "description": "Visualisez les options envoyées à ce custom widget, et envoyez vos propres options, pour faire des tests.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Inspecter l'API",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/inspect/api.html",
+    "widgetId": "@gristlabs/widget-inspect#api",
+    "published": true,
+    "renderAfterReady": true,
+    "description": "Une introduction interactive à l'API des widgets personnalisés de Grist.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Factures",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/invoices",
+    "widgetId": "@gristlabs/widget-invoices",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Génère des factures imprimables et publipostées.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Notebook JupyterLite",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/jupyterlite/lab/index.html",
+    "widgetId": "@gristlabs/widget-jupyterlite",
+    "published": true,
+    "accessLevel": "read table",
+    "description": "Faites tourner du code python sur votre document dans JupyterLite.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T18:22:13-04:00"
+  },
+  {
+    "name": "Carte",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/map/index.html",
+    "widgetId": "@gristlabs/widget-map#map",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Affichez des points sur une carte.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Markdown",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/markdown",
+    "widgetId": "@gristlabs/widget-markdown",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "description": "Visualisez et formatez le texte d'une ligne avec la syntaxe Markdown",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Bloc-note",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/notepad",
+    "widgetId": "@gristlabs/widget-notepad",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "description": "Editeur de texte pour le contenu de votre colonne.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Tableau croisé dynamique",
+    "url": "https://gristgouv.github.io/TCD-widget/index.html",
+    "widgetId": "@gristgouv/TCD-widget",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Construisez un TCD avec la donnée de votre table.",
+    "authors": [
+      {
+        "name": "Arthur Panckoucke",
+        "url": "https://github.com/Arthurpanck"
+      }
+    ],
+    "lastUpdatedAt": "2025-05-20T17:58:38-04:00"
+  },
+  {
+    "name": "Print labels",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/printlabels/index.html",
+    "widgetId": "@gristlabs/widget-printlabels",
+    "published": false,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Customize and print labels directly from a selected Grist table.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Purchase orders",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/purchase-orders",
+    "widgetId": "@gristlabs/widget-purchase-orders",
+    "published": false,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Create printable purchase orders based on data from a selected record.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "QR Code",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/qrcode/index.html",
+    "widgetId": "@gristlabs/widget-qrcode",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Générez un QR code depuis la donnée d'une ligne.",
+    "authors": [
+      {
+        "name": "jperon",
+        "url": "https://github.com/jperon"
+      }
+    ],
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Vue HTML",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/renderhtml/index.html",
+    "widgetId": "@gristlabs/widget-renderhtml",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Visualisez la donnée d'une ligne sélectionnée rendu en HTML.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Lecteur vidéo",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/rendervideo/index.html",
+    "widgetId": "@gristlabs/widget-rendervideo",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Jouez une vidéo depuis YouTube, Vimeo, PeerTube et autres.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Visualiseur d'image",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/viewer/index.html",
+    "widgetId": "@gristlabs/widget-viewer",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Visualisez des images chargées depuis une URL.",
+    "authors": [
+      {
+        "name": "Grist Labs",
+        "url": "https://github.com/gristlabs"
+      }
+    ],
+    "isGristLabsMaintained": true,
+    "lastUpdatedAt": "2024-08-18T17:58:38-04:00"
+  },
+  {
+    "name": "Custom widget builder",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/custom-widget-builder/index.html",
+    "widgetId": "@berhalak/custom-widget-builder",
+    "published": true,
+    "accessLevel": "none",
+    "renderAfterReady": true,
+    "description": "Build custom widgets with HTML and JavaScript, right inside Grist.",
+    "isGristLabsMaintained": false,
+    "authors": [
+      {
+        "name": "berhalak",
+        "url": "https://github.com/berhalak"
+      }
+    ],
+    "lastUpdatedAt": "2024-10-11T13:58:02+02:00"
+  },
+  {
+    "name": "Drop-down Widget",
+    "url": "https://gristgouv.github.io/gristlabs-widgets/drop-down/index.html",
+    "widgetId": "@gristlabs/widget-drop-down",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Display a drop-down menu with options from a column.",
+    "authors": [
+      {
+        "name": "Antol Peshkov",
+        "url": "https://github.com/Antol"
+      }
+    ],
+    "isGristLabsMaintained": false,
+    "lastUpdatedAt": "2024-10-09T14:36:40+02:00"
+  },
+  {
+    "name": "Envoi de mails en lot",
+    "url": "https://gristgouv.github.io/mae-custom-widgets/batch-emailing/index.html",
+    "widgetId": "@gristgouv/batch-emailing",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Envoyez des mails facilement à une liste de contacts gérés dans Grist.",
+    "authors": [
+      {
+        "name": "Amandine Dugrain",
+        "url": "https://github.com/agrippaharfleur"
+      }
+    ],
+    "lastUpdatedAt": "2025-06-13T17:00:00-00:00"
+  },
+  {
+    "name": "Kanban",
+    "url": "https://gristgouv.github.io/grist-widget-varamil/kanban/index.html",
+    "widgetId": "@gristgouv/kanban",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "description": "Gestion de tâches avec un tableau Kanban. Permet de glisser-déposer des cartes entre les colonnes.",
+    "authors": [
+      {
+        "name": "Céline Delval"
+      },
+      {
+        "name": "Varamil",
+        "url": "https://github.com/Varamil"
+      }
+    ],
+    "lastUpdatedAt": "2025-06-13T17:00:00-00:00"
+  },
+  {
+    "name": "Filtre menu déroulant",
+    "url": "https://gristgouv.github.io/grist-widget-varamil/drop-down-filter/index.html",
+    "widgetId": "@gristgouv/drop-down-filter",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Simple menu déroulant permetant de filtrer d'autres widgets par rapport à la sélection",
+    "authors": [
+      {
+        "name": "Varamil",
+        "url": "https://github.com/Varamil"
+      }
+    ],
+    "lastUpdatedAt": "2025-06-13T17:00:00-00:00"
+  },
+  {
+    "name": "Messages",
+    "url": "https://gristgouv.github.io/grist-widget-varamil/Messages/index.html",
+    "widgetId": "@gristgouv/messages",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "description": "Messages est un widget pour afficher une interface de chat simple, stockant tous les messages dans une ligne sans faire appel à une table supplémentaire.",
+    "authors": [
+      {
+        "name": "Varamil",
+        "url": "https://github.com/Varamil"
+      }
+    ],
+    "lastUpdatedAt": "2025-06-13T17:00:00-00:00"
+  },
+  {
+    "name": "Organigramme",
+    "url": "https://gristgouv.github.io/asp-plugins/organigramme/index.html",
+    "widgetId": "@gristgouv/organigramme",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Permet de visualiser un organigramme sur une table GRIST",
+    "authors": [
+      {
+        "name": "jtab87",
+        "url": "https://github.com/jtab87"
+      }
+    ],
+    "lastUpdatedAt": "2025-06-13T17:00:00-00:00"
+  },
+  {
+    "name": "Formulaire interne",
+    "url": "https://gristgouv.github.io/grist-cw-intra-form/",
+    "widgetId": "@gristgouv/grist-cw-intra-form",
+    "published": true,
+    "accessLevel": "full",
+    "renderAfterReady": true,
+    "description": "Créez des formulaires privés dans Grist !",
+    "authors": [
+      {
+        "name": "maluhialoha",
+        "url": "https://github.com/maluhialoha"
+      }
+    ]
+  },
+  {
+    "name": "Assistant Data Visualisation",
+    "url": "https://gristgouv.github.io/drane-orleans-tours-grist-widgets/d3js-assistant.html",
+    "widgetId": "@gristgouv/d3js-assistant",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Parcours guidé en 2 étapes pour aider à choisir la dataviz adaptée (bar chart, donut, scatterplot) selon votre intention et la structure de vos données. Fournit l'URL du widget recommandé et des conseils de configuration.",
+    "authors": [
+      {
+        "name": "Mikaël Le Mentec",
+        "url": "https://forge.apps.education.fr/le-mentecmikael"
+      }
+    ],
+    "lastUpdatedAt": "2026-07-16T11:00:00-00:00"
+  },
+  {
+    "name": "Nuage de points D3.js",
+    "url": "https://gristgouv.github.io/drane-orleans-tours-grist-widgets/d3js-scatterplot.html",
+    "widgetId": "@gristgouv/d3js-scatterplot",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Nuage de points (D3.js) configurable : choix des axes X/Y numériques, coloration par catégorie, titre/sous-titre et noms d'axes personnalisables, tooltip au survol.",
+    "authors": [
+      {
+        "name": "Mikaël Le Mentec",
+        "url": "https://forge.apps.education.fr/le-mentecmikael"
+      }
+    ],
+    "lastUpdatedAt": "2026-07-16T11:00:00-00:00"
+  },
+  {
+    "name": "Donut D3.js",
+    "url": "https://gristgouv.github.io/drane-orleans-tours-grist-widgets/d3js-donut.html",
+    "widgetId": "@gristgouv/d3js-donut",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Graphique donut (D3.js) configurable : choix de la colonne catégorie, agrégation par somme d'une colonne numérique ou par comptage de lignes, titre/sous-titre, rayon intérieur et espacement réglables, tooltip avec pourcentage.",
+    "authors": [
+      {
+        "name": "Mikaël Le Mentec",
+        "url": "https://forge.apps.education.fr/le-mentecmikael"
+      }
+    ],
+    "lastUpdatedAt": "2026-07-16T11:00:00-00:00"
+  },
+  {
+    "name": "Diagramme en barres D3.js",
+    "url": "https://gristgouv.github.io/drane-orleans-tours-grist-widgets/d3js-bar-chart.html",
+    "widgetId": "@gristgouv/d3js-bar-chart",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Diagramme en barres (D3.js) configurable : modes \"par lignes\" ou \"pivot\" (chaque colonne devient une barre), orientation verticale/horizontale, tri par valeur ou par nom, étiquettes de valeur, palettes daltoniennes et motifs sur les barres.",
+    "authors": [
+      {
+        "name": "Mikaël Le Mentec",
+        "url": "https://forge.apps.education.fr/le-mentecmikael"
+      }
+    ],
+    "lastUpdatedAt": "2026-07-16T11:00:00-00:00"
+  },
+  {
+    "name": "Radar D3.js",
+    "url": "https://gristgouv.github.io/drane-orleans-tours-grist-widgets/d3js-radar.html",
+    "widgetId": "@gristgouv/d3js-radar",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Diagramme radar / toile d'araignée (D3.js) : choix des colonnes numériques utilisées comme axes, une polygone par ligne, échelle commune ou par axe, palettes daltoniennes, styles de trait et formes de points pour distinguer les séries.",
+    "authors": [
+      {
+        "name": "Mikaël Le Mentec",
+        "url": "https://forge.apps.education.fr/le-mentecmikael"
+      }
+    ],
+    "lastUpdatedAt": "2026-07-16T11:00:00-00:00"
+  },
+  {
+    "name": "Vue Accordéon",
+    "url": "https://gristgouv.github.io/grist-widget-grouped-view/widget_groupes.html",
+    "widgetId": "@gristgouv/grouped-view",
+    "published": true,
+    "accessLevel": "read table",
+    "renderAfterReady": true,
+    "description": "Vue groupée avec accordéon pliable. Regroupe les enregistrements par n'importe quelle colonne, avec pliage/dépliage, couleurs stables et tri.",
+    "authors": [
+      {
+        "name": "Maxime Lacoste",
+        "url": "https://github.com/maximelacoste"
+      }
+    ],
+    "lastUpdatedAt": "2026-08-06T16:57:45+02:00"
+  }
+]

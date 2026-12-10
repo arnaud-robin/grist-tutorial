@@ -1,0 +1,65 @@
+titre: Un bouton « Marquer payé »
+type: a-vous
+duree: 12
+consigne: |
+  Le trésorier reçoit les chèques un par un. Pour chacun, il cherche l'adhérent, ouvre la liste de la colonne Règlement et choisit « Payé ». Donnez-lui un **bouton** qui le fait d'un clic, sur la page **Adherents** :
+
+  - une colonne de formule **Action** décrit le bouton de chaque adhérent : copiez la formule du cours (section « Un bouton d'action ») ;
+  - une vue personnalisée **Bouton d'action**, à côté de la table, montre le bouton de l'adhérent sélectionné ;
+  - un clic sur le bouton passe le règlement de cet adhérent à **Payé**.
+
+  Essayez-le sur Léa, qui n'a pas encore payé.
+criteres:
+  colonne-bouton:
+    libelle: Une colonne de formule décrit le bouton de chaque adhérent
+    echec:
+      defaut: "Je ne trouve pas de colonne de formule qui décrit un bouton. Ajoutez une colonne **Action** aux adhérents, avec la formule du cours."
+      incomplet: "La colonne {colonne} décrit un bouton, mais il lui manque une clé : il en faut trois, \"button\", \"description\" et \"actions\"."
+      texte: "La colonne {colonne} contient le texte de la formule, pas une formule : Grist l'affiche tel quel. Effacez la colonne, et collez la formule dans l'éditeur de formule (commencez par taper **=**)."
+  marque-paye:
+    libelle: "Le bouton d'un adhérent passe son règlement à Payé, même pour un nouvel adhérent"
+    echec:
+      defaut: "J'ai inscrit une nouvelle adhérente, Zoé, qui n'a pas payé : son bouton ne modifie aucune ligne. Il faut une action \"UpdateRecord\"."
+      pas-de-bouton: Il faut d'abord une colonne de formule qui décrit le bouton.
+      table: "Le bouton de Zoé modifie la table « {table} ». La table des adhérents s'appelle **{attendu}** : c'est ce nom-là, entre guillemets, qu'il faut dans l'action."
+      autre-ligne: "Le bouton de Zoé, la nouvelle adhérente, modifie la ligne {ligne}, pas la sienne. Dans l'action, mettez **$id** : l'identifiant de la ligne de chaque adhérent."
+      colonne: "Le bouton de Zoé ne modifie pas la colonne du règlement. Dans l'action, une colonne s'écrit avec son identifiant, sans accent : **{colonne}**."
+      valeur: "Le bouton de Zoé ne met pas exactement « Payé » dans le règlement. Vérifiez la valeur, avec sa majuscule et son accent."
+      mutation: La vérification n'a pas pu ajouter d'adhérente. Vérifiez que la table Adherents existe toujours.
+  widget:
+    libelle: Il y a une vue Bouton d'action sur les adhérents
+    echec:
+      defaut: "Je ne trouve pas de vue personnalisée avec le widget **Bouton d'action** sur la table des adhérents."
+      autre-widget: "Votre vue personnalisée des adhérents affiche le widget « {widget} ». Choisissez **Bouton d'action** : panneau de création › **Changer la vue personnalisée**."
+      autre-table: "Votre bouton d'action montre la table {table}. Il doit montrer les **Adherents**."
+  reglage:
+    libelle: "Le widget a l'accès complet, et lit la colonne Action"
+    echec:
+      acces: "Le bouton doit modifier le document : donnez-lui l'**accès complet**. Panneau de création › onglet **Vue** › **Niveau d'accès** : **Accepter**."
+      colonne: "Le widget ne sait pas quelle colonne décrit le bouton. Panneau de création › onglet **Vue** : sous **Action**, choisissez votre colonne de formule."
+      absent: Il faut d'abord une vue Bouton d'action.
+  suit-selection:
+    libelle: "Le bouton suit l'adhérent sélectionné dans la table"
+    echec:
+      defaut: "Le bouton ne suit pas la table : il marquerait toujours le même adhérent. Panneau de création › onglet **Vue** › **Données source** › **Sélectionner par** : ADHERENTS."
+      autre-page: "Votre bouton est seul sur la page « {page} ». Mettez-le sur la page Adherents, à côté de la table, avec **Ajouter une vue à la page**."
+      absent: Il faut d'abord une vue Bouton d'action.
+erreurs:
+  pas-une-formule: "Votre colonne contient le **texte** de la formule. Pour une formule, cliquez dans une cellule de la colonne et tapez **=** : l'éditeur de formule s'ouvre, collez-y la formule."
+  ligne-en-dur: "Votre bouton modifie toujours la même ligne : il y a un numéro dans l'action. Remplacez-le par **$id**, l'identifiant de la ligne de chaque adhérent."
+  acces-lecture: "Le widget peut seulement **lire** la table : un clic sur le bouton ne pourra rien modifier. Donnez-lui l'**accès complet au document**."
+indices:
+  - "Deux pièces : une colonne de formule qui dit ce que fait le bouton, et une vue personnalisée qui l'affiche. La vue suit l'adhérent choisi dans la table, comme une fiche."
+  - "La formule est dans la section « Un bouton d'action » du cours : bouton **Copier**. Puis **Ajouter** › **Ajouter une vue à la page** › **Personnalisée** › **Bouton d'action**."
+  - "Colonne Action (formule du cours). Ajouter › Ajouter une vue à la page › Personnalisée, Adherents, Sélectionné par ADHERENTS › Ajouter à la page. Galerie : Bouton d'action. Panneau de création › Vue : Accepter (accès complet), Action : la colonne Action."
+repere: bouton-nouveau
+etapes:
+  colonne: "Une colonne Action, avec la formule du bouton : un texte, une description, et l'action à faire."
+  ajouter: "Ajouter › Ajouter une vue à la page › Personnalisée, données Adherents."
+  choisir-bouton: "Dans la galerie, le widget Bouton d'action."
+  reglages: "Accès complet : Accepter. Action : la colonne Action."
+  selectionne-par: "Sélectionner par : ADHERENTS. Le bouton est celui de l'adhérent choisi dans la table."
+reussite: |
+  Cliquez sur Léa dans la table, puis sur **Marquer payé** : son règlement passe à « Payé ». Le bouton passe par Grist comme une saisie : l'action est dans l'historique, et on peut l'annuler.
+
+  Et les règles d'accès s'appliquent aussi au bouton : un prof qui n'a pas le droit de modifier le règlement ne pourra pas le faire, même avec le bouton.
